@@ -1,0 +1,800 @@
+[
+ {
+  "system": "http://loinc.org",
+  "code": "33914-3",
+  "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+  "count": 3712,
+  "unit": "mL/min/{1.73_m2}"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "4548-4",
+  "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+  "count": 3286,
+  "unit": "%"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2339-0",
+  "display": "Glucose [Mass/volume] in Blood",
+  "count": 3193,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6299-2",
+  "display": "Urea nitrogen [Mass/volume] in Blood",
+  "count": 3193,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "38483-4",
+  "display": "Creatinine [Mass/volume] in Blood",
+  "count": 3193,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "49765-1",
+  "display": "Calcium [Mass/volume] in Blood",
+  "count": 3193,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2947-0",
+  "display": "Sodium [Moles/volume] in Blood",
+  "count": 3193,
+  "unit": "mmol/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6298-4",
+  "display": "Potassium [Moles/volume] in Blood",
+  "count": 3193,
+  "unit": "mmol/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2069-3",
+  "display": "Chloride [Moles/volume] in Blood",
+  "count": 3193,
+  "unit": "mmol/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "20565-8",
+  "display": "Carbon dioxide, total [Moles/volume] in Blood",
+  "count": 3193,
+  "unit": "mmol/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5811-5",
+  "display": "Specific gravity of Urine by Test strip",
+  "count": 2609,
+  "unit": "{nominal}"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5803-2",
+  "display": "pH of Urine by Test strip",
+  "count": 2609,
+  "unit": "pH"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5792-7",
+  "display": "Glucose [Mass/volume] in Urine by Test strip",
+  "count": 2588,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5804-0",
+  "display": "Protein [Mass/volume] in Urine by Test strip",
+  "count": 2588,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "20505-4",
+  "display": "Bilirubin.total [Mass/volume] in Urine by Test strip",
+  "count": 2517,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5797-6",
+  "display": "Ketones [Mass/volume] in Urine by Test strip",
+  "count": 2517,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2345-7",
+  "display": "Glucose [Mass/volume] in Serum or Plasma",
+  "count": 2401,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "3094-0",
+  "display": "Urea nitrogen [Mass/volume] in Serum or Plasma",
+  "count": 2401,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2160-0",
+  "display": "Creatinine [Mass/volume] in Serum or Plasma",
+  "count": 2401,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "17861-6",
+  "display": "Calcium [Mass/volume] in Serum or Plasma",
+  "count": 2401,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2951-2",
+  "display": "Sodium [Moles/volume] in Serum or Plasma",
+  "count": 2401,
+  "unit": "mmol/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2823-3",
+  "display": "Potassium [Moles/volume] in Serum or Plasma",
+  "count": 2401,
+  "unit": "mmol/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2075-0",
+  "display": "Chloride [Moles/volume] in Serum or Plasma",
+  "count": 2401,
+  "unit": "mmol/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2028-9",
+  "display": "Carbon dioxide, total [Moles/volume] in Serum or Plasma",
+  "count": 2401,
+  "unit": "mmol/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2093-3",
+  "display": "Cholesterol [Mass/volume] in Serum or Plasma",
+  "count": 1796,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2571-8",
+  "display": "Triglyceride [Mass/volume] in Serum or Plasma",
+  "count": 1796,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "18262-6",
+  "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+  "count": 1796,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2085-9",
+  "display": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+  "count": 1796,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "718-7",
+  "display": "Hemoglobin [Mass/volume] in Blood",
+  "count": 1193,
+  "unit": "g/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6690-2",
+  "display": "Leukocytes [#/volume] in Blood by Automated count",
+  "count": 1188,
+  "unit": "10*3/uL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "789-8",
+  "display": "Erythrocytes [#/volume] in Blood by Automated count",
+  "count": 1188,
+  "unit": "10*6/uL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "787-2",
+  "display": "MCV [Entitic mean volume] in Red Blood Cells by Automated count",
+  "count": 1188,
+  "unit": "fL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "785-6",
+  "display": "MCH [Entitic mass] by Automated count",
+  "count": 1188,
+  "unit": "pg"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "786-4",
+  "display": "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count",
+  "count": 1188,
+  "unit": "g/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "788-0",
+  "display": "Erythrocyte [DistWidth] in Blood by Automated count",
+  "count": 1188,
+  "unit": "fL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "777-3",
+  "display": "Platelets [#/volume] in Blood by Automated count",
+  "count": 1188,
+  "unit": "10*3/uL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "4544-3",
+  "display": "Hematocrit [Volume Fraction] of Blood by Automated count",
+  "count": 1131,
+  "unit": "%"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "32207-3",
+  "display": "Platelet distribution width [Entitic volume] in Blood by Automated count",
+  "count": 1005,
+  "unit": "fL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "32623-1",
+  "display": "Platelet [Entitic mean volume] in Blood by Automated count",
+  "count": 1005,
+  "unit": "fL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2885-2",
+  "display": "Protein [Mass/volume] in Serum or Plasma",
+  "count": 763,
+  "unit": "g/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "1751-7",
+  "display": "Albumin [Mass/volume] in Serum or Plasma",
+  "count": 763,
+  "unit": "g/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "1975-2",
+  "display": "Bilirubin.total [Mass/volume] in Serum or Plasma",
+  "count": 763,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6768-6",
+  "display": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+  "count": 763,
+  "unit": "U/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "1742-6",
+  "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+  "count": 763,
+  "unit": "U/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "1920-8",
+  "display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+  "count": 763,
+  "unit": "U/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "14959-1",
+  "display": "Microalbumin/Creatinine [Mass Ratio] in Urine",
+  "count": 720,
+  "unit": "mg/g"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "10834-0",
+  "display": "Globulin [Mass/volume] in Serum by calculation",
+  "count": 580,
+  "unit": "g/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6301-6",
+  "display": "INR in Platelet poor plasma by Coagulation assay",
+  "count": 134,
+  "unit": "{INR}"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5902-2",
+  "display": "Prothrombin time (PT)",
+  "count": 124,
+  "unit": "s"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2744-1",
+  "display": "pH of Arterial blood",
+  "count": 124,
+  "unit": "[pH]"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2019-8",
+  "display": "Carbon dioxide [Partial pressure] in Arterial blood",
+  "count": 124,
+  "unit": "mm[Hg]"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2703-7",
+  "display": "Oxygen [Partial pressure] in Arterial blood",
+  "count": 124,
+  "unit": "mm[Hg]"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "1960-4",
+  "display": "Bicarbonate [Moles/volume] in Arterial blood",
+  "count": 124,
+  "unit": "mmol/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "770-8",
+  "display": "Neutrophils/Leukocytes in Blood by Automated count",
+  "count": 108,
+  "unit": "%"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "736-9",
+  "display": "Lymphocytes/Leukocytes in Blood by Automated count",
+  "count": 108,
+  "unit": "%"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5905-5",
+  "display": "Monocytes/Leukocytes in Blood by Automated count",
+  "count": 108,
+  "unit": "%"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "713-8",
+  "display": "Eosinophils/Leukocytes in Blood by Automated count",
+  "count": 108,
+  "unit": "%"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "706-2",
+  "display": "Basophils/Leukocytes in Blood by Automated count",
+  "count": 108,
+  "unit": "%"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "751-8",
+  "display": "Neutrophils [#/volume] in Blood by Automated count",
+  "count": 108,
+  "unit": "10*3/uL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "731-0",
+  "display": "Lymphocytes [#/volume] in Blood by Automated count",
+  "count": 108,
+  "unit": "10*3/uL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "742-7",
+  "display": "Monocytes [#/volume] in Blood by Automated count",
+  "count": 108,
+  "unit": "10*3/uL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "711-2",
+  "display": "Eosinophils [#/volume] in Blood by Automated count",
+  "count": 108,
+  "unit": "10*3/uL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "704-7",
+  "display": "Basophils [#/volume] in Blood by Automated count",
+  "count": 108,
+  "unit": "10*3/uL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "89579-7",
+  "display": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+  "count": 79,
+  "unit": "pg/mL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "3173-2",
+  "display": "aPTT in Blood by Coagulation assay",
+  "count": 75,
+  "unit": "s"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "19123-9",
+  "display": "Magnesium [Mass/volume] in Serum or Plasma",
+  "count": 74,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5821-4",
+  "display": "Leukocytes [#/area] in Urine sediment by Microscopy high power field",
+  "count": 71,
+  "unit": "/[HPF]"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "13945-1",
+  "display": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field",
+  "count": 71,
+  "unit": "/[HPF]"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5787-7",
+  "display": "Epithelial cells [#/area] in Urine sediment by Microscopy high power field",
+  "count": 71,
+  "unit": "/[HPF]"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2777-1",
+  "display": "Phosphate [Mass/volume] in Serum or Plasma",
+  "count": 65,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "20570-8",
+  "display": "Hematocrit [Volume Fraction] of Blood by calculation",
+  "count": 62,
+  "unit": "%"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "48065-7",
+  "display": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+  "count": 59,
+  "unit": "ug/mL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2276-4",
+  "display": "Ferritin [Mass/volume] in Serum or Plasma",
+  "count": 59,
+  "unit": "ug/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "14804-9",
+  "display": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate reaction",
+  "count": 59,
+  "unit": "U/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2157-6",
+  "display": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+  "count": 59,
+  "unit": "U/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "1988-5",
+  "display": "C reactive protein [Mass/volume] in Serum or Plasma",
+  "count": 59,
+  "unit": "mg/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "33959-8",
+  "display": "Procalcitonin [Mass/volume] in Serum or Plasma",
+  "count": 59,
+  "unit": "ng/mL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6206-7",
+  "display": "Peanut IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6273-7",
+  "display": "Walnut IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6082-2",
+  "display": "Codfish IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6246-3",
+  "display": "Shrimp IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6276-0",
+  "display": "Wheat IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6106-9",
+  "display": "Egg white IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6248-9",
+  "display": "Soybean IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "7258-7",
+  "display": "Cow milk IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6189-5",
+  "display": "White oak IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6085-5",
+  "display": "Common Ragweed IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6833-8",
+  "display": "Cat dander IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6095-4",
+  "display": "American house dust mite IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6075-6",
+  "display": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6844-5",
+  "display": "Honey bee IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "6158-0",
+  "display": "Latex IgE Ab [Units/volume] in Serum",
+  "count": 51,
+  "unit": "kU/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "19994-3",
+  "display": "Oxygen/Total gas setting [Volume Fraction] Ventilator",
+  "count": 50,
+  "unit": "%"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "20447-9",
+  "display": "HIV 1 RNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+  "count": 27,
+  "unit": "{copies}/mL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "24467-3",
+  "display": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+  "count": 27,
+  "unit": "/uL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "25428-4",
+  "display": "Glucose [Presence] in Urine by Test strip",
+  "count": 21,
+  "unit": "{presence}"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5770-3",
+  "display": "Bilirubin.total [Presence] in Urine by Test strip",
+  "count": 21,
+  "unit": "{presence}"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2514-8",
+  "display": "Ketones [Presence] in Urine by Test strip",
+  "count": 21,
+  "unit": "{presence}"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "20454-5",
+  "display": "Protein [Presence] in Urine by Test strip",
+  "count": 21,
+  "unit": "{presence}"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5802-4",
+  "display": "Nitrite [Presence] in Urine by Test strip",
+  "count": 21,
+  "unit": "{presence}"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5794-3",
+  "display": "Hemoglobin [Presence] in Urine by Test strip",
+  "count": 21,
+  "unit": "{presence}"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "5799-2",
+  "display": "Leukocyte esterase [Presence] in Urine by Test strip",
+  "count": 21,
+  "unit": "{presence}"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "57905-2",
+  "display": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --1st specimen",
+  "count": 19,
+  "unit": "ng/mL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "21377-7",
+  "display": "Magnesium [Mass/volume] in Blood",
+  "count": 10,
+  "unit": "mg/dL"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "3184-9",
+  "display": "Activated clotting time (ACT) of Blood by Coagulation assay",
+  "count": 9,
+  "unit": "s"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2746-6",
+  "display": "pH of Venous blood",
+  "count": 9,
+  "unit": "[pH]"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2021-4",
+  "display": "Carbon dioxide [Partial pressure] in Venous blood",
+  "count": 9,
+  "unit": "mm[Hg]"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2705-2",
+  "display": "Oxygen [Partial pressure] in Venous blood",
+  "count": 9,
+  "unit": "mm[Hg]"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "14627-4",
+  "display": "Bicarbonate [Moles/volume] in Venous blood",
+  "count": 9,
+  "unit": "mmol/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2027-1",
+  "display": "Carbon dioxide, total [Moles/volume] in Venous blood",
+  "count": 9,
+  "unit": "mmol/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "32693-4",
+  "display": "Lactate [Moles/volume] in Blood",
+  "count": 7,
+  "unit": "mmol/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "3016-3",
+  "display": "Thyrotropin [Units/volume] in Serum or Plasma",
+  "count": 6,
+  "unit": "m[IU]/L"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "10230-1",
+  "display": "Left ventricular Ejection fraction",
+  "count": 6,
+  "unit": "%"
+ },
+ {
+  "system": "http://loinc.org",
+  "code": "2857-1",
+  "display": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+  "count": 4,
+  "unit": "ng/mL"
+ }
+]

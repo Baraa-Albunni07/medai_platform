@@ -1,0 +1,98 @@
+[
+ {
+  "system": "http://snomed.info/sct",
+  "code": "609328004",
+  "display": "Allergic disposition (finding)",
+  "count": 111
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "84489001",
+  "display": "Mold (organism)",
+  "count": 63
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "264287008",
+  "display": "Animal dander (substance)",
+  "count": 62
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "782576004",
+  "display": "Tree pollen (substance)",
+  "count": 51
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "260147004",
+  "display": "House dust mite (organism)",
+  "count": 50
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "256277009",
+  "display": "Grass pollen (substance)",
+  "count": 48
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "735029006",
+  "display": "Shellfish (substance)",
+  "count": 34
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "762952008",
+  "display": "Peanut (substance)",
+  "count": 23
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "735971005",
+  "display": "Fish (substance)",
+  "count": 21
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "288328004",
+  "display": "Bee venom (substance)",
+  "count": 21
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "111088007",
+  "display": "Latex (substance)",
+  "count": 21
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "102263004",
+  "display": "Eggs (edible) (substance)",
+  "count": 19
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "442571000124108",
+  "display": "Tree nut (substance)",
+  "count": 19
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "412071004",
+  "display": "Wheat (substance)",
+  "count": 12
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "3718001",
+  "display": "Cow's milk (substance)",
+  "count": 12
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "256355007",
+  "display": "Glycine max (substance)",
+  "count": 5
+ }
+]

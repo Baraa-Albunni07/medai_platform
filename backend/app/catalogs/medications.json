@@ -1,0 +1,824 @@
+[
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "106892",
+  "display": "insulin isophane, human 70 UNT/ML / insulin, regular, human 30 UNT/ML Injectable Suspension [Humulin]",
+  "count": 1957
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "314076",
+  "display": "lisinopril 10 MG Oral Tablet",
+  "count": 1735
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "310798",
+  "display": "Hydrochlorothiazide 25 MG Oral Tablet",
+  "count": 1522
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "308136",
+  "display": "amLODIPine 2.5 MG Oral Tablet",
+  "count": 1234
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "206905",
+  "display": "Ibuprofen 400 MG Oral Tablet [Ibu]",
+  "count": 687
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "630208",
+  "display": "albuterol 0.83 MG/ML Inhalation Solution",
+  "count": 542
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "895996",
+  "display": "120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+  "count": 510
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1664463",
+  "display": "24 HR tacrolimus 1 MG Extended Release Oral Tablet [Envarsus]",
+  "count": 421
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "351109",
+  "display": "budesonide 0.25 MG/ML Inhalation Suspension",
+  "count": 368
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "979485",
+  "display": "losartan potassium 25 MG Oral Tablet",
+  "count": 357
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "904419",
+  "display": "Alendronic acid 10 MG Oral Tablet",
+  "count": 351
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "314231",
+  "display": "Simvastatin 10 MG Oral Tablet",
+  "count": 322
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "313782",
+  "display": "Acetaminophen 325 MG Oral Tablet",
+  "count": 272
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "860975",
+  "display": "24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet",
+  "count": 265
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "859088",
+  "display": "NDA020983 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [Ventolin]",
+  "count": 255
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1049625",
+  "display": "Acetaminophen 325 MG / Oxycodone Hydrochloride 10 MG Oral Tablet [Percocet]",
+  "count": 242
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "856987",
+  "display": "Acetaminophen 300 MG / Hydrocodone Bitartrate 5 MG Oral Tablet",
+  "count": 229
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "245134",
+  "display": "72 HR Fentanyl 0.025 MG/HR Transdermal System",
+  "count": 216
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "197604",
+  "display": "Digoxin 0.125 MG Oral Tablet",
+  "count": 216
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "855332",
+  "display": "Warfarin Sodium 5 MG Oral Tablet",
+  "count": 216
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "897685",
+  "display": "verapamil hydrochloride 80 MG Oral Tablet [Calan]",
+  "count": 216
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "209387",
+  "display": "Acetaminophen 325 MG Oral Tablet [Tylenol]",
+  "count": 180
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "993770",
+  "display": "Acetaminophen 300 MG / Codeine Phosphate 15 MG Oral Tablet",
+  "count": 142
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "835603",
+  "display": "tramadol hydrochloride 50 MG Oral Tablet",
+  "count": 140
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1049504",
+  "display": "Abuse-Deterrent 12 HR Oxycodone Hydrochloride 10 MG Extended Release Oral Tablet [Oxycontin]",
+  "count": 136
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1860491",
+  "display": "12 HR Hydrocodone Bitartrate 10 MG Extended Release Oral Capsule",
+  "count": 134
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "745752",
+  "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+  "count": 129
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "562251",
+  "display": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+  "count": 117
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "849574",
+  "display": "Naproxen sodium 220 MG Oral Tablet",
+  "count": 101
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "351266",
+  "display": "buprenorphine 2 MG / naloxone 0.5 MG Sublingual Tablet",
+  "count": 101
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "896209",
+  "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+  "count": 92
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "245314",
+  "display": "albuterol 5 MG/ML Inhalation Solution",
+  "count": 92
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "310965",
+  "display": "Ibuprofen 200 MG Oral Tablet",
+  "count": 81
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1870230",
+  "display": "NDA020800 0.3 ML Epinephrine 1 MG/ML Auto-Injector",
+  "count": 76
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "313820",
+  "display": "Acetaminophen 160 MG Chewable Tablet",
+  "count": 68
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "198405",
+  "display": "Ibuprofen 100 MG Oral Tablet",
+  "count": 67
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "705129",
+  "display": "Nitroglycerin 0.4 MG/ACTUAT Mucosal Spray",
+  "count": 67
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "866412",
+  "display": "24 HR metoprolol succinate 100 MG Extended Release Oral Tablet",
+  "count": 66
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "312961",
+  "display": "Simvastatin 20 MG Oral Tablet",
+  "count": 64
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "757594",
+  "display": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Jolivette 28 Day]",
+  "count": 63
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "309362",
+  "display": "Clopidogrel 75 MG Oral Tablet",
+  "count": 62
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1043400",
+  "display": "Acetaminophen 21.7 MG/ML / Dextromethorphan Hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution",
+  "count": 60
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "896001",
+  "display": "120 ACTUAT fluticasone propionate 0.11 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+  "count": 57
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "831533",
+  "display": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Errin 28 Day]",
+  "count": 54
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "748879",
+  "display": "{21 (ethinyl estradiol 0.03 MG / levonorgestrel 0.15 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Levora 0.15/30 28 Day]",
+  "count": 52
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "751905",
+  "display": "{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Trinessa 28 Day]",
+  "count": 51
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "308192",
+  "display": "Amoxicillin 500 MG Oral Tablet",
+  "count": 48
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "748856",
+  "display": "{24 (drospirenone 3 MG / ethinyl estradiol 0.02 MG Oral Tablet) / 4 (inert ingredients 1 MG Oral Tablet) } Pack [Yaz 28 Day]",
+  "count": 47
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "749762",
+  "display": "{7 (ethinyl estradiol 0.01 MG Oral Tablet) / 84 (ethinyl estradiol 0.03 MG / levonorgestrel 0.15 MG Oral Tablet) } Pack [Seasonique]",
+  "count": 41
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "748962",
+  "display": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Camila 28 Day]",
+  "count": 40
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "351137",
+  "display": "albuterol 0.21 MG/ML Inhalation Solution",
+  "count": 40
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "978950",
+  "display": "{5 (dienogest 2 MG / estradiol valerate 2 MG Oral Tablet) / 17 (dienogest 3 MG / estradiol valerate 2 MG Oral Tablet) / 2 (estradiol valerate 1 MG Oral Tablet) / 2 (estradiol valerate 3 MG Oral Tablet) / 2 (inert ingredients 1 MG Oral Tablet) } Pack [Natazia 28 Day]",
+  "count": 37
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "834061",
+  "display": "Penicillin V Potassium 250 MG Oral Tablet",
+  "count": 37
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "834102",
+  "display": "Penicillin V Potassium 500 MG Oral Tablet",
+  "count": 35
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "349094",
+  "display": "budesonide 0.125 MG/ML Inhalation Suspension",
+  "count": 35
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "351136",
+  "display": "albuterol 0.417 MG/ML Inhalation Solution",
+  "count": 32
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "665078",
+  "display": "Loratadine 5 MG Chewable Tablet",
+  "count": 29
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1367439",
+  "display": "21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]",
+  "count": 25
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1648755",
+  "display": "nitrofurantoin, macrocrystals 25 MG / nitrofurantoin, monohydrate 75 MG Oral Capsule",
+  "count": 24
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "997488",
+  "display": "Fexofenadine hydrochloride 30 MG Oral Tablet",
+  "count": 22
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "861467",
+  "display": "Meperidine Hydrochloride 50 MG Oral Tablet",
+  "count": 21
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "309097",
+  "display": "Cefuroxime 250 MG Oral Tablet",
+  "count": 19
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1049221",
+  "display": "Acetaminophen 325 MG / oxyCODONE Hydrochloride 5 MG Oral Tablet",
+  "count": 19
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1049630",
+  "display": "diphenhydrAMINE Hydrochloride 25 MG Oral Tablet",
+  "count": 19
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "106258",
+  "display": "Hydrocortisone 10 MG/ML Topical Cream",
+  "count": 18
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "310325",
+  "display": "ferrous sulfate 325 MG Oral Tablet",
+  "count": 17
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "616830",
+  "display": "budesonide 0.125 MG/ML Inhalation Suspension [Pulmicort]",
+  "count": 17
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "243670",
+  "display": "aspirin 81 MG Oral Tablet",
+  "count": 16
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "2001499",
+  "display": "Vitamin B12 5 MG/ML Injectable Solution",
+  "count": 16
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "855812",
+  "display": "prasugrel 10 MG Oral Tablet",
+  "count": 15
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "857005",
+  "display": "Acetaminophen 325 MG / HYDROcodone Bitartrate 7.5 MG Oral Tablet",
+  "count": 14
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "308182",
+  "display": "Amoxicillin 250 MG Oral Capsule",
+  "count": 14
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "309309",
+  "display": "ciprofloxacin 500 MG Oral Tablet",
+  "count": 13
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "197454",
+  "display": "cephalexin 500 MG Oral Tablet",
+  "count": 12
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "198335",
+  "display": "sulfamethoxazole 800 MG / trimethoprim 160 MG Oral Tablet",
+  "count": 11
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "744842",
+  "display": "raltegravir 400 MG Oral Tablet",
+  "count": 11
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1998774",
+  "display": "Breath-Actuated 120 ACTUAT beclomethasone dipropionate 0.04 MG/ACTUAT Metered Dose Inhaler [Qvar]",
+  "count": 11
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1747691",
+  "display": "emtricitabine 200 MG / tenofovir alafenamide 25 MG Oral Tablet",
+  "count": 11
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1014676",
+  "display": "cetirizine hydrochloride 5 MG Oral Tablet",
+  "count": 9
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "197378",
+  "display": "Astemizole 10 MG Oral Tablet",
+  "count": 9
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "310436",
+  "display": "Galantamine 4 MG Oral Tablet",
+  "count": 9
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1860154",
+  "display": "Abuse-Deterrent 12 HR Oxycodone Hydrochloride 15 MG Extended Release Oral Tablet",
+  "count": 9
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "477045",
+  "display": "Chlorpheniramine Maleate 2 MG/ML Oral Solution",
+  "count": 7
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1534809",
+  "display": "168 HR Ethinyl Estradiol 0.00146 MG/HR / norelgestromin 0.00625 MG/HR Transdermal System",
+  "count": 6
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "608139",
+  "display": "atomoxetine 100 MG Oral Capsule",
+  "count": 6
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "617296",
+  "display": "amoxicillin 500 MG / clavulanate 125 MG Oral Tablet",
+  "count": 6
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "197511",
+  "display": "ciprofloxacin 250 MG Oral Tablet",
+  "count": 6
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "241834",
+  "display": "cycloSPORINE, modified 100 MG Oral Capsule",
+  "count": 6
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "311372",
+  "display": "Loratadine 10 MG Oral Tablet",
+  "count": 5
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1599803",
+  "display": "24 HR Donepezil hydrochloride 10 MG / Memantine hydrochloride 28 MG Extended Release Oral Capsule",
+  "count": 5
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1649987",
+  "display": "doxycycline hyclate 100 MG",
+  "count": 5
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "866427",
+  "display": "24 HR metoprolol succinate 25 MG Extended Release Oral Tablet",
+  "count": 5
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "310385",
+  "display": "FLUoxetine 20 MG Oral Capsule",
+  "count": 5
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1648756",
+  "display": "nitrofurantoin, macrocrystals 25 MG / nitrofurantoin, monohydrate 75 MG [Macrobid]",
+  "count": 4
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "866436",
+  "display": "24 HR metoprolol succinate 50 MG Extended Release Oral Tablet",
+  "count": 4
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "311354",
+  "display": "lisinopril 5 MG Oral Tablet",
+  "count": 4
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "596926",
+  "display": "duloxetine 20 MG Delayed Release Oral Capsule",
+  "count": 4
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "198014",
+  "display": "Naproxen 500 MG Oral Tablet",
+  "count": 4
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "197591",
+  "display": "Diazepam 5 MG Oral Tablet",
+  "count": 3
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "308971",
+  "display": "carbamazepine 20 MG/ML Oral Suspension [Tegretol]",
+  "count": 3
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "866924",
+  "display": "metoprolol tartrate 25 MG Oral Tablet",
+  "count": 3
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "314077",
+  "display": "lisinopril 20 MG Oral Tablet",
+  "count": 3
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "483438",
+  "display": "pregabalin 100 MG Oral Capsule",
+  "count": 3
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1804799",
+  "display": "Alteplase 100 MG Injection",
+  "count": 2
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "859747",
+  "display": "rosuvastatin calcium 10 MG Oral Tablet",
+  "count": 2
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "617311",
+  "display": "atorvastatin 40 MG Oral Tablet",
+  "count": 2
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "1091392",
+  "display": "Methylphenidate Hydrochloride 20 MG Oral Tablet",
+  "count": 2
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "808917",
+  "display": "fosfomycin 3000 MG Granules for Oral Solution",
+  "count": 2
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "200032",
+  "display": "carvedilol 12.5 MG Oral Tablet",
+  "count": 2
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "197884",
+  "display": "lisinopril 40 MG Oral Tablet",
+  "count": 2
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "204892",
+  "display": "clonazePAM 0.25 MG Oral Tablet",
+  "count": 2
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "284215",
+  "display": "clindamycin 300 MG Oral Capsule",
+  "count": 2
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "617312",
+  "display": "atorvastatin 10 MG Oral Tablet",
+  "count": 2
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "197319",
+  "display": "Allopurinol 100 MG Oral Tablet",
+  "count": 2
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "997501",
+  "display": "Fexofenadine hydrochloride 60 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "198211",
+  "display": "simvastatin 40 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "312938",
+  "display": "Sertraline 100 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "856980",
+  "display": "acetaminophen 300 MG / hydrocodone bitartrate 10 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "859424",
+  "display": "rosuvastatin calcium 5 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "866514",
+  "display": "metoprolol tartrate 50 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "904475",
+  "display": "pravastatin sodium 40 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "562508",
+  "display": "amoxicillin 875 MG / clavulanate 125 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "904481",
+  "display": "pravastatin sodium 80 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "979492",
+  "display": "losartan potassium 50 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "197541",
+  "display": "Colchicine 0.6 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "904467",
+  "display": "pravastatin sodium 20 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "141962",
+  "display": "Azithromycin 250 MG Oral Capsule",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "858810",
+  "display": "enalapril maleate 20 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "141918",
+  "display": "Terfenadine 60 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "105585",
+  "display": "Methotrexate 2.5 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "859419",
+  "display": "rosuvastatin calcium 40 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "197381",
+  "display": "atenolol 50 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "259255",
+  "display": "atorvastatin 80 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "197887",
+  "display": "hydrochlorothiazide 25 MG / lisinopril 20 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "200031",
+  "display": "carvedilol 6.25 MG Oral Tablet",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "198031",
+  "display": "24 HR nicotine 0.292 MG/HR Transdermal System",
+  "count": 1
+ },
+ {
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code": "617310",
+  "display": "atorvastatin 20 MG Oral Tablet",
+  "count": 1
+ }
+]

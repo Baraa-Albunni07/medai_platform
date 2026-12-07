@@ -12,13 +12,16 @@ from app import mappers
 from app.fhir_client import FhirClient, entries
 from app.models import (
     Allergy,
+    CarePlan,
     Condition,
     Encounter,
     Medication,
+    Note,
     ObservationSeries,
     PatientDetail,
     PatientPage,
 )
+from app.status import is_entered_in_error
 
 router = APIRouter(prefix="/patients", tags=["patients"])
 
@@ -70,13 +73,14 @@ async def _search_for_patient(
     """Search a patient's resources; 404 if the patient does not exist.
 
     Without the read, an unknown patient would look like a patient with an
-    empty record. Both requests run in parallel.
+    empty record. Both requests run in parallel. Entries marked
+    "entered-in-error" are hidden: they stay in the FHIR history only.
     """
     _, resources = await asyncio.gather(
         fhir.read("Patient", patient_id),
         fhir.search_all(resource_type, {"patient": patient_id, "_count": 500, **params}),
     )
-    return resources
+    return [r for r in resources if not is_entered_in_error(r)]
 
 
 @router.get("/{patient_id}/conditions", response_model=list[Condition])
@@ -135,3 +139,18 @@ async def get_medications(
     params = {"status": status} if status else {}
     resources = await _search_for_patient(fhir, patient_id, "MedicationRequest", params)
     return mappers.sort_newest_first([mappers.to_medication(m) for m in resources], "authored_on")
+
+
+@router.get("/{patient_id}/careplans", response_model=list[CarePlan])
+async def get_careplans(fhir: Fhir, patient_id: PatientId) -> list[CarePlan]:
+    """Treatment plans, active first, then newest first."""
+    resources = await _search_for_patient(fhir, patient_id, "CarePlan", {})
+    plans = mappers.sort_newest_first([mappers.to_careplan(p) for p in resources], "start")
+    return sorted(plans, key=lambda p: p.status != "active")
+
+
+@router.get("/{patient_id}/notes", response_model=list[Note])
+async def get_notes(fhir: Fhir, patient_id: PatientId) -> list[Note]:
+    """Clinical notes and reports with their text, newest first."""
+    resources = await _search_for_patient(fhir, patient_id, "DocumentReference", {"_sort": "-date"})
+    return mappers.sort_newest_first([mappers.to_note(d) for d in resources], "date")

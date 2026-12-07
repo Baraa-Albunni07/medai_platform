@@ -5,6 +5,8 @@ Pure functions without I/O, so they are easy to unit test.
 
 from __future__ import annotations
 
+import base64
+import binascii
 import re
 from collections import defaultdict
 from datetime import date, datetime
@@ -13,10 +15,13 @@ from app.fhir_client import FhirResource
 from app.models import (
     Address,
     Allergy,
+    CarePlan,
+    CarePlanActivity,
     Coding,
     Condition,
     Encounter,
     Medication,
+    Note,
     ObservationSeries,
     PatientDetail,
     PatientSummary,
@@ -274,4 +279,68 @@ def to_encounter(encounter: FhirResource) -> Encounter:
         end=parse_datetime(period.get("end")),
         practitioner=(participant.get("individual") or {}).get("display"),
         location=location.get("display") or (encounter.get("serviceProvider") or {}).get("display"),
+    )
+
+
+# --- CarePlan --------------------------------------------------------------
+
+
+def to_careplan(plan: FhirResource) -> CarePlan:
+    period = plan.get("period") or {}
+    categories = plan.get("category") or []
+    # Synthea plans have no title; their second category names the plan.
+    title = plan.get("title") or next(
+        (concept_text(c) for c in reversed(categories) if c.get("text")), None
+    )
+    activities = []
+    for activity in plan.get("activity", []):
+        detail = activity.get("detail") or {}
+        activities.append(
+            CarePlanActivity(
+                code=first_coding(detail.get("code")),
+                display=concept_text(detail.get("code")) or "(Maßnahme)",
+                status=detail.get("status"),
+            )
+        )
+    return CarePlan(
+        id=plan["id"],
+        title=title or "Behandlungsplan",
+        description=plan.get("description"),
+        status=plan.get("status"),
+        start=parse_datetime(period.get("start")),
+        end=parse_datetime(period.get("end")),
+        author=(plan.get("author") or {}).get("display"),
+        activities=activities,
+        addresses=[
+            a["reference"].split("/")[-1] for a in plan.get("addresses", []) if a.get("reference")
+        ],
+    )
+
+
+# --- DocumentReference -----------------------------------------------------
+
+
+def _attachment_text(attachment: FhirResource) -> str | None:
+    data = attachment.get("data")
+    if not data or not str(attachment.get("contentType", "")).startswith("text/"):
+        return None
+    try:
+        return base64.b64decode(data).decode("utf-8")
+    except (binascii.Error, UnicodeDecodeError):
+        return None
+
+
+def to_note(document: FhirResource) -> Note:
+    attachment = ((document.get("content") or [{}])[0]).get("attachment") or {}
+    encounter = ((document.get("context") or {}).get("encounter") or [{}])[0]
+    note_type = concept_text(document.get("type"))
+    return Note(
+        id=document["id"],
+        title=document.get("description") or attachment.get("title") or note_type or "Notiz",
+        type=note_type,
+        status=document.get("status"),
+        date=parse_datetime(document.get("date")),
+        author=((document.get("author") or [{}])[0]).get("display"),
+        encounter_id=(encounter.get("reference") or "").split("/")[-1] or None,
+        text=_attachment_text(attachment),
     )

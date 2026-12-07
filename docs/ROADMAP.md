@@ -92,6 +92,35 @@ trend charts, medication.
 **Done when:** `docker compose up` plus two tool commands give a working patient
 record in the browser, CI is green, and the README shows screenshots.
 
+### F4 Clinical documentation (write access) 🔄
+
+**Goal:** Use the record like a clinical information system: register patients
+and document everything that happens in day-to-day care. Every entry is stored
+as a FHIR resource through the FHIR API.
+
+| Area | What can be entered | FHIR resource |
+| ---- | ------------------- | ------------- |
+| Patient | Name, sex, date of birth, address, phone, language, marital status | `Patient` |
+| Visit | Admission (outpatient, inpatient, emergency), reason, discharge | `Encounter` |
+| Vital signs | Blood pressure, heart and respiratory rate, temperature, SpO₂, weight, height, pain; BMI computed | `Observation` |
+| Lab results | Manual entry from the lab catalog | `Observation` |
+| Diagnoses | SNOMED CT code or free text; resolve, mark as entered in error | `Condition` |
+| Allergies | Substance, category, criticality, reaction | `AllergyIntolerance` |
+| Prescriptions | Drug, dosage, indication; stop | `MedicationRequest` |
+| Treatment plan | Title, goal, activities, period, status | `CarePlan` |
+| Notes | Progress notes, reports | `DocumentReference` |
+
+Rules: nothing is deleted (errors are marked `entered-in-error` and stay in the
+history, as clinical records must remain traceable); every entry records who and
+when (demo user "Dr. Demo" until X1 authentication); codes come from a catalog
+built from the Synthea data, with free text as fallback.
+
+| # | Step | Status |
+| - | ---- | ------ |
+| 1 | Backend: recorder, code catalogs, write endpoints, status changes, tests | ✅ |
+| 2 | Frontend: new patient, edit demographics, "Document" menu with forms, status actions, treatment plan and notes views | ⏳ |
+| 3 | CI end-to-end test writes data; README and screenshots | ⏳ |
+
 ### F2 Imaging archive ⏳
 
 **Goal:** Store and view medical images next to the patient record.

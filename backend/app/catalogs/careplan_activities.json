@@ -1,0 +1,458 @@
+[
+ {
+  "system": "http://snomed.info/sct",
+  "code": "304510005",
+  "display": "Recommendation to avoid exercise (procedure)",
+  "count": 267
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "371605008",
+  "display": "Deep breathing and coughing exercises (regime/therapy)",
+  "count": 267
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "229065009",
+  "display": "Exercise therapy (regime/therapy)",
+  "count": 186
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "160670007",
+  "display": "Diabetic diet (finding)",
+  "count": 179
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "135892000",
+  "display": "Antenatal education (procedure)",
+  "count": 161
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "713076009",
+  "display": "Antenatal risk assessment (procedure)",
+  "count": 161
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "312404004",
+  "display": "Antenatal blood tests (procedure)",
+  "count": 161
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "183051005",
+  "display": "Recommendation to rest (procedure)",
+  "count": 154
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "58332002",
+  "display": "Allergy education (procedure)",
+  "count": 112
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "229070002",
+  "display": "Stretching exercises (regime/therapy)",
+  "count": 97
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "229586001",
+  "display": "Rest, ice, compression and elevation treatment program (regime/therapy)",
+  "count": 96
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "385949008",
+  "display": "Dressing change management (procedure)",
+  "count": 93
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "439830001",
+  "display": "Behavior to prevent infection (observable entity)",
+  "count": 93
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "409002",
+  "display": "Food allergy diet (finding)",
+  "count": 87
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "386463000",
+  "display": "Prescribed activity/exercise education (procedure)",
+  "count": 86
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "413473000",
+  "display": "Counseling about alcohol consumption (procedure)",
+  "count": 86
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1151000175103",
+  "display": "Dietary Approaches to Stop Hypertension diet (regime/therapy)",
+  "count": 86
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "225323000",
+  "display": "Smoking cessation education (procedure)",
+  "count": 86
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "408580007",
+  "display": "Physical activity target light exercise (finding)",
+  "count": 85
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "409524006",
+  "display": "Airborne precautions (procedure)",
+  "count": 85
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "91251008",
+  "display": "Physical therapy procedure (regime/therapy)",
+  "count": 68
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "228557008",
+  "display": "Cognitive and behavioral therapy (regime/therapy)",
+  "count": 67
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "266694003",
+  "display": "Heat therapy (procedure)",
+  "count": 55
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "226138001",
+  "display": "Alcohol-free diet (finding)",
+  "count": 50
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "183063000",
+  "display": "Low salt diet education (procedure)",
+  "count": 49
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "409526008",
+  "display": "Personal protective equipment (physical object)",
+  "count": 47
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "183301007",
+  "display": "Physical exercises (regime/therapy)",
+  "count": 41
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "386294003",
+  "display": "Joint mobility exercises (regime/therapy)",
+  "count": 40
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "361235007",
+  "display": "Isolation of infected patient (procedure)",
+  "count": 38
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "710818004",
+  "display": "Inhaled steroid therapy (procedure)",
+  "count": 33
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "708409001",
+  "display": "Home nebulizer therapy (procedure)",
+  "count": 33
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "229298005",
+  "display": "Breathing control (regime/therapy)",
+  "count": 33
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "388976009",
+  "display": "Weight reduction regimen (regime/therapy)",
+  "count": 32
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "419822006",
+  "display": "Warning. Avoid alcoholic drink (qualifier value)",
+  "count": 32
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "47545007",
+  "display": "Continuous positive airway pressure ventilation treatment (regime/therapy)",
+  "count": 32
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "440381005",
+  "display": "Behavior to prevent sun exposure (observable entity)",
+  "count": 24
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "182678001",
+  "display": "Allergen immunotherapy (regime/therapy)",
+  "count": 22
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "77806000",
+  "display": "Calorie restricted diet (finding)",
+  "count": 20
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1171000175109",
+  "display": "Increased physical activity (finding)",
+  "count": 20
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "60112009",
+  "display": "Drug addiction counseling (procedure)",
+  "count": 19
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "61480009",
+  "display": "Drug detoxification (regime/therapy)",
+  "count": 19
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "266707007",
+  "display": "Drug addiction therapy (regime/therapy)",
+  "count": 19
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "225130001",
+  "display": "Application of moisturizer to skin (procedure)",
+  "count": 16
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "409063005",
+  "display": "Counseling (procedure)",
+  "count": 13
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "405783006",
+  "display": "Psychological assessment (procedure)",
+  "count": 13
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "229152003",
+  "display": "Lower limb exercises (regime/therapy)",
+  "count": 11
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "11816003",
+  "display": "Diet education (procedure)",
+  "count": 11
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "311401005",
+  "display": "Patient education (procedure)",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "710125008",
+  "display": "Promotion of use of memory skills (procedure)",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "315043002",
+  "display": "Long term social support (regime/therapy)",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "444908001",
+  "display": "Isolation nursing in negative pressure isolation environment (regime/therapy)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "243077000",
+  "display": "Recommendation to limit sexual activity (procedure)",
+  "count": 7
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "15081005",
+  "display": "Pulmonary rehabilitation (regime/therapy)",
+  "count": 7
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "711446003",
+  "display": "Transplantation of kidney regime (regime/therapy)",
+  "count": 7
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "226007004",
+  "display": "Post-surgical wound care (regime/therapy)",
+  "count": 7
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "182809008",
+  "display": "Renal function monitoring (regime/therapy)",
+  "count": 7
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "226164007",
+  "display": "Very low sodium diet (finding)",
+  "count": 7
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "226234005",
+  "display": "Healthy diet (finding)",
+  "count": 7
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "229578001",
+  "display": "Ice bath treatment (regime/therapy)",
+  "count": 5
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "243072006",
+  "display": "Cancer education (procedure)",
+  "count": 5
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "79094001",
+  "display": "Initial psychiatric interview with mental status and evaluation (procedure)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "703993001",
+  "display": "Colonoscopy planned (situation)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "10888001",
+  "display": "Liquid diet (finding)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "103744005",
+  "display": "Administration of intravenous fluids (procedure)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "385724002",
+  "display": "Coping support management (procedure)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "88848003",
+  "display": "Psychiatric follow-up (procedure)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "225337009",
+  "display": "Suicide risk assessment (procedure)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "229580007",
+  "display": "Ice therapy (procedure)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "77476009",
+  "display": "Application of back brace (procedure)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "24165007",
+  "display": "Alcoholism counseling (procedure)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "133918004",
+  "display": "Comfort measures (regime/therapy)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "408957008",
+  "display": "Chronic pain control management (procedure)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "425680009",
+  "display": "Cognitive behavioral therapy by multidisciplinary team (regime/therapy)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "304822001",
+  "display": "Psychodynamic-interpersonal psychotherapy (regime/therapy)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "226060000",
+  "display": "Stress management (procedure)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "710081004",
+  "display": "Smoking cessation therapy (regime/therapy)",
+  "count": 1
+ }
+]

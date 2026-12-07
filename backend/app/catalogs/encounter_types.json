@@ -1,0 +1,290 @@
+[
+ {
+  "system": "http://snomed.info/sct",
+  "code": "185349003",
+  "display": "Encounter for check up (procedure)",
+  "count": 4667
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "162673000",
+  "display": "General examination of patient (procedure)",
+  "count": 3879
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "185347001",
+  "display": "Encounter for problem (procedure)",
+  "count": 3675
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "410620009",
+  "display": "Well child visit (procedure)",
+  "count": 1976
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "185345009",
+  "display": "Encounter for symptom (procedure)",
+  "count": 1707
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "424619006",
+  "display": "Prenatal visit (regime/therapy)",
+  "count": 1314
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "702927004",
+  "display": "Urgent care clinic (environment)",
+  "count": 1294
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "371883000",
+  "display": "Outpatient procedure (procedure)",
+  "count": 994
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "308335008",
+  "display": "Patient encounter procedure (procedure)",
+  "count": 914
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "50849002",
+  "display": "Emergency room admission (procedure)",
+  "count": 885
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "33879002",
+  "display": "Administration of vaccine to produce active immunity (procedure)",
+  "count": 636
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "698314001",
+  "display": "Consultation for treatment (procedure)",
+  "count": 601
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "390906007",
+  "display": "Follow-up encounter (procedure)",
+  "count": 482
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "424441002",
+  "display": "Prenatal initial visit (regime/therapy)",
+  "count": 232
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "32485007",
+  "display": "Hospital admission (procedure)",
+  "count": 230
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "36228007",
+  "display": "Ophthalmic examination and evaluation (procedure)",
+  "count": 212
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "394701000",
+  "display": "Asthma follow-up (regime/therapy)",
+  "count": 163
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "169762003",
+  "display": "Postnatal visit (regime/therapy)",
+  "count": 146
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "183460006",
+  "display": "Obstetric emergency hospital admission (procedure)",
+  "count": 145
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "439708006",
+  "display": "Home visit (procedure)",
+  "count": 124
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "439740005",
+  "display": "Postoperative follow-up visit (procedure)",
+  "count": 74
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "56876005",
+  "display": "Drug rehabilitation and detoxification (regime/therapy)",
+  "count": 50
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "270427003",
+  "display": "Patient-initiated encounter (procedure)",
+  "count": 42
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "305408004",
+  "display": "Admission to surgical department (procedure)",
+  "count": 41
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "183478001",
+  "display": "Emergency hospital admission for asthma (procedure)",
+  "count": 31
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "410410006",
+  "display": "Screening surveillance (regime/therapy)",
+  "count": 28
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "185389009",
+  "display": "Follow-up visit (procedure)",
+  "count": 25
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "183452005",
+  "display": "Emergency hospital admission (procedure)",
+  "count": 24
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "170837001",
+  "display": "Allergic disorder initial assessment (regime/therapy)",
+  "count": 24
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "305336008",
+  "display": "Admission to hospice (procedure)",
+  "count": 20
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "310061009",
+  "display": "Gynecology service (qualifier value)",
+  "count": 15
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "185317003",
+  "display": "Telephone encounter (procedure)",
+  "count": 13
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "183495009",
+  "display": "Non-urgent orthopedic admission (procedure)",
+  "count": 13
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "170838006",
+  "display": "Allergic disorder follow-up assessment (regime/therapy)",
+  "count": 12
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "305342007",
+  "display": "Admission to ward (procedure)",
+  "count": 11
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "210098006",
+  "display": "Domiciliary or rest home patient evaluation and management (procedure)",
+  "count": 10
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "453131000124105",
+  "display": "Videotelephony encounter (procedure)",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "305432006",
+  "display": "Admission to surgical transplant department (procedure)",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "397821002",
+  "display": "Patient transfer to intensive care unit (procedure)",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1505002",
+  "display": "Hospital admission for isolation (procedure)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "281036007",
+  "display": "Follow-up consultation (procedure)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "223484005",
+  "display": "Discussion about treatment (procedure)",
+  "count": 5
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "86013001",
+  "display": "Periodic reevaluation and management of healthy individual (procedure)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "79094001",
+  "display": "Initial psychiatric interview with mental status and evaluation (procedure)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "308251003",
+  "display": "Admission to clinical oncology department (procedure)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "305351004",
+  "display": "Admission to intensive care unit (procedure)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "76464004",
+  "display": "Hospital admission, for observation (procedure)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "47505003",
+  "display": "Posttraumatic stress disorder (disorder)",
+  "count": 1
+ }
+]

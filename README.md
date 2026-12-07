@@ -115,6 +115,34 @@ typed JSON for the frontend. It reads only through the FHIR API.
 Known limitation: FHIR name search and sorting cover *all* of a patient's names,
 so a patient may be found or sorted by a maiden name.
 
+### Documentation (write access)
+
+Every entry is written through the FHIR API as a standard resource, validated
+first (required fields, catalog codes, plausibility ranges such as heart rate
+20–300). Each entry records author and time; until authentication exists the
+author is the demo practitioner "Dr. Demo".
+
+| Endpoint | Creates |
+| -------- | ------- |
+| `POST /patients` | `Patient` with a generated record number (`MEDAI-…`) |
+| `PUT /patients/{id}` | Updates demographics; `409` if someone changed the patient meanwhile (`If-Match`) |
+| `POST /patients/{id}/encounters` | `Encounter` (outpatient, inpatient, emergency) |
+| `POST /patients/{id}/vitals` | One `Observation` per value, stored atomically; blood pressure as a panel; BMI derived |
+| `POST /patients/{id}/labs` | Lab `Observation`, code and unit from the lab catalog |
+| `POST /patients/{id}/conditions` | `Condition` with SNOMED CT code or free text |
+| `POST /patients/{id}/allergies` | `AllergyIntolerance` with reaction and severity |
+| `POST /patients/{id}/medications` | `MedicationRequest`, optionally linked to a diagnosis |
+| `POST /patients/{id}/careplans` | `CarePlan` with activities and treated diagnoses |
+| `POST /patients/{id}/notes` | `DocumentReference` holding the note text |
+| `PATCH /patients/{id}/{kind}/{entry}` | Status change, e.g. resolve a diagnosis, stop a drug, discharge a visit |
+| `GET /catalog/{name}?q=` | Code suggestions: `conditions`, `medications`, `allergies`, `labs`, `encounter_types`, `careplan_activities` |
+
+Nothing is deleted. A wrong entry is marked `entered-in-error`: it disappears
+from the record but stays in the FHIR version history, as clinical records must
+remain traceable. Linked visits and diagnoses must belong to the same patient.
+The catalogs are built from the Synthea data by
+[backend/scripts/build_catalogs.py](backend/scripts/build_catalogs.py).
+
 ### Local development
 
 Requires [uv](https://docs.astral.sh/uv/).
@@ -174,7 +202,7 @@ Set `BACKEND_URL` to point at a different backend.
 
 | Where | What | Command |
 | ----- | ---- | ------- |
-| Backend | ruff lint/format, 24 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
+| Backend | ruff lint/format, 63 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
 | Frontend | ESLint, TypeScript, 19 Vitest unit tests, production build | `cd frontend && npm test` |
 | End-to-end | Full stack in Docker, 10 Synthea patients imported, every endpoint and record view checked | runs in CI |
 
@@ -185,6 +213,14 @@ Set `BACKEND_URL` to point at a different backend.
 | Dataset | Source | License |
 | ------- | ------ | ------- |
 | Synthetic patients | [Synthea](https://github.com/synthetichealth/synthea) | Apache License 2.0 |
+| Code catalogs (SNOMED CT, LOINC, RxNorm codes as used by Synthea) | [backend/app/catalogs/](backend/app/catalogs/) | Terminology licenses apply, see below |
+
+The code catalogs contain only the codes and display texts that occur in the
+Synthea data. This material contains content from LOINC® (http://loinc.org),
+copyright Regenstrief Institute, Inc., available at no cost under the LOINC
+license. SNOMED CT® is owned by SNOMED International; its use is free of charge
+in member countries, including Germany. RxNorm is provided by the U.S. National
+Library of Medicine.
 
 ## Roadmap
 

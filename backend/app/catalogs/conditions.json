@@ -1,0 +1,1454 @@
+[
+ {
+  "system": "http://snomed.info/sct",
+  "code": "314529007",
+  "display": "Medication review due (situation)",
+  "count": 3441
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "73595000",
+  "display": "Stress (finding)",
+  "count": 1208
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "160903007",
+  "display": "Full-time employment (finding)",
+  "count": 1137
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "66383009",
+  "display": "Gingivitis (disorder)",
+  "count": 907
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "160904001",
+  "display": "Part-time employment (finding)",
+  "count": 695
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "444814009",
+  "display": "Viral sinusitis (disorder)",
+  "count": 532
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "422650009",
+  "display": "Social isolation (finding)",
+  "count": 429
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "423315002",
+  "display": "Limited social contact (finding)",
+  "count": 418
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "741062008",
+  "display": "Not in labor force (finding)",
+  "count": 376
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "706893006",
+  "display": "Victim of intimate partner abuse (finding)",
+  "count": 293
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "195662009",
+  "display": "Acute viral pharyngitis (disorder)",
+  "count": 288
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "80967001",
+  "display": "Dental caries",
+  "count": 275
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "10509002",
+  "display": "Acute bronchitis (disorder)",
+  "count": 254
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "72892002",
+  "display": "Normal pregnancy (finding)",
+  "count": 230
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "224299000",
+  "display": "Received higher education (finding)",
+  "count": 222
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "424393004",
+  "display": "Reports of violence in the environment (finding)",
+  "count": 210
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "162864005",
+  "display": "Body mass index 30+ - obesity (finding)",
+  "count": 200
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "73438004",
+  "display": "Unemployed (finding)",
+  "count": 183
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "714628002",
+  "display": "Prediabetes (finding)",
+  "count": 170
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "271737000",
+  "display": "Anemia (disorder)",
+  "count": 164
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "160968000",
+  "display": "Risk activity involvement (finding)",
+  "count": 161
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "82423001",
+  "display": "Chronic pain (finding)",
+  "count": 131
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "473461003",
+  "display": "Educated to high school level (finding)",
+  "count": 111
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "234949000",
+  "display": "Tooth eruption disorder",
+  "count": 103
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "278860009",
+  "display": "Chronic low back pain (finding)",
+  "count": 93
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "65363002",
+  "display": "Otitis media (disorder)",
+  "count": 89
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "40055000",
+  "display": "Chronic sinusitis (disorder)",
+  "count": 87
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "59621000",
+  "display": "Essential hypertension (disorder)",
+  "count": 86
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "10939881000119105",
+  "display": "Unhealthy alcohol drinking behavior (finding)",
+  "count": 82
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "384709000",
+  "display": "Sprain (morphologic abnormality)",
+  "count": 81
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "125605004",
+  "display": "Fracture of bone (disorder)",
+  "count": 80
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "161744009",
+  "display": "Past pregnancy history of miscarriage (situation)",
+  "count": 79
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "43878008",
+  "display": "Streptococcal sore throat (disorder)",
+  "count": 78
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "266948004",
+  "display": "Has a criminal record (finding)",
+  "count": 75
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "414545008",
+  "display": "Ischemic heart disease (disorder)",
+  "count": 69
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "312608009",
+  "display": "Laceration - injury (disorder)",
+  "count": 69
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "274531002",
+  "display": "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+  "count": 68
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1121000119107",
+  "display": "Chronic neck pain (finding)",
+  "count": 68
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "307426000",
+  "display": "Acute infective cystitis (disorder)",
+  "count": 66
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "80583007",
+  "display": "Severe anxiety (panic) (finding)",
+  "count": 61
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "5689008",
+  "display": "Chronic periodontitis",
+  "count": 58
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "44465007",
+  "display": "Sprain of ankle (disorder)",
+  "count": 56
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "105531004",
+  "display": "Housing unsatisfactory (finding)",
+  "count": 52
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "110030002",
+  "display": "Concussion injury of brain (disorder)",
+  "count": 50
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "224295006",
+  "display": "Only received primary school education (finding)",
+  "count": 50
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "237602007",
+  "display": "Metabolic syndrome X (disorder)",
+  "count": 49
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1149222004",
+  "display": "Overdose (disorder)",
+  "count": 48
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "840544004",
+  "display": "Suspected disease caused by Severe acute respiratory coronavirus 2 (situation)",
+  "count": 47
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "840539006",
+  "display": "Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder)",
+  "count": 46
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "361055000",
+  "display": "Misuses drugs (finding)",
+  "count": 46
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "31642005",
+  "display": "Acute gingivitis",
+  "count": 44
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "386661006",
+  "display": "Fever (finding)",
+  "count": 43
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "713458007",
+  "display": "Lack of access to transportation (finding)",
+  "count": 40
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "266934004",
+  "display": "Transport problem (finding)",
+  "count": 40
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "62106007",
+  "display": "Concussion with no loss of consciousness (disorder)",
+  "count": 40
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "267020005",
+  "display": "History of tubal ligation (situation)",
+  "count": 39
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "55822004",
+  "display": "Hyperlipidemia (disorder)",
+  "count": 38
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1172608001",
+  "display": "Accretion on tooth",
+  "count": 37
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "39898005",
+  "display": "Sleep disorder (disorder)",
+  "count": 32
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "428251008",
+  "display": "History of appendectomy (situation)",
+  "count": 30
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "127013003",
+  "display": "Disorder of kidney due to diabetes mellitus (disorder)",
+  "count": 30
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "49727002",
+  "display": "Cough (finding)",
+  "count": 29
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "431855005",
+  "display": "Chronic kidney disease stage 1 (disorder)",
+  "count": 29
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "2556008",
+  "display": "Periodontal disease",
+  "count": 28
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "235104008",
+  "display": "Impacted tooth",
+  "count": 27
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "239873007",
+  "display": "Osteoarthritis of knee (disorder)",
+  "count": 27
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "36955009",
+  "display": "Loss of taste (finding)",
+  "count": 26
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "75498004",
+  "display": "Acute bacterial sinusitis (disorder)",
+  "count": 26
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "70704007",
+  "display": "Sprain of wrist (disorder)",
+  "count": 25
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "19169002",
+  "display": "Miscarriage in first trimester (disorder)",
+  "count": 25
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "44054006",
+  "display": "Diabetes mellitus type 2 (disorder)",
+  "count": 25
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "399261000",
+  "display": "History of coronary artery bypass grafting (situation)",
+  "count": 25
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "90781000119102",
+  "display": "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+  "count": 25
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "48333001",
+  "display": "Burn injury (morphologic abnormality)",
+  "count": 24
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "302870006",
+  "display": "Hypertriglyceridemia (disorder)",
+  "count": 24
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "36971009",
+  "display": "Sinusitis (disorder)",
+  "count": 24
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "446654005",
+  "display": "Refugee (person)",
+  "count": 23
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "197927001",
+  "display": "Recurrent urinary tract infection (disorder)",
+  "count": 23
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "431856006",
+  "display": "Chronic kidney disease stage 2 (disorder)",
+  "count": 23
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "68496003",
+  "display": "Polyp of colon (disorder)",
+  "count": 22
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "84229001",
+  "display": "Fatigue (finding)",
+  "count": 22
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "16114001",
+  "display": "Fracture of ankle (disorder)",
+  "count": 21
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "78275009",
+  "display": "Obstructive sleep apnea syndrome (disorder)",
+  "count": 21
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "91302008",
+  "display": "Sepsis (disorder)",
+  "count": 20
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "65966004",
+  "display": "Fracture of forearm (disorder)",
+  "count": 19
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "399211009",
+  "display": "History of myocardial infarction (situation)",
+  "count": 19
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "233678006",
+  "display": "Childhood asthma (disorder)",
+  "count": 19
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "157141000119108",
+  "display": "Proteinuria due to type 2 diabetes mellitus (disorder)",
+  "count": 19
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "105995000",
+  "display": "Disorder of teeth AND/OR supporting structures",
+  "count": 18
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "196416002",
+  "display": "Impacted molars (disorder)",
+  "count": 18
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "6525002",
+  "display": "Dependent drug abuse (disorder)",
+  "count": 18
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "283385000",
+  "display": "Laceration of thigh (disorder)",
+  "count": 18
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "124171000119105",
+  "display": "Chronic intractable migraine without aura (disorder)",
+  "count": 17
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "90460009",
+  "display": "Injury of neck (disorder)",
+  "count": 17
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "39848009",
+  "display": "Whiplash injury to neck (disorder)",
+  "count": 17
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "433144002",
+  "display": "Chronic kidney disease stage 3 (disorder)",
+  "count": 17
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "403190006",
+  "display": "Epidermal burn of skin (disorder)",
+  "count": 16
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "58150001",
+  "display": "Fracture of clavicle (disorder)",
+  "count": 15
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "284549007",
+  "display": "Laceration of hand (disorder)",
+  "count": 15
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "283371005",
+  "display": "Laceration of forearm (disorder)",
+  "count": 15
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "128613002",
+  "display": "Seizure disorder (disorder)",
+  "count": 15
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1290882004",
+  "display": "History of seizure (situation)",
+  "count": 15
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "232353008",
+  "display": "Perennial allergic rhinitis with seasonal variation (disorder)",
+  "count": 14
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "241929008",
+  "display": "Acute allergic reaction (disorder)",
+  "count": 14
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "263102004",
+  "display": "Fracture subluxation of wrist (disorder)",
+  "count": 13
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "125601008",
+  "display": "Injury of knee (disorder)",
+  "count": 13
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "707251008",
+  "display": "Generalised chronic periodontitis",
+  "count": 13
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "192127007",
+  "display": "Child attention deficit disorder (disorder)",
+  "count": 13
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "24079001",
+  "display": "Atopic dermatitis (disorder)",
+  "count": 13
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "35999006",
+  "display": "Blighted ovum (disorder)",
+  "count": 12
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "398254007",
+  "display": "Pre-eclampsia (disorder)",
+  "count": 12
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "64859006",
+  "display": "Osteoporosis (disorder)",
+  "count": 12
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1187604002",
+  "display": "Serving in military service (finding)",
+  "count": 12
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "156073000",
+  "display": "Complete miscarriage (disorder)",
+  "count": 11
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "370247008",
+  "display": "Facial laceration (disorder)",
+  "count": 11
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "73430006",
+  "display": "Sleep apnea (disorder)",
+  "count": 11
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1085961000119100",
+  "display": "Dental caries on pit and fissure surface penetrating into dentin",
+  "count": 11
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "201834006",
+  "display": "Localized, primary osteoarthritis of the hand (disorder)",
+  "count": 11
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "203646004",
+  "display": "Adolescent idiopathic scoliosis (disorder)",
+  "count": 10
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "68962001",
+  "display": "Muscle pain (finding)",
+  "count": 10
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "57676002",
+  "display": "Joint pain",
+  "count": 10
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "80394007",
+  "display": "Hyperglycemia (disorder)",
+  "count": 10
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "62564004",
+  "display": "Concussion with loss of consciousness (disorder)",
+  "count": 10
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "22298006",
+  "display": "Myocardial infarction (disorder)",
+  "count": 10
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "401303003",
+  "display": "Acute ST segment elevation myocardial infarction (disorder)",
+  "count": 10
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "284551006",
+  "display": "Laceration of foot (disorder)",
+  "count": 10
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "8004003",
+  "display": "Teething syndrome",
+  "count": 10
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "367498001",
+  "display": "Seasonal allergic rhinitis (disorder)",
+  "count": 10
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "203082005",
+  "display": "Fibromyalgia (disorder)",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1086001000119108",
+  "display": "Dental caries on smooth surface penetrating into pulp",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "5602001",
+  "display": "Opioid abuse",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "248595008",
+  "display": "Sputum finding (finding)",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "66569006",
+  "display": "Retained dental root",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "698306007",
+  "display": "Awaiting transplantation of kidney (situation)",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "446096008",
+  "display": "Perennial allergic rhinitis (disorder)",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1551000119108",
+  "display": "Nonproliferative diabetic retinopathy due to type II diabetes mellitus",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "431857002",
+  "display": "Chronic kidney disease stage 4 (disorder)",
+  "count": 9
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "267036007",
+  "display": "Dyspnea (finding)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "56018004",
+  "display": "Wheezing (finding)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "401314000",
+  "display": "Acute non-ST segment elevation myocardial infarction (disorder)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "32911000",
+  "display": "Homeless (finding)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "233604007",
+  "display": "Pneumonia (disorder)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "389087006",
+  "display": "Hypoxemia (disorder)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "271825005",
+  "display": "Respiratory distress (finding)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "33737001",
+  "display": "Fracture of rib (disorder)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "403191005",
+  "display": "Partial thickness burn (disorder)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1085991000119107",
+  "display": "Dental caries on smooth surface penetrating into dentin",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "84757009",
+  "display": "Epilepsy (disorder)",
+  "count": 8
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "26929004",
+  "display": "Alzheimer's disease (disorder)",
+  "count": 7
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "183996000",
+  "display": "Sterilization requested (situation)",
+  "count": 7
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "85116003",
+  "display": "Miscarriage in second trimester (disorder)",
+  "count": 7
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "161665007",
+  "display": "History of renal transplant (situation)",
+  "count": 7
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "43724002",
+  "display": "Chill (finding)",
+  "count": 6
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "368581000119106",
+  "display": "Neuropathy due to type 2 diabetes mellitus (disorder)",
+  "count": 6
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "4356008",
+  "display": "Gingival recession",
+  "count": 6
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "254837009",
+  "display": "Malignant neoplasm of breast (disorder)",
+  "count": 6
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1085951000119102",
+  "display": "Dental caries on pit and fissure surface limited to enamel",
+  "count": 6
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "267102003",
+  "display": "Sore throat (finding)",
+  "count": 5
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "30832001",
+  "display": "Rupture of patellar tendon (disorder)",
+  "count": 5
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "718052004",
+  "display": "Asymptomatic periapical periodontitis",
+  "count": 5
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "126906006",
+  "display": "Neoplasm of prostate (disorder)",
+  "count": 5
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "92691004",
+  "display": "Carcinoma in situ of prostate (disorder)",
+  "count": 5
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "74400008",
+  "display": "Appendicitis (disorder)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "444448004",
+  "display": "Injury of medial collateral ligament of knee (disorder)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "198992004",
+  "display": "Eclampsia in pregnancy (disorder)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1085981000119109",
+  "display": "Dental caries on smooth surface limited to enamel",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "359817006",
+  "display": "Closed fracture of hip (disorder)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "713197008",
+  "display": "Recurrent rectal polyp (disorder)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "239872002",
+  "display": "Osteoarthritis of hip (disorder)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "65710008",
+  "display": "Acute respiratory failure (disorder)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "707252001",
+  "display": "Localised chronic periodontitis",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "87433001",
+  "display": "Pulmonary emphysema (disorder)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "427419006",
+  "display": "Transformed migraine (disorder)",
+  "count": 4
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "40275004",
+  "display": "Contact dermatitis (disorder)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "37849005",
+  "display": "Congenital uterine anomaly (disorder)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "109838007",
+  "display": "Overlapping malignant neoplasm of colon (disorder)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "25064002",
+  "display": "Headache (finding)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "185086009",
+  "display": "Chronic obstructive bronchitis (disorder)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "370143000",
+  "display": "Major depressive disorder (disorder)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "422587007",
+  "display": "Nausea (finding)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "239720000",
+  "display": "Tear of meniscus of knee (disorder)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "443165006",
+  "display": "Osteoporotic fracture of bone (disorder)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1086891000119105",
+  "display": "Fractured dental restorative material with loss of material",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "249497008",
+  "display": "Vomiting symptom (finding)",
+  "count": 3
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "45816000",
+  "display": "Pyelonephritis (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "267060006",
+  "display": "Diarrhea symptom (finding)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "706870000",
+  "display": "Acute pulmonary embolism (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "80753001",
+  "display": "Arrested dental caries",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "307731004",
+  "display": "Injury of tendon of the rotator cuff of shoulder (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "76571007",
+  "display": "Septic shock (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "79586000",
+  "display": "Tubal pregnancy (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "49436004",
+  "display": "Atrial fibrillation (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "120541000119103",
+  "display": "Mottled teeth",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "95417003",
+  "display": "Primary fibromyalgia syndrome (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "46177005",
+  "display": "End-stage renal disease (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1085971000119106",
+  "display": "Dental caries on pit and fissure surface penetrating into pulp",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "56786000",
+  "display": "Pulmonic valve stenosis (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "132281000119108",
+  "display": "Acute deep venous thrombosis (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "54711002",
+  "display": "Gingival enlargement",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "82212003",
+  "display": "Erosion of teeth",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "230265002",
+  "display": "Familial Alzheimer's disease of early onset (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "609496007",
+  "display": "Complication occurring during pregnancy (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "53963006",
+  "display": "Excessive attrition of teeth",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "15724005",
+  "display": "Fracture of vertebral column without spinal cord injury (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "718061004",
+  "display": "Generalised severe chronic periodontitis",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "262521009",
+  "display": "Traumatic injury of spinal cord and/or vertebral column (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "90560007",
+  "display": "Gout",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "315268008",
+  "display": "Suspected prostate cancer (situation)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "108631000119101",
+  "display": "History of autologous bone marrow transplant (situation)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "267253006",
+  "display": "Fetus with chromosomal abnormality (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "67782005",
+  "display": "Acute respiratory distress syndrome (disorder)",
+  "count": 2
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "444470001",
+  "display": "Injury of anterior cruciate ligament (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "68235000",
+  "display": "Nasal congestion (finding)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "109989006",
+  "display": "Multiple myeloma (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "408512008",
+  "display": "Body mass index 40+ - severely obese (finding)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "79619009",
+  "display": "Mitral valve stenosis (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "61977001",
+  "display": "Chronic type B viral hepatitis (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "109747007",
+  "display": "Cracked tooth",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "363406005",
+  "display": "Malignant neoplasm of colon (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "47693006",
+  "display": "Rupture of appendix (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "65510006",
+  "display": "Generalised gingival recession",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "162573006",
+  "display": "Suspected lung cancer (situation)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "449868002",
+  "display": "Smokes tobacco daily (finding)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "254637007",
+  "display": "Non-small cell lung cancer (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "36923009",
+  "display": "Major depression, single episode (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "86406008",
+  "display": "Human immunodeficiency virus infection (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "196273001",
+  "display": "Supplemental tooth",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "424132000",
+  "display": "Non-small cell carcinoma of lung, TNM stage 1 (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "60573004",
+  "display": "Aortic valve stenosis (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "698754002",
+  "display": "Chronic paralysis due to lesion of spinal cord (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "128302006",
+  "display": "Chronic hepatitis C (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "69896004",
+  "display": "Rheumatoid arthritis (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "161679004",
+  "display": "History of artificial joint (situation)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "230690007",
+  "display": "Cerebrovascular accident (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "4557003",
+  "display": "Preinfarction syndrome (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "734025005",
+  "display": "Excessive spacing of fully erupted teeth",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "770349000",
+  "display": "Sepsis caused by virus (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "93143009",
+  "display": "Leukemia, disease (disorder)",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "81629009",
+  "display": "Traumatic dislocation of temporomandibular joint",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "1501000119109",
+  "display": "Proliferative diabetic retinopathy due to type II diabetes mellitus",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "360431007",
+  "display": "Embedded tooth",
+  "count": 1
+ },
+ {
+  "system": "http://snomed.info/sct",
+  "code": "7200002",
+  "display": "Alcoholism (disorder)",
+  "count": 1
+ }
+]

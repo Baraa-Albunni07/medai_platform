@@ -122,3 +122,39 @@ class Encounter(BaseModel):
     end: datetime | None
     practitioner: str | None
     location: str | None
+
+
+class CarePlanActivity(BaseModel):
+    code: Coding
+    display: str
+    status: str | None
+
+
+class CarePlan(BaseModel):
+    id: str
+    title: str
+    description: str | None
+    status: str | None
+    start: datetime | None
+    end: datetime | None
+    author: str | None
+    activities: list[CarePlanActivity]
+    addresses: list[str]  # Condition ids the plan treats
+
+
+class Note(BaseModel):
+    id: str
+    title: str
+    type: str | None
+    status: str | None
+    date: datetime | None
+    author: str | None
+    encounter_id: str | None
+    text: str | None
+
+
+class Created(BaseModel):
+    """Response of a create: the new resource's id(s)."""
+
+    id: str
+    ids: list[str] = []

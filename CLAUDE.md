@@ -46,10 +46,24 @@ medai_platform/
   docs/           # Architektur, Screenshots
 ```
 
-## Aktuelles Projekt: F1 Patientenakte (+ F3 Datengenerator)
-Ziel: Lokaler FHIR-Server mit ca. 500 synthetischen Patienten und eine
-Web-Oberfläche zum Suchen von Patienten und Ansehen ihrer Akte
-(Stammdaten, Diagnosen, Laborwerte mit Verlaufskurven, Medikation).
+## Aktuelles Projekt: F4 Dokumentation (Schreibzugriff wie im KIS)
+Ziel: Über die Oberfläche Patienten anlegen und alles dokumentieren, was im
+Klinikalltag anfällt. Alles wird als FHIR-Ressource über die FHIR-API gespeichert.
+Nichts wird gelöscht: Fehler werden als `entered-in-error` markiert.
+Erfasser bis zur Anmeldung (X1): fester Demo-Benutzer "Dr. Demo" (Practitioner).
+Codes: SNOMED/RxNorm/LOINC-Katalog aus den Synthea-Daten, plus Freitext.
+
+Schritte:
+1. [x] Backend: Erfasser, Kataloge, Schreib-Endpunkte (Patient, Encounter,
+       Vitalwerte, Labor, Diagnose, Allergie, Verordnung, CarePlan, Notiz),
+       Statusänderungen, Tests
+2. [ ] Frontend: Neuer Patient, Stammdaten bearbeiten, Menü "Dokumentieren"
+       mit Formularen, Status-Aktionen, Tabs Behandlungsplan und Notizen
+3. [ ] CI-E2E schreibt Daten, README, Screenshots
+
+## Abgeschlossen: F1 Patientenakte (+ F3 Datengenerator)
+Lokaler FHIR-Server mit 500 synthetischen Patienten, KIS-Oberfläche auf Deutsch
+(Patientenliste, Akte mit Übersicht, Vitalwerte, Labor, Diagnosen, Medikation, Verlauf).
 
 Schritte:
 1. [x] Repo-Struktur, .gitignore, .env.example, README-Gerüst
