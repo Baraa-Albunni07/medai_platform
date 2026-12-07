@@ -194,6 +194,7 @@ services:
       ORTHANC_PASSWORD: ${ORTHANC_PASSWORD}
       FHIR_BASE_URL: http://fhir:8080/fhir
       IMAGING_PATIENTS: ${IMAGING_PATIENTS:-}
+      IMAGING_VISITS: ${IMAGING_VISITS:-}
       PYTHONUNBUFFERED: "1"
     volumes:
       - ./data/imaging/import_imaging.py:/app/import_imaging.py:ro

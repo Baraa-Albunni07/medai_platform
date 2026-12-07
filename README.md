@@ -112,7 +112,7 @@ docker compose run --rm fhir-import    # load them into the FHIR server (~15 min
 ### Load imaging studies
 
 ```bash
-docker compose run --rm imaging-import   # 8 public MRI studies, ~41 MB from TCIA (~1 min)
+docker compose run --rm imaging-import   # 10 public MRI examinations, ~256 MB from TCIA
 ```
 
 ## Imaging archive
@@ -131,7 +131,7 @@ browser ──> viewer (OHIF + nginx, :3001) ──read-only DICOMweb──> Ort
 - **Read-only proxy:** the viewer's nginx forwards only `GET` requests to
   Orthanc and adds the Orthanc login itself. The browser never sees the
   credentials and cannot upload, change or delete images through the viewer.
-- **Data:** [data/imaging/manifest.json](data/imaging/manifest.json) pins two
+- **Data:** [data/imaging/manifest.json](data/imaging/manifest.json) pins ten
   glioblastoma MRI examinations (T1, T1 with contrast, T2, FLAIR) from the
   public TCIA collection UPENN-GBM. [data/imaging/import_imaging.py](data/imaging/import_imaging.py)
   downloads them (cached in the `medai_imaging_cache` volume), uploads them to
@@ -139,8 +139,14 @@ browser ──> viewer (OHIF + nginx, :3001) ──read-only DICOMweb──> Ort
   `Endpoint` for the archive. Re-running it changes nothing.
 - **Demo assignment:** the images do not belong to the Synthea patients they are
   linked to. Every `ImagingStudy` says so in its note, and the record shows it.
-  `IMAGING_PATIENTS` in `.env` chooses the patients (comma-separated ids);
-  otherwise the first adults by id are used.
+  The importer picks a patient of the same sex who had about the same age at
+  the study date (from the de-identified DICOM header), so record and viewer
+  agree. `IMAGING_PATIENTS` (comma-separated ids) overrides the choice;
+  `IMAGING_VISITS=2` loads only the first two examinations (~41 MB, used in CI).
+- **De-identified data only:** the TCIA images carry no names, birth dates or
+  institutions (`PatientIdentityRemoved: YES`, DICOM PS 3.15 Annex E); only age
+  and sex remain. Do not attempt to re-identify people or link the images with
+  other data.
 - Synthea itself writes `ImagingStudy` entries without images (e.g. X-rays).
   The record lists them as "keine Bilder"; only studies in the archive get a
   viewer link.
@@ -279,7 +285,7 @@ Set `BACKEND_URL` to point at a different backend.
 | ------- | ------ | ------- |
 | Synthetic patients | [Synthea](https://github.com/synthetichealth/synthea) | Apache License 2.0 |
 | Code catalogs (SNOMED CT, LOINC, RxNorm codes as used by Synthea) | [backend/app/catalogs/](backend/app/catalogs/) | Terminology licenses apply, see below |
-| Brain MRI, 2 examinations (UPENN-GBM collection, [The Cancer Imaging Archive](https://www.cancerimagingarchive.net/)) | [doi:10.7937/TCIA.709X-DN49](https://doi.org/10.7937/TCIA.709X-DN49) | Creative Commons Attribution 4.0 (CC BY 4.0) |
+| Brain MRI, 10 examinations (UPENN-GBM collection, [The Cancer Imaging Archive](https://www.cancerimagingarchive.net/)) | [doi:10.7937/TCIA.709X-DN49](https://doi.org/10.7937/TCIA.709X-DN49) | Creative Commons Attribution 4.0 (CC BY 4.0) |
 
 The code catalogs contain only the codes and display texts that occur in the
 Synthea data. This material contains content from LOINC® (http://loinc.org),

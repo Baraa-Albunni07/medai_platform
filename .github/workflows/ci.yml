@@ -58,6 +58,8 @@ jobs:
     timeout-minutes: 25
     env:
       SYNTHEA_POPULATION: "10"
+      # Only the first two examinations of the manifest (~41 MB) to keep CI fast
+      IMAGING_VISITS: "2"
     steps:
       - uses: actions/checkout@v7
 

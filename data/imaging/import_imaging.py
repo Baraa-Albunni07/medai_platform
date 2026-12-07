@@ -8,8 +8,10 @@ Environment:
     ORTHANC_USERNAME   Orthanc login
     ORTHANC_PASSWORD
     FHIR_BASE_URL      FHIR base URL (default http://fhir:8080/fhir)
+    IMAGING_VISITS     optional, load only the first N examinations of the manifest
     IMAGING_PATIENTS   optional, comma-separated FHIR Patient ids to link the
-                       visits to (in manifest order); default: first adults by id
+                       examinations to (in manifest order); default: matched by
+                       sex and age, see choose_patient()
     CACHE_DIR          where downloaded series are kept (default /cache)
 
 Steps:
@@ -17,8 +19,9 @@ Steps:
      (TCIA NBIA API, public collection, no login) and cache the ZIP.
   2. Upload every DICOM instance to Orthanc (REST API, POST /instances).
   3. For every DICOM study, create or update a FHIR ImagingStudy that points to
-     a patient. The images do NOT belong to that patient: the link is a
-     labelled demo assignment, written into ImagingStudy.note.
+     a patient of the same sex who had about the same age at the study date.
+     The images do NOT belong to that patient: the link is a labelled demo
+     assignment, written into ImagingStudy.note.
 
 Idempotent: Orthanc ignores instances it already has, and ImagingStudy is
 written with a conditional update on the Study Instance UID.
@@ -110,22 +113,36 @@ def orthanc_study(study_uid: str) -> dict:
 # --- 3. FHIR -----------------------------------------------------------------
 
 
-def demo_patients(count: int) -> list[str]:
-    """Patients listed in IMAGING_PATIENTS first, the rest filled automatically."""
-    chosen = [p.strip() for p in os.environ.get("IMAGING_PATIENTS", "").split(",") if p.strip()][:count]
-    # Fill up with adults first (the MRI data is from adults), then anyone;
-    # stable order by id gives the same assignment on every run.
-    for query in (
-        f"Patient?birthdate=le2005-01-01&_sort=_id&_count={count * 2}&_elements=id",
-        f"Patient?_sort=_id&_count={count * 2}&_elements=id",
-    ):
-        if len(chosen) >= count:
-            break
-        candidates = [entry["resource"]["id"] for entry in fhir("GET", query).get("entry", [])]
-        chosen += [pid for pid in candidates if pid not in chosen][: count - len(chosen)]
-    if len(chosen) < count:
-        sys.exit("Not enough patients in the FHIR server to link the imaging studies to")
-    return chosen
+def dicom_demographics(study_uid: str) -> tuple[str | None, int | None]:
+    """Sex ("M"/"F") and age in years at the study date, from the DICOM header."""
+    study = orthanc_study(study_uid)
+    instance = json.loads(http("GET", f"{ORTHANC}/studies/{study['ID']}/instances", headers=ORTHANC_AUTH))[0]
+    tags = json.loads(http("GET", f"{ORTHANC}/instances/{instance['ID']}/simplified-tags", headers=ORTHANC_AUTH))
+    age = tags.get("PatientAge", "")  # e.g. "049Y"
+    years = int(age[:3]) if len(age) == 4 and age[:3].isdigit() and age.endswith("Y") else None
+    return tags.get("PatientSex") or None, years
+
+
+def choose_patient(sex: str | None, age: int | None, study_date: str, used: set[str]) -> str:
+    """A patient of the same sex who was about as old at the study date as the
+    person in the images, so record and viewer agree (stable order by id).
+    Widens the age window step by step; never reuses a patient."""
+    gender = {"M": "male", "F": "female"}.get(sex or "")
+    year = int(study_date[:4]) if study_date[:4].isdigit() else None
+    queries = []
+    if gender and age is not None and year:
+        for window in (3, 8, 15):
+            born = year - age
+            queries.append(f"gender={gender}&birthdate=ge{born - window}-01-01&birthdate=le{born + window}-12-31")
+    if gender:
+        queries.append(f"gender={gender}&birthdate=le2005-01-01")
+    queries.append("birthdate=le2005-01-01")
+    for query in queries:
+        bundle = fhir("GET", f"Patient?{query}&_sort=_id&_count={len(used) + 20}&_elements=id")
+        for entry in bundle.get("entry", []):
+            if entry["resource"]["id"] not in used:
+                return entry["resource"]["id"]
+    sys.exit("Not enough patients in the FHIR server to link the imaging studies to")
 
 
 def ensure_endpoint() -> None:
@@ -191,21 +208,32 @@ def main() -> int:
         print(__doc__)
         return 2
     manifest = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    visits = manifest["visits"]
-    patients = demo_patients(len(visits))
+    limit = int(os.environ.get("IMAGING_VISITS") or 0)
+    visits = manifest["visits"][:limit] if limit > 0 else manifest["visits"]
+    override = [p.strip() for p in os.environ.get("IMAGING_PATIENTS", "").split(",") if p.strip()]
     ensure_endpoint()
-    print(f"Collection {manifest['collection']} ({manifest['license']})")
+    print(f"Collection {manifest['collection']} ({manifest['license']}), {len(visits)} examinations")
 
-    for visit, patient_id in zip(visits, patients, strict=True):
-        print(f"{visit['tcia_patient_id']} ({visit['study_date']}) -> Patient/{patient_id}")
+    used: set[str] = set()
+    for index, visit in enumerate(visits):
+        uploaded = {}
         for series in visit["series"]:
-            data = download_series(series["series_instance_uid"])
-            uploaded = upload_series(data)
+            uploaded[series["label"]] = upload_series(download_series(series["series_instance_uid"]))
+        sex, age = dicom_demographics(visit["series"][0]["study_instance_uid"])
+        if index < len(override):
+            patient_id = override[index]
+        else:
+            patient_id = choose_patient(sex, age, visit["study_date"], used)
+        used.add(patient_id)
+        print(f"{visit['tcia_patient_id']} ({visit['study_date']}, {sex or '?'}, {age if age is not None else '?'} y) "
+              f"-> Patient/{patient_id}")
+        for series in visit["series"]:
             study = orthanc_study(series["study_instance_uid"])
             resource = imaging_study(series, visit, manifest, study, patient_id)
             identifier = urllib.parse.quote(f"urn:dicom:uid|urn:oid:{series['study_instance_uid']}", safe="")
             stored = fhir("PUT", f"ImagingStudy?identifier={identifier}", resource)
-            print(f"  {series['label']:<6} {uploaded:>4} images -> Orthanc, FHIR ImagingStudy/{stored.get('id')}")
+            print(f"  {series['label']:<6} {uploaded[series['label']]:>4} images -> Orthanc, "
+                  f"FHIR ImagingStudy/{stored.get('id')}")
 
     stats = json.loads(http("GET", f"{ORTHANC}/statistics", headers=ORTHANC_AUTH))
     print(f"Orthanc now holds {stats['CountStudies']} studies, {stats['CountInstances']} images "

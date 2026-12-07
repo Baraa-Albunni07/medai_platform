@@ -80,6 +80,310 @@
           "file_size": 4574636
         }
       ]
+    },
+    {
+      "tcia_patient_id": "UPENN-GBM-00318",
+      "study_date": "2005-06-26",
+      "series": [
+        {
+          "label": "T1",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.102709950177624968235650077485903952300",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.295663743754661617359907629542143743015",
+          "description": "AX T1 PRE : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3760852
+        },
+        {
+          "label": "T1-KM",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.253821568808153797978502444767739913863",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.318205516165340885199143439455053489787",
+          "description": "AX T1  POST : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3762792
+        },
+        {
+          "label": "T2",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.337590360490840212933555347338503084833",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.62163499422037399058220054549002879534",
+          "description": "AX T2 : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 14771168
+        },
+        {
+          "label": "FLAIR",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.333746470506674420836407625186441449511",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.95879686492310445054162063193484751460",
+          "description": "AX FLAIR: Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3761772
+        }
+      ]
+    },
+    {
+      "tcia_patient_id": "UPENN-GBM-00309",
+      "study_date": "2002-03-25",
+      "series": [
+        {
+          "label": "T1",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.50418357859866102107179046273563923712",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.22571954401759221789365762866679003241",
+          "description": "T1 AXIAL: Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3761376
+        },
+        {
+          "label": "T1-KM",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.157912844903621468310725168830223336003",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.45968409312432038220998695651708502011",
+          "description": "AX T1 SE FC POST: Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3763724
+        },
+        {
+          "label": "T2",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.231138077364576016053080534643011812585",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.68538240708133445701919151021564113804",
+          "description": "T2 AXIAL: Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 14772124
+        },
+        {
+          "label": "FLAIR",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.38806425162098562720050461186719542429",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.91168523022812240883158310478502510834",
+          "description": "FLAIR AXIAL : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3762768
+        }
+      ]
+    },
+    {
+      "tcia_patient_id": "UPENN-GBM-00485",
+      "study_date": "2011-10-10",
+      "series": [
+        {
+          "label": "T1",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.133346476504302754373062148721532475547",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.279484928015453067025648621196607334497",
+          "description": "AX T1 PRE : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3764184
+        },
+        {
+          "label": "T1-KM",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.126963855915009074574228828040715215511",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.279848513008413206023227333691466972923",
+          "description": "AX T1  POST : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3766304
+        },
+        {
+          "label": "T2",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.138288124805157406122101564181784144125",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.279649833213393025201918109541151560880",
+          "description": "AX T2 : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 14774492
+        },
+        {
+          "label": "FLAIR",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.300901371311190138575793476087246159077",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.278284841289633142260027450935398608204",
+          "description": "AX FLAIR: Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3765076
+        }
+      ]
+    },
+    {
+      "tcia_patient_id": "UPENN-GBM-00509",
+      "study_date": "2012-03-06",
+      "series": [
+        {
+          "label": "T1",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.52829623699592438055483362825733417480",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.231408916331047673656070306769908202180",
+          "description": "AX T1 PRE : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3765382
+        },
+        {
+          "label": "T1-KM",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.227764253152427178321349822750044894371",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.94177124273142291504741661311339152576",
+          "description": "AX T1  POST : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3767550
+        },
+        {
+          "label": "T2",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.1058688116217913391193497549876996483",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.287435715635513279298577826797225882310",
+          "description": "AX T2 : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 14777594
+        },
+        {
+          "label": "FLAIR",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.59387836206221898530682772798365478835",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.236828189803534798215656881908868018377",
+          "description": "AX FLAIR: Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3766284
+        }
+      ]
+    },
+    {
+      "tcia_patient_id": "UPENN-GBM-00536",
+      "study_date": "2012-12-16",
+      "series": [
+        {
+          "label": "T1",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.61389333927592969872375227459802971745",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.178790571070884951957875927843133646811",
+          "description": "AX T1 PRE : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3765978
+        },
+        {
+          "label": "T1-KM",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.251156230983185719704574964820165262811",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.31569479557806577809402883512898024175",
+          "description": "AX T1  POST : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3768146
+        },
+        {
+          "label": "T2",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.208704153916823599609362774918618151271",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.29932425519986673535373254749685805467",
+          "description": "AX T2 : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 14778174
+        },
+        {
+          "label": "FLAIR",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.214130548401644580814151409295663626270",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.253902025674574663855406405117489146170",
+          "description": "AX FLAIR: Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3766926
+        }
+      ]
+    },
+    {
+      "tcia_patient_id": "UPENN-GBM-00486",
+      "study_date": "2012-02-13",
+      "series": [
+        {
+          "label": "T1",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.182161995617763549966721911916922179485",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.151207946206786044272845059199929503313",
+          "description": "AX T1 PRE : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3238220
+        },
+        {
+          "label": "T1-KM",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.124357940058321710023130047237089653999",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.331692877218106375967008084454411269647",
+          "description": "AX T1  POST : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3240392
+        },
+        {
+          "label": "T2",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.182901795412375194059305607015452145709",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.203056045001965445198050902017447011961",
+          "description": "AX T2 : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 12677716
+        },
+        {
+          "label": "FLAIR",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.103416537627558208611192336221425000681",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.278864998229590197039824647556539333518",
+          "description": "AX FLAIR: Processed_CaPTk",
+          "image_count": 60,
+          "file_size": 8043624
+        }
+      ]
+    },
+    {
+      "tcia_patient_id": "UPENN-GBM-00484",
+      "study_date": "2012-03-09",
+      "series": [
+        {
+          "label": "T1",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.319245398021151982935711205366715309238",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.252201170359478746704211799774330188071",
+          "description": "Ax T1 Pre : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3503704
+        },
+        {
+          "label": "T1-KM",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.198044668218919075085371302849733603839",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.289810060538624880532882934985802387046",
+          "description": "Ax T1 Post: Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3505624
+        },
+        {
+          "label": "T2",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.145183192647020745884615492379487335794",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.120782925323614766123882400428515238262",
+          "description": "Axial T2 tse: Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 13729510
+        },
+        {
+          "label": "FLAIR",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.319737542407669766302933016405210586753",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.192485323626688003469557332330697776049",
+          "description": "Axial Flair T2: Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 7765380
+        }
+      ]
+    },
+    {
+      "tcia_patient_id": "UPENN-GBM-00570",
+      "study_date": "2013-04-17",
+      "series": [
+        {
+          "label": "T1",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.82579327125398012278108504413582682347",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.252034113659621504676931014455247386602",
+          "description": "Ax T1 Pre : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3503956
+        },
+        {
+          "label": "T1-KM",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.40935674632732492278069596589446243591",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.53678775595706426127285296042370559679",
+          "description": "Ax T1 Post: Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 3505946
+        },
+        {
+          "label": "T2",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.273931876936120079520293612510152006577",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.200354241583841223822977136480841253177",
+          "description": "Axial T2 tse: Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 13730000
+        },
+        {
+          "label": "FLAIR",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.217232145262074766109688571315843854763",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.203324629058645531164096266270241552919",
+          "description": "Axial Flair T2 POST : Processed_CaPTk",
+          "image_count": 32,
+          "file_size": 7768122
+        }
+      ]
     }
   ]
 }
