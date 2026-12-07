@@ -57,7 +57,7 @@ Schritte:
 3. [x] Synthea: 500 Patienten erzeugen, Import-Skript in den FHIR-Server
 4. [x] FastAPI: /patients (Suche, Paging), /patients/{id},
        /patients/{id}/labs, /patients/{id}/conditions, /patients/{id}/medications
-5. [ ] Frontend: Suchseite + Patientenseite mit Laborkurven
+5. [x] Frontend: Suchseite + Patientenseite mit Laborkurven
 6. [ ] Tests (pytest), GitHub Actions CI, README mit Screenshots
 
 ## Roadmap danach

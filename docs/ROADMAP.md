@@ -86,7 +86,7 @@ trend charts, medication.
 | 2 | docker compose: HAPI FHIR + PostgreSQL with healthchecks | ✅ |
 | 3 | Synthea: generate 500 patients, idempotent import into the FHIR server | ✅ |
 | 4 | FastAPI: `/patients` (search, paging), `/patients/{id}`, `/patients/{id}/labs`, `/patients/{id}/conditions`, `/patients/{id}/medications` | ✅ |
-| 5 | Frontend: patient search page and patient page with lab trend charts | ⏳ |
+| 5 | Frontend: patient search page and patient page with lab trend charts | ✅ |
 | 6 | Tests (pytest), GitHub Actions CI, README with screenshots | ⏳ |
 
 **Done when:** `docker compose up` plus two tool commands give a working patient

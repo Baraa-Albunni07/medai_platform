@@ -51,13 +51,14 @@ docker compose ps       # wait until "fhir" shows (healthy); first start takes a
 
 | Service | URL |
 | ------- | --- |
+| **Patient record (web app)** | http://localhost:3000 |
 | Backend API docs (Swagger) | http://localhost:8000/docs |
 | FHIR API (R4) | http://localhost:8080/fhir |
 | Capability statement | http://localhost:8080/fhir/metadata |
 | HAPI web tester | http://localhost:8080 |
 | Swagger UI | http://localhost:8080/fhir/swagger-ui/index.html |
 
-The FHIR server is bound to `127.0.0.1` only, because it has no authentication
+All services are bound to `127.0.0.1` only, because there is no authentication
 yet. PostgreSQL is not exposed to the host at all: every component talks to the
 FHIR API. Data persists in the Docker volume `medai_pgdata`; `docker compose down -v`
 deletes it.
@@ -108,6 +109,29 @@ uv run python -m uvicorn app.main:app --reload --port 8001
 
 `python -m uvicorn` instead of plain `uvicorn`: Windows Smart App Control may
 block the unsigned `uvicorn.exe` launcher inside the virtual environment.
+
+## Frontend
+
+Next.js app in [frontend/](frontend/) (App Router, TypeScript, Tailwind, Recharts).
+
+- **Patient search** with paging; the search lives in the URL and works without JavaScript.
+- **Patient record:** demographics, lab results with sparklines and a trend chart
+  per test (hover tooltip, table view), diagnoses split into active and history
+  (social findings hidden by default), medication grouped per drug.
+- Data is fetched **server-side** from the backend; the browser never calls the
+  backend or FHIR directly. Pages use Cache Components: a static shell renders
+  instantly and patient data streams in. Patient data is never cached.
+- Light and dark mode; chart colors are validated for contrast.
+
+### Local development
+
+```bash
+cd frontend
+npm install
+npm run dev     # http://localhost:3000, expects the backend on 127.0.0.1:8000
+```
+
+Set `BACKEND_URL` to point at a different backend.
 
 ## Data and licenses
 

@@ -67,6 +67,26 @@ services:
       retries: 5
       start_period: 10s
 
+  # Next.js frontend (frontend/). Fetches data server-side from the backend;
+  # the browser only talks to this service.
+  frontend:
+    build: ./frontend
+    image: medai/frontend:dev
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/patients"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
   # --- Tools: run on demand only, e.g. `docker compose run --rm synthea` ---
 
   # Generates synthetic patients as FHIR R4 bundles into the synthea_output volume

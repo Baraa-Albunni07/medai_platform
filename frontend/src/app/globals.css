@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Design tokens. Chart colors follow the validated dataviz reference palette
+   (series-1 blue, recessive grid/axis grays); dark mode has its own steps. */
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --ink: #191919;
+  --ink-muted: #666666;
+  --border: rgba(11, 11, 11, 0.1);
+  --accent: #2370cd;
+  --series-1: #257de0;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --spark: #9c9c9c;
+  --notice-bg: #fff7e6;
+  --notice-ink: #6b4500;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --ink: #efefef;
+    --ink-muted: #9c9c9c;
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: #519ced;
+    --series-1: #338ced;
+    --grid: #303030;
+    --axis: #474747;
+    --spark: #666666;
+    --notice-bg: #2a2110;
+    --notice-ink: #f2c46b;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--border);
+  --color-accent: var(--accent);
+  --color-notice: var(--notice-bg);
+  --color-notice-ink: var(--notice-ink);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
