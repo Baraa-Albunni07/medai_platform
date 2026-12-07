@@ -9,7 +9,9 @@ const active = "bg-sidebar-2 font-medium text-white";
 
 /** Sidebar link that highlights itself for its section (needs the URL, so client-side). */
 export function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
-  const isActive = usePathname().startsWith(href);
+  const pathname = usePathname();
+  // "/" would prefix-match every page: the start page is active only on itself.
+  const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
   return (
     <Link
       href={href}

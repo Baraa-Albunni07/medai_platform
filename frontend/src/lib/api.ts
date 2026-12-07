@@ -167,9 +167,17 @@ async function get<T>(path: string): Promise<T> {
 
 const id = (patientId: string) => encodeURIComponent(patientId);
 
-export function searchPatients(query: { name?: string; page?: number; pageSize?: number }) {
+export function searchPatients(query: {
+  name?: string;
+  birthdate?: string;
+  identifier?: string;
+  page?: number;
+  pageSize?: number;
+}) {
   const params = new URLSearchParams();
   if (query.name) params.set("name", query.name);
+  if (query.birthdate) params.set("birthdate", query.birthdate);
+  if (query.identifier) params.set("identifier", query.identifier);
   params.set("page", String(query.page ?? 1));
   params.set("page_size", String(query.pageSize ?? 20));
   return get<PatientPage>(`/patients?${params}`);
@@ -207,6 +215,16 @@ export type ArchivedStudy = ImagingStudy & { patient: PatientSummary | null };
 
 /** All studies with images in the archive, each with its patient. */
 export const getArchive = () => get<ArchivedStudy[]>("/imaging/studies");
+
+export type Worklist = {
+  patients_total: number;
+  patients_registered: number;
+  open_encounters_total: number;
+  archived_studies: number;
+  open_encounters: (Encounter & { patient: PatientSummary | null })[];
+};
+
+export const getWorklist = () => get<Worklist>("/worklist");
 
 export function searchCatalog(name: string, q: string, limit = 15) {
   const params = new URLSearchParams({ q, limit: String(limit) });

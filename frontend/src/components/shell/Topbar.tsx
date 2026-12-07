@@ -12,7 +12,7 @@ export function Topbar() {
         <input
           id="global-search"
           name="q"
-          placeholder="Patient suchen (Name) …"
+          placeholder="Patient suchen: Name, Geburtsdatum oder PID …"
           className="border-line bg-surface-2 focus:border-accent focus:bg-surface w-full rounded-md border py-1.5 pl-8 pr-3 text-[13px] outline-none"
         />
       </form>

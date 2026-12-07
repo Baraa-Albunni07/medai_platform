@@ -14,8 +14,9 @@ research) docking onto shared patient data via **FHIR R4**.
 ![Patient record overview: banner with allergies, vital signs, diagnoses, medication, visits and labs](docs/screenshots/patient-overview.png)
 
 <details>
-<summary>More screenshots: imaging and viewer, documentation, lab report, vital signs, care plans, notes, patient list, dark mode</summary>
+<summary>More screenshots: start page, imaging and viewer, documentation, lab report, vital signs, care plans, notes, patient list, dark mode</summary>
 
+![Start page: key figures, open visits, recently opened records, latest imaging](docs/screenshots/start-page.png)
 ![Imaging archive: all examinations with patient and viewer link](docs/screenshots/imaging-archive.png)
 ![Imaging tab with a viewer link](docs/screenshots/patient-imaging.png)
 ![Brain MRI (FLAIR) in the OHIF viewer](docs/screenshots/viewer-mri.png)
@@ -159,7 +160,7 @@ typed JSON for the frontend. It reads only through the FHIR API.
 
 | Endpoint | Returns |
 | -------- | ------- |
-| `GET /patients?name=&page=&page_size=` | Patient search with paging and age, sorted by family name |
+| `GET /patients?name=&birthdate=&identifier=&page=&page_size=` | Patient search by name, date of birth and/or patient number, with paging and age, sorted by family name |
 | `GET /patients/{id}` | Demographics and contact data |
 | `GET /patients/{id}/conditions?clinical_status=` | Diagnoses, newest first, with SNOMED semantic tag (`disorder`, `finding`, ...) |
 | `GET /patients/{id}/labs` | Numeric lab results grouped by LOINC code into time series |
@@ -168,6 +169,7 @@ typed JSON for the frontend. It reads only through the FHIR API.
 | `GET /patients/{id}/encounters` | Visits and stays (outpatient, inpatient, emergency), newest first |
 | `GET /patients/{id}/imaging` | Imaging studies; `viewable` marks those with images in the archive |
 | `GET /imaging/studies` | All studies with images in the archive, each with its patient |
+| `GET /worklist` | Start page: key figures and open visits across all patients |
 | `GET /patients/{id}/medications?status=` | Medication orders, newest first |
 | `GET /health` | Backend status and FHIR reachability |
 
@@ -232,7 +234,12 @@ licensed terminology mapping.
 
 - **App shell:** module sidebar (patient record active; imaging archive and the
   AI modules from the roadmap shown as planned) and a global quick search.
+- **Arbeitsplatz (start page):** key figures, open visits across all patients,
+  recently opened records (remembered in this browser only) and the latest
+  imaging examinations.
 - **Patient list:** dense table with name, sex, date of birth, age and patient ID.
+  One search field understands names, dates of birth (`27.06.1981`) and patient
+  numbers (`MEDAI-…` or a full Synthea id), also combined (`Müller 12.03.1960`).
 - **Patient record:** a sticky banner with identity, allergies and active
   diagnoses, and six views:
   - *Übersicht* – latest vital signs (values older than six months shown muted),
@@ -273,8 +280,8 @@ Set `BACKEND_URL` to point at a different backend.
 
 | Where | What | Command |
 | ----- | ---- | ------- |
-| Backend | ruff lint/format, 67 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
-| Frontend | ESLint, TypeScript, 31 Vitest unit tests, production build | `cd frontend && npm test` |
+| Backend | ruff lint/format, 70 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
+| Frontend | ESLint, TypeScript, 39 Vitest unit tests, production build | `cd frontend && npm test` |
 | End-to-end | Full stack in Docker, 10 Synthea patients imported, every endpoint and record view checked; then a patient is created and documented in every area ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
 
 [GitHub Actions](.github/workflows/ci.yml) runs all three on every push and pull request.

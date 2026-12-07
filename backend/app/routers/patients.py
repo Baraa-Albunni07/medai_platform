@@ -41,10 +41,21 @@ Fhir = Annotated[FhirClient, Depends(get_fhir)]
 async def search_patients(
     fhir: Fhir,
     name: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
+    birthdate: Annotated[date | None, Query(description="Exact date of birth")] = None,
+    identifier: Annotated[
+        str | None,
+        Query(
+            min_length=3,
+            max_length=64,
+            pattern=r"^[A-Za-z0-9\-.]+$",
+            description="Patient number (e.g. MEDAI-1A2B3C4D) or full Synthea id",
+        ),
+    ] = None,
     page: Annotated[int, Query(ge=1, le=1000)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PatientPage:
-    """Search patients by (part of) a name, sorted by family name."""
+    """Search patients by (part of) a name, exact date of birth and/or patient
+    number; criteria combine. Sorted by family name."""
     params = {
         "_count": page_size,
         "_offset": (page - 1) * page_size,
@@ -53,6 +64,12 @@ async def search_patients(
     }
     if name:
         params["name"] = name
+    if birthdate:
+        params["birthdate"] = birthdate.isoformat()
+    if identifier:
+        # Token search on the value matches any identifier system: our MRNs
+        # (MEDAI-…) as well as the record numbers Synthea assigns.
+        params["identifier"] = identifier
     bundle = await fhir.search("Patient", params)
     return PatientPage(
         items=[mappers.to_patient_summary(p, today=date.today()) for p in entries(bundle)],

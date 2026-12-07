@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AlertIcon } from "@/components/icons";
 import { DocumentMenu } from "@/components/patient/DocumentMenu";
 import { PatientTabs } from "@/components/patient/PatientTabs";
+import { RememberPatient } from "@/components/patient/RememberPatient";
 import { getAllergies, getConditions, getEncounters, getPatient, NotFoundError } from "@/lib/api";
 import { formatDate, formatPatientName, shortId, withoutSemanticTag } from "@/lib/format";
 import { isNonDisease } from "@/lib/grouping";
@@ -47,6 +48,7 @@ export async function PatientBanner({ patientId }: { patientId: string }) {
   return (
     <div className="border-line bg-surface sticky top-0 z-10 border-b shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
       <title>{`${name} · MedAI`}</title>
+      <RememberPatient patient={{ id: patientId, name, birthDate: patient.birth_date, gender: patient.gender }} />
       <div className="flex flex-wrap items-start gap-x-6 gap-y-2 px-4 pb-2 pt-3">
         <div className="flex items-center gap-3">
           <div className="bg-accent-soft text-accent grid size-10 place-items-center rounded-full text-[14px] font-semibold">

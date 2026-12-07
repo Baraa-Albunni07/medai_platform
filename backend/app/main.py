@@ -21,7 +21,7 @@ from app.fhir_client import (
     FhirUnavailableError,
 )
 from app.recorder import Recorder
-from app.routers import catalog, documentation, imaging, patients
+from app.routers import catalog, documentation, imaging, patients, worklist
 from app.status import StatusNotAllowedError
 
 DISCLAIMER = "Research prototype with synthetic data. Not a medical device, not for diagnosis."
@@ -54,6 +54,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(documentation.router)
     app.include_router(catalog.router)
     app.include_router(imaging.router)
+    app.include_router(worklist.router)
 
     @app.exception_handler(FhirNotFoundError)
     async def not_found(_: Request, __: FhirNotFoundError) -> JSONResponse:

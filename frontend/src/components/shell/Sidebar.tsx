@@ -6,6 +6,7 @@ import {
   BrainIcon,
   DocumentIcon,
   HeartPulseIcon,
+  HomeIcon,
   ImageIcon,
   UsersIcon,
 } from "@/components/icons";
@@ -20,6 +21,7 @@ type NavItem = {
 };
 
 const CLINIC: NavItem[] = [
+  { label: "Arbeitsplatz", href: "/", icon: HomeIcon },
   { label: "Patienten", href: "/patients", icon: UsersIcon },
   { label: "Bildarchiv", href: "/imaging", icon: ImageIcon },
 ];

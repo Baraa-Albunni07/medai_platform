@@ -7,6 +7,7 @@ import { Empty, PageHeader } from "@/components/ui";
 import { searchPatients } from "@/lib/api";
 import { formatDate, formatPatientName, shortId } from "@/lib/format";
 import { genderLabel } from "@/lib/labels";
+import { describeQuery, parsePatientQuery } from "@/lib/search";
 
 export const metadata: Metadata = { title: "Patienten" };
 
@@ -28,7 +29,8 @@ async function PatientList({ searchParams }: Pick<PageProps<"/patients">, "searc
   const params = await searchParams;
   const query = (typeof params.q === "string" ? params.q : "").trim().slice(0, 100);
   const page = Math.max(1, Number(params.page) || 1);
-  const result = await searchPatients({ name: query || undefined, page, pageSize: PAGE_SIZE });
+  const criteria = parsePatientQuery(query);
+  const result = await searchPatients({ ...criteria, page, pageSize: PAGE_SIZE });
   const pageCount = Math.max(1, Math.ceil(result.total / PAGE_SIZE));
   const from = result.total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
   const to = Math.min(page * PAGE_SIZE, result.total);
@@ -39,21 +41,21 @@ async function PatientList({ searchParams }: Pick<PageProps<"/patients">, "searc
         title="Patienten"
         meta={
           query
-            ? `${result.total} Treffer für „${query}“`
+            ? `${result.total} Treffer für ${describeQuery(criteria, formatDate)}`
             : `${result.total} Patienten im FHIR-Server`
         }
       >
         <form action="/patients" role="search" className="relative">
           <label htmlFor="q" className="sr-only">
-            Nach Name suchen
+            Name, Geburtsdatum oder PID
           </label>
           <SearchIcon className="text-ink-3 pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2" />
           <input
             id="q"
             name="q"
             defaultValue={query}
-            placeholder="Name"
-            className="border-line bg-surface focus:border-accent w-64 rounded-md border py-1.5 pl-8 pr-3 outline-none"
+            placeholder="Name, Geburtsdatum oder PID"
+            className="border-line bg-surface focus:border-accent w-72 rounded-md border py-1.5 pl-8 pr-3 outline-none"
           />
         </form>
         {query && (
@@ -92,7 +94,9 @@ async function PatientList({ searchParams }: Pick<PageProps<"/patients">, "searc
                   <td>{genderLabel(p.gender)}</td>
                   <td className="tabular">{formatDate(p.birth_date)}</td>
                   <td className="tabular text-right">{p.age ?? "—"}</td>
-                  <td className="text-ink-3 tabular font-mono text-[12px]">{shortId(p.mrn ?? p.id)}</td>
+                  <td className="text-ink-3 tabular font-mono text-[12px]" title={p.mrn ?? p.id}>
+                    {shortId(p.mrn ?? p.id)}
+                  </td>
                   <td className="text-ink-3 text-[12px]">{p.deceased ? "verstorben" : ""}</td>
                 </tr>
               ))}

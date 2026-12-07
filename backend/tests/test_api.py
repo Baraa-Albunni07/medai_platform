@@ -181,3 +181,57 @@ def test_archive_lists_studies_with_their_patient(client, fhir_mock):
     params = route.calls.last.request.url.params
     assert params["endpoint"] == "Endpoint/medai-orthanc-dicomweb"
     assert params["_include"] == "ImagingStudy:subject"
+
+
+def test_search_by_birthdate_and_identifier(client, fhir_mock):
+    route = fhir_mock.get("/Patient").respond(json=bundle(patient("p1"), total=1))
+
+    response = client.get(
+        "/patients", params={"birthdate": "1980-06-15", "identifier": "MEDAI-1A2B3C4D"}
+    )
+
+    assert response.status_code == 200
+    sent = route.calls.last.request.url.params
+    assert sent["birthdate"] == "1980-06-15"
+    assert sent["identifier"] == "MEDAI-1A2B3C4D"
+
+
+def test_search_rejects_malformed_identifier(client):
+    assert client.get("/patients", params={"identifier": "x|y"}).status_code == 422
+    assert client.get("/patients", params={"birthdate": "15.06.1980"}).status_code == 422
+
+
+def test_worklist_counts_and_open_encounters_with_patient(client, fhir_mock):
+    def by_params(request):
+        params = request.url.params
+        if request.url.path.endswith("/Patient"):
+            total = 3 if "identifier" in params else 500
+            return httpx.Response(200, json={"resourceType": "Bundle", "total": total})
+        return httpx.Response(200, json={"resourceType": "Bundle", "total": 40})
+
+    fhir_mock.get("/Patient").mock(side_effect=by_params)
+    fhir_mock.get("/ImagingStudy").mock(side_effect=by_params)
+    fhir_mock.get("/Encounter").respond(
+        json=bundle(
+            {
+                "resourceType": "Encounter",
+                "id": "e1",
+                "status": "in-progress",
+                "class": {"code": "EMER"},
+                "period": {"start": "2026-12-07T08:00:00Z"},
+                "subject": {"reference": "Patient/p1"},
+            },
+            patient("p1"),
+        )
+    )
+
+    body = client.get("/worklist").json()
+
+    assert (body["patients_total"], body["patients_registered"], body["archived_studies"]) == (
+        500,
+        3,
+        40,
+    )
+    assert body["open_encounters_total"] == 1
+    assert body["open_encounters"][0]["patient"]["name"] == "Abe Ernie Rogahn"
+    assert body["open_encounters"][0]["class_code"] == "EMER"
