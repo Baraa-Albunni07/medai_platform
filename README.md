@@ -41,12 +41,25 @@ docs/           Architecture notes, screenshots
 
 ## Quickstart
 
-_Coming soon._
+Requirements: Docker with Docker Compose v2 (about 4 GB RAM free for containers).
 
 ```bash
-cp .env.example .env   # then set your own values
-docker compose up -d
+cp .env.example .env    # then set your own POSTGRES_PASSWORD
+docker compose up -d --build
+docker compose ps       # wait until "fhir" shows (healthy); first start takes a few minutes
 ```
+
+| Service | URL |
+| ------- | --- |
+| FHIR API (R4) | http://localhost:8080/fhir |
+| Capability statement | http://localhost:8080/fhir/metadata |
+| HAPI web tester | http://localhost:8080 |
+| Swagger UI | http://localhost:8080/fhir/swagger-ui/index.html |
+
+The FHIR server is bound to `127.0.0.1` only, because it has no authentication
+yet. PostgreSQL is not exposed to the host at all: every component talks to the
+FHIR API. Data persists in the Docker volume `medai_pgdata`; `docker compose down -v`
+deletes it.
 
 ## Data and licenses
 

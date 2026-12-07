@@ -53,7 +53,7 @@ Web-Oberfläche zum Suchen von Patienten und Ansehen ihrer Akte
 
 Schritte:
 1. [x] Repo-Struktur, .gitignore, .env.example, README-Gerüst
-2. [ ] docker compose: HAPI FHIR + PostgreSQL, Healthcheck
+2. [x] docker compose: HAPI FHIR + PostgreSQL, Healthcheck
 3. [ ] Synthea: 500 Patienten erzeugen, Import-Skript in den FHIR-Server
 4. [ ] FastAPI: /patients (Suche, Paging), /patients/{id},
        /patients/{id}/labs, /patients/{id}/conditions, /patients/{id}/medications

@@ -1,0 +1,51 @@
+name: medai
+
+services:
+  # PostgreSQL: storage backend for the HAPI FHIR server.
+  # No host port is published on purpose: modules must go through the FHIR API,
+  # never talk to the database directly.
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # HAPI FHIR JPA server (FHIR R4), built from infra/fhir/Dockerfile:
+  # the official image plus a static busybox so the healthcheck can run.
+  fhir:
+    build: ./infra/fhir
+    image: medai/fhir:v8.12.0-2
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_DATASOURCE_DRIVERCLASSNAME: org.postgresql.Driver
+      HIBERNATE_DIALECT: ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgresDialect
+      HAPI_FHIR_FHIR_VERSION: R4
+      HAPI_FHIR_TESTER_HOME_SERVER_ADDRESS: http://localhost:${FHIR_PORT:-8080}/fhir
+    ports:
+      # Bound to localhost only: the server has no authentication yet.
+      - "127.0.0.1:${FHIR_PORT:-8080}:8080"
+    healthcheck:
+      # Spring Boot readiness probe: true once the FHIR server accepts requests.
+      test: ["CMD", "/usr/local/bin/busybox", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/actuator/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 180s
+
+volumes:
+  pgdata:
