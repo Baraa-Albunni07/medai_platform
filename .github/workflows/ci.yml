@@ -103,6 +103,11 @@ jobs:
           done
           echo "frontend shows patient $given ($id)"
 
+      - name: Clinical documentation is saved and shown
+        # Creates a patient, documents every area, changes statuses, and checks
+        # the backend and the frontend pages (see the script for details).
+        run: bash tests/e2e/write_check.sh http://127.0.0.1:8000 http://127.0.0.1:3000
+
       - name: Logs on failure
         if: failure()
         run: docker compose logs --tail 200

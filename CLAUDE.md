@@ -59,7 +59,7 @@ Schritte:
        Statusänderungen, Tests
 2. [x] Frontend: Neuer Patient, Stammdaten bearbeiten, Menü "Dokumentieren"
        mit Formularen, Status-Aktionen, Tabs Behandlungsplan und Notizen
-3. [ ] CI-E2E schreibt Daten, README, Screenshots
+3. [x] CI-E2E schreibt Daten, README, Screenshots
 
 ## Abgeschlossen: F1 Patientenakte (+ F3 Datengenerator)
 Lokaler FHIR-Server mit 500 synthetischen Patienten, KIS-Oberfläche auf Deutsch

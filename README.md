@@ -14,10 +14,14 @@ research) docking onto shared patient data via **FHIR R4**.
 ![Patient record overview: banner with allergies, vital signs, diagnoses, medication, visits and labs](docs/screenshots/patient-overview.png)
 
 <details>
-<summary>More screenshots: cumulative lab report, vital signs, patient list, dark mode</summary>
+<summary>More screenshots: documentation, lab report, vital signs, care plans, notes, patient list, dark mode</summary>
 
+![Documentation menu in the patient banner](docs/screenshots/document-menu.png)
+![Prescription form with RxNorm code search](docs/screenshots/document-medication-form.png)
 ![Cumulative lab report with trend chart](docs/screenshots/patient-labs.png)
 ![Vital signs with blood pressure chart](docs/screenshots/patient-vitals.png)
+![Treatment plans](docs/screenshots/patient-careplans.png)
+![Clinical notes](docs/screenshots/patient-notes.png)
 ![Patient list](docs/screenshots/patient-list.png)
 ![Patient record overview in dark mode](docs/screenshots/patient-overview-dark.png)
 
@@ -221,7 +225,7 @@ Set `BACKEND_URL` to point at a different backend.
 | ----- | ---- | ------- |
 | Backend | ruff lint/format, 64 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
 | Frontend | ESLint, TypeScript, 28 Vitest unit tests, production build | `cd frontend && npm test` |
-| End-to-end | Full stack in Docker, 10 Synthea patients imported, every endpoint and record view checked | runs in CI |
+| End-to-end | Full stack in Docker, 10 Synthea patients imported, every endpoint and record view checked; then a patient is created and documented in every area ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
 
 [GitHub Actions](.github/workflows/ci.yml) runs all three on every push and pull request.
 

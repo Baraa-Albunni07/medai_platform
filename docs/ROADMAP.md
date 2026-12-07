@@ -92,7 +92,7 @@ trend charts, medication.
 **Done when:** `docker compose up` plus two tool commands give a working patient
 record in the browser, CI is green, and the README shows screenshots.
 
-### F4 Clinical documentation (write access) 🔄
+### F4 Clinical documentation (write access) ✅
 
 **Goal:** Use the record like a clinical information system: register patients
 and document everything that happens in day-to-day care. Every entry is stored
@@ -119,7 +119,7 @@ built from the Synthea data, with free text as fallback.
 | - | ---- | ------ |
 | 1 | Backend: recorder, code catalogs, write endpoints, status changes, tests | ✅ |
 | 2 | Frontend: new patient, edit demographics, "Document" menu with forms, status actions, treatment plan and notes views | ✅ |
-| 3 | CI end-to-end test writes data; README and screenshots | ⏳ |
+| 3 | CI end-to-end test writes data; README and screenshots | ✅ |
 
 ### F2 Imaging archive ⏳
 
