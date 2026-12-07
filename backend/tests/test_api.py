@@ -145,3 +145,13 @@ def test_encounters_are_newest_first(client, fhir_mock):
     response = client.get("/patients/p1/encounters")
 
     assert [e["id"] for e in response.json()] == ["new", "old"]
+
+
+def test_fhir_searches_bypass_the_server_search_cache(client, fhir_mock):
+    fhir_mock.get("/Patient/p1").respond(json=patient("p1"))
+    route = fhir_mock.get("/Condition").respond(json=bundle())
+
+    client.get("/patients/p1/conditions")
+
+    # Without it HAPI may return a cached result that misses a just-saved entry.
+    assert route.calls.last.request.headers["Cache-Control"] == "no-cache"

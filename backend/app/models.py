@@ -44,6 +44,7 @@ class PatientDetail(PatientSummary):
     address: Address | None
     marital_status: str | None
     language: str | None
+    language_code: str | None  # BCP-47, e.g. "de" or "en-US"
 
 
 class PatientPage(BaseModel):

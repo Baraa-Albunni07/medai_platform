@@ -106,7 +106,14 @@ class FhirClient:
     async def _get(self, url: str, params: dict[str, Any] | None = None) -> FhirResource:
         try:
             response = await self._http.get(
-                url, params=params, headers={"Accept": "application/fhir+json"}
+                url,
+                params=params,
+                headers={
+                    "Accept": "application/fhir+json",
+                    # HAPI reuses identical search results for up to 60 s by default.
+                    # A clinical record must show an entry right after it is saved.
+                    "Cache-Control": "no-cache",
+                },
             )
         except httpx.RequestError as err:
             raise FhirUnavailableError(f"FHIR server unreachable: {err}") from err

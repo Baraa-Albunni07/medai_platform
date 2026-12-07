@@ -128,6 +128,7 @@ def to_patient_detail(patient: FhirResource, today: date) -> PatientDetail:
         address=address,
         marital_status=concept_text(patient.get("maritalStatus")),
         language=concept_text(communication.get("language")),
+        language_code=first_coding(communication.get("language")).code,
     )
 
 

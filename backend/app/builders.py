@@ -90,6 +90,11 @@ LANGUAGE_DISPLAY = {
 }
 
 
+def language_display(code: str) -> str:
+    """Display name by primary language subtag: "en-US" -> "English"."""
+    return LANGUAGE_DISPLAY.get(code.split("-")[0], code)
+
+
 def new_mrn() -> str:
     return f"MEDAI-{secrets.token_hex(4).upper()}"
 
@@ -131,10 +136,10 @@ def patient_fields(data: PatientInput) -> dict:
                         {
                             "system": "urn:ietf:bcp:47",
                             "code": data.language,
-                            "display": LANGUAGE_DISPLAY.get(data.language, data.language),
+                            "display": language_display(data.language),
                         }
                     ],
-                    "text": LANGUAGE_DISPLAY.get(data.language, data.language),
+                    "text": language_display(data.language),
                 }
             }
         ]
