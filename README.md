@@ -86,9 +86,14 @@ docker compose run --rm synthea        # generate 500 patients (~1 min)
 docker compose run --rm fhir-import    # load them into the FHIR server (~15 min)
 ```
 
-- Generation is reproducible: the same `SYNTHEA_SEED` and `SYNTHEA_REFERENCE_DATE`
-  always produce the same patients. Change them in `.env`; use
-  `SYNTHEA_POPULATION=10` for a quick test.
+- Generation is reproducible: `SYNTHEA_SEED`, `SYNTHEA_CLINICIAN_SEED`
+  (assignment of clinicians and facilities) and `SYNTHEA_REFERENCE_DATE` fix
+  every random choice. Files are not byte-identical, since Synthea writes export
+  timestamps. Change the values in `.env`; use `SYNTHEA_POPULATION=10` for a
+  quick test.
+- Synthea occasionally writes a conditional reference without a value
+  (`Location?identifier=…|null`), which the FHIR server rejects. The importer
+  removes such references (keeping their display text) and prints a warning.
 - The import is idempotent: entries are written with `PUT <Type>/<id>`, so
   running it again updates instead of duplicating.
 - Generated bundles live in the Docker volume `medai_synthea_output`, not in

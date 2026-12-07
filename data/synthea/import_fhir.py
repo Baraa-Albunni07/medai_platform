@@ -59,9 +59,35 @@ def make_idempotent(bundle: dict) -> dict:
     return bundle
 
 
+def drop_broken_references(node) -> int:
+    """Remove conditional references Synthea occasionally writes without a value,
+    e.g. "Location?identifier=https://github.com/synthetichealth/synthea|null".
+
+    The FHIR server rejects the whole transaction for such a reference. The
+    Reference keeps its display text, so the information stays readable.
+    Returns how many references were removed.
+    """
+    removed = 0
+    if isinstance(node, dict):
+        reference = node.get("reference")
+        if isinstance(reference, str) and "?" in reference and reference.endswith("|null"):
+            del node["reference"]
+            node.setdefault("display", "unbekannt")
+            removed += 1
+        for value in node.values():
+            removed += drop_broken_references(value)
+    elif isinstance(node, list):
+        for item in node:
+            removed += drop_broken_references(item)
+    return removed
+
+
 def post_bundle(path: Path) -> tuple[Path, float]:
     """Upload one bundle. Retries transient errors, raises on final failure."""
     bundle = make_idempotent(json.loads(path.read_text(encoding="utf-8")))
+    removed = drop_broken_references(bundle)
+    if removed:
+        print(f"  warning: {path.name}: removed {removed} reference(s) without identifier")
     body = json.dumps(bundle).encode("utf-8")
 
     for attempt in range(1, MAX_ATTEMPTS + 1):

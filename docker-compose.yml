@@ -100,13 +100,16 @@ services:
     volumes:
       - ./data/synthea/synthea.properties:/work/synthea.properties:ro
       - synthea_output:/work/output
-    # -p: living patients, -s: random seed, -r: reference date ("today" in the
-    # simulation). Fixed seed + date make every run produce identical patients.
+    # -p: living patients, -s: seed for patients, -cs: seed for assigning
+    # clinicians and facilities, -r: reference date ("today" in the simulation).
+    # All three fixed make every run produce identical output.
     command:
       - "-p"
       - "${SYNTHEA_POPULATION:-500}"
       - "-s"
       - "${SYNTHEA_SEED:-42}"
+      - "-cs"
+      - "${SYNTHEA_CLINICIAN_SEED:-42}"
       - "-r"
       - "${SYNTHEA_REFERENCE_DATE:-20261201}"
 
