@@ -121,7 +121,7 @@ built from the Synthea data, with free text as fallback.
 | 2 | Frontend: new patient, edit demographics, "Document" menu with forms, status actions, treatment plan and notes views | ✅ |
 | 3 | CI end-to-end test writes data; README and screenshots | ✅ |
 
-### F2 Imaging archive ⏳
+### F2 Imaging archive 🔄
 
 **Goal:** Store and view medical images next to the patient record.
 
@@ -130,6 +130,15 @@ built from the Synthea data, with free text as fallback.
   `ImagingStudy`, so the patient page shows "imaging" with a viewer link.
 - **Data:** public collections from The Cancer Imaging Archive (TCIA). Licenses
   differ per collection and are listed in the README.
+
+| # | Step | Status |
+| - | ---- | ------ |
+| 1 | Orthanc (DICOM server, DICOMweb) in docker compose, login from `.env` | ✅ |
+| 2 | OHIF viewer behind a read-only DICOMweb proxy that adds the login | ✅ |
+| 3 | Import two glioblastoma MRI examinations (UPENN-GBM, CC BY 4.0) into Orthanc and FHIR `ImagingStudy` (labelled demo assignment) | ✅ |
+| 4 | Backend: `/patients/{id}/imaging`, archived vs. metadata-only studies | ✅ |
+| 5 | Frontend: *Bildgebung* tab with a link into the viewer | ✅ |
+| 6 | Tests, CI, README with licenses and screenshots | 🔄 |
 
 ### X1 Authentication (cross-cutting) ⏳
 

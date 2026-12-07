@@ -9,7 +9,7 @@ import base64
 import binascii
 import re
 from collections import defaultdict
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 
 from app.fhir_client import FhirResource
 from app.models import (
@@ -20,6 +20,8 @@ from app.models import (
     Coding,
     Condition,
     Encounter,
+    ImagingSeries,
+    ImagingStudy,
     Medication,
     Note,
     ObservationSeries,
@@ -54,7 +56,12 @@ def status_code(concept: FhirResource | None) -> str | None:
 
 
 def parse_datetime(value: str | None) -> datetime | None:
-    return datetime.fromisoformat(value) if value else None
+    """FHIR dateTime as aware datetime. Values without a time zone (e.g. a bare
+    date "2013-06-28") are read as UTC, so all values compare and sort together."""
+    if not value:
+        return None
+    parsed = datetime.fromisoformat(value)
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
 
 
 def parse_date(value: str | None) -> date | None:
@@ -344,4 +351,49 @@ def to_note(document: FhirResource) -> Note:
         author=((document.get("author") or [{}])[0]).get("display"),
         encounter_id=(encounter.get("reference") or "").split("/")[-1] or None,
         text=_attachment_text(attachment),
+    )
+
+
+# --- ImagingStudy ----------------------------------------------------------
+
+# FHIR Endpoint of the MedAI imaging archive, created by data/imaging/import_imaging.py.
+ARCHIVE_ENDPOINT = "Endpoint/medai-orthanc-dicomweb"
+
+
+def to_imaging_study(study: FhirResource) -> ImagingStudy:
+    study_uid = next(
+        (
+            ident["value"].removeprefix("urn:oid:")
+            for ident in study.get("identifier", [])
+            if str(ident.get("value", "")).startswith("urn:oid:")
+        ),
+        None,
+    )
+    series = [
+        ImagingSeries(
+            uid=s.get("uid"),
+            modality=(s.get("modality") or {}).get("code"),
+            description=s.get("description"),
+            instances=s.get("numberOfInstances"),
+            body_site=(s.get("bodySite") or {}).get("display"),
+        )
+        for s in study.get("series", [])
+    ]
+    modalities = [m.get("code") for m in study.get("modality", []) if m.get("code")] or [
+        s.modality for s in series if s.modality
+    ]
+    procedure = concept_text((study.get("procedureCode") or [None])[0])
+    return ImagingStudy(
+        id=study["id"],
+        study_uid=study_uid,
+        status=study.get("status"),
+        started=parse_datetime(study.get("started")),
+        description=study.get("description") or procedure,
+        modalities=list(dict.fromkeys(modalities)),
+        number_of_series=study.get("numberOfSeries"),
+        number_of_instances=study.get("numberOfInstances"),
+        location=(study.get("location") or {}).get("display"),
+        note=((study.get("note") or [{}])[0]).get("text"),
+        viewable=any(e.get("reference") == ARCHIVE_ENDPOINT for e in study.get("endpoint", [])),
+        series=series,
     )

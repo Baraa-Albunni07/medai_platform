@@ -46,9 +46,24 @@ medai_platform/
   docs/           # Architektur, Screenshots
 ```
 
-## Aktuelles Projekt: F4 Dokumentation (Schreibzugriff wie im KIS)
-Ziel: Über die Oberfläche Patienten anlegen und alles dokumentieren, was im
-Klinikalltag anfällt. Alles wird als FHIR-Ressource über die FHIR-API gespeichert.
+## Aktuelles Projekt: F2 Bildarchiv
+Ziel: Medizinische Bilder (DICOM) speichern und im Browser ansehen, verknüpft
+mit der Patientenakte. Grundlage für R1 (Hirntumor-Segmentierung).
+Bilder in Orthanc (DICOMweb), Anzeige im OHIF-Viewer, Verknüpfung über
+FHIR `ImagingStudy`. Nur öffentliche Bilddaten (TCIA) mit Lizenz im README;
+die Zuordnung zu Synthea-Patienten ist eine gekennzeichnete Demo-Verknüpfung.
+
+Schritte:
+1. [x] Orthanc (DICOM-Server, DICOMweb) in docker compose, Zugangsdaten in .env
+2. [x] OHIF-Viewer mit Proxy zu Orthanc
+3. [x] Import: öffentliche MRT-Serien (TCIA) nach Orthanc + FHIR ImagingStudy
+4. [x] Backend: /patients/{id}/imaging
+5. [x] Frontend: Tab "Bildgebung" mit Link in den Viewer
+6. [ ] Tests, CI, README mit Lizenzen und Screenshots
+
+## Abgeschlossen: F4 Dokumentation (Schreibzugriff wie im KIS)
+Patienten anlegen, Stammdaten bearbeiten, alles dokumentieren (Besuch,
+Vitalwerte, Labor, Diagnose, Allergie, Verordnung, Behandlungsplan, Notiz).
 Nichts wird gelöscht: Fehler werden als `entered-in-error` markiert.
 Erfasser bis zur Anmeldung (X1): fester Demo-Benutzer "Dr. Demo" (Practitioner).
 Codes: SNOMED/RxNorm/LOINC-Katalog aus den Synthea-Daten, plus Freitext.

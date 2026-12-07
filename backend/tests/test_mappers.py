@@ -166,3 +166,45 @@ def test_encounter_reads_class_type_reason_and_people():
     assert encounter.practitioner == "Dr. Sharyl Williamson"
     assert encounter.location == "General Hospital"  # falls back to the service provider
     assert encounter.end.hour == 11
+
+
+def test_imaging_study_from_archive_is_viewable_and_synthea_metadata_is_not():
+    archived = mappers.to_imaging_study(
+        {
+            "resourceType": "ImagingStudy",
+            "id": "i1",
+            "identifier": [{"system": "urn:dicom:uid", "value": "urn:oid:1.2.3.4"}],
+            "status": "available",
+            "started": "2013-06-28",
+            "description": "MRT Kopf, FLAIR",
+            "modality": [{"code": "MR"}],
+            "numberOfInstances": 30,
+            "endpoint": [{"reference": "Endpoint/medai-orthanc-dicomweb"}],
+            "note": [{"text": "Demo-Zuordnung"}],
+            "series": [{"uid": "1.2.3.4.5", "modality": {"code": "MR"}, "numberOfInstances": 30}],
+        }
+    )
+    assert archived.viewable is True
+    assert archived.study_uid == "1.2.3.4"
+    assert archived.modalities == ["MR"]
+    assert archived.note == "Demo-Zuordnung"
+
+    synthea = mappers.to_imaging_study(
+        {
+            "resourceType": "ImagingStudy",
+            "id": "i2",
+            "identifier": [{"system": "urn:ietf:rfc:3986", "value": "urn:oid:1.2.840.99999999.1"}],
+            "procedureCode": [{"text": "Plain X-ray of ankle region (procedure)"}],
+            "series": [{"modality": {"code": "DX"}, "bodySite": {"display": "Ankle region"}}],
+        }
+    )
+    assert synthea.viewable is False
+    assert synthea.description == "Plain X-ray of ankle region (procedure)"
+    assert synthea.modalities == ["DX"]  # from the series when the study lists none
+
+
+def test_dates_without_time_zone_sort_together_with_zoned_ones():
+    bare = mappers.parse_datetime("2013-06-28")
+    zoned = mappers.parse_datetime("2018-07-07T01:53:33+00:00")
+    assert bare.tzinfo is not None
+    assert sorted([zoned, bare]) == [bare, zoned]

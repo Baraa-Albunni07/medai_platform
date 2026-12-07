@@ -15,6 +15,7 @@ from app.models import (
     CarePlan,
     Condition,
     Encounter,
+    ImagingStudy,
     Medication,
     Note,
     ObservationSeries,
@@ -154,3 +155,11 @@ async def get_notes(fhir: Fhir, patient_id: PatientId) -> list[Note]:
     """Clinical notes and reports with their text, newest first."""
     resources = await _search_for_patient(fhir, patient_id, "DocumentReference", {"_sort": "-date"})
     return mappers.sort_newest_first([mappers.to_note(d) for d in resources], "date")
+
+
+@router.get("/{patient_id}/imaging", response_model=list[ImagingStudy])
+async def get_imaging(fhir: Fhir, patient_id: PatientId) -> list[ImagingStudy]:
+    """Imaging studies, newest first. `viewable` marks studies whose images are
+    in the MedAI archive and can be opened in the viewer."""
+    resources = await _search_for_patient(fhir, patient_id, "ImagingStudy", {"_sort": "-started"})
+    return mappers.sort_newest_first([mappers.to_imaging_study(s) for s in resources], "started")

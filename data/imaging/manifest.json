@@ -1,0 +1,85 @@
+{
+  "collection": "UPENN-GBM",
+  "license": "Creative Commons Attribution 4.0 International License",
+  "license_uri": "https://creativecommons.org/licenses/by/4.0/",
+  "collection_uri": "https://doi.org/10.7937/TCIA.709X-DN49",
+  "note": "Public, de-identified MRI of glioblastoma patients. Each processed series is its own DICOM study.",
+  "visits": [
+    {
+      "tcia_patient_id": "UPENN-GBM-00522",
+      "study_date": "2013-06-28",
+      "series": [
+        {
+          "label": "T1",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.23405323883345489849147197378725384939",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.318126848268565430971840990807276329793",
+          "description": "T1 AXIAL PRE: Processed_CaPTk",
+          "image_count": 30,
+          "file_size": 5079516
+        },
+        {
+          "label": "T1-KM",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.42804061395561423352129700723397283779",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.227790630583958006368972223413412878300",
+          "description": "T1 AXIAL POST : Processed_CaPTk",
+          "image_count": 30,
+          "file_size": 5081444
+        },
+        {
+          "label": "T2",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.288689624543459181964502965240521216375",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.300874351911504327423409476914602813582",
+          "description": "T2 AXIAL: Processed_CaPTk",
+          "image_count": 30,
+          "file_size": 5081600
+        },
+        {
+          "label": "FLAIR",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.44192281951917232128584505793643128829",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.14309413670656709985357457896955716298",
+          "description": "AXIAL FLAIR : Processed_CaPTk",
+          "image_count": 30,
+          "file_size": 3283588
+        }
+      ]
+    },
+    {
+      "tcia_patient_id": "UPENN-GBM-00515",
+      "study_date": "2011-09-25",
+      "series": [
+        {
+          "label": "T1",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.65406763322461269195173194614172050750",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.14663173968493374692709815597205465994",
+          "description": "AX T1 PRE : Processed_CaPTk",
+          "image_count": 27,
+          "file_size": 4573562
+        },
+        {
+          "label": "T1-KM",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.139375088554498842097847462047630126055",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.41880130223075480970510096038654856819",
+          "description": "AX T1 POST: Processed_CaPTk",
+          "image_count": 27,
+          "file_size": 4575278
+        },
+        {
+          "label": "T2",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.116896153523119810575382780322238891170",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.187897369126818456513529697335907488575",
+          "description": "AX T2 : Processed_CaPTk",
+          "image_count": 27,
+          "file_size": 8887310
+        },
+        {
+          "label": "FLAIR",
+          "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.192381135118502008725323797796681541699",
+          "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.184835142317925127308134825781207099561",
+          "description": "AX T2 FLAIR : Processed_CaPTk",
+          "image_count": 27,
+          "file_size": 4574636
+        }
+      ]
+    }
+  ]
+}

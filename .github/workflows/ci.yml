@@ -108,6 +108,28 @@ jobs:
         # the backend and the frontend pages (see the script for details).
         run: bash tests/e2e/write_check.sh http://127.0.0.1:8000 http://127.0.0.1:3000
 
+      - name: Imaging archive (public MRI from TCIA into Orthanc, viewer, record)
+        run: |
+          docker compose run --rm imaging-import
+          # The viewer's read-only DICOMweb proxy lists the 8 studies, no login in the request
+          studies=$(curl -fsS http://127.0.0.1:3001/dicom-web/studies | jq length)
+          echo "studies via viewer proxy: $studies"
+          test "$studies" -eq 8
+          # Writes through the viewer proxy are refused
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X DELETE http://127.0.0.1:3001/dicom-web/studies/1.2.3)" = 403
+          # Some patient now has viewable studies, and the record links to the viewer
+          for id in $(curl -fsS "http://127.0.0.1:8000/patients?page_size=50" | jq -r '.items[].id'); do
+            viewable=$(curl -fsS "http://127.0.0.1:8000/patients/$id/imaging" | jq '[.[] | select(.viewable)] | length')
+            if [ "$viewable" -gt 0 ]; then
+              page=$(curl -fsS "http://127.0.0.1:3000/patients/$id/imaging")
+              grep -q "Im Viewer öffnen" <<< "$page"
+              echo "patient $id: $viewable viewable studies, imaging tab links to the viewer"
+              exit 0
+            fi
+          done
+          echo "no patient with viewable imaging studies" >&2
+          exit 1
+
       - name: Logs on failure
         if: failure()
         run: docker compose logs --tail 200

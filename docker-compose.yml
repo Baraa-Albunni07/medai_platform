@@ -80,10 +80,59 @@ services:
         condition: service_healthy
     environment:
       BACKEND_URL: http://backend:8000
+      # Browser-facing address of the image viewer, used for "open in viewer" links.
+      VIEWER_URL: http://localhost:${VIEWER_PORT:-3001}
     ports:
       - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/patients"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Orthanc: DICOM server for medical images, with the DICOMweb API
+  # (QIDO-RS search, WADO-RS retrieve). Images live in the orthanc_data volume.
+  # Port 8042 serves the admin UI (Orthanc Explorer 2) on localhost, with login.
+  orthanc:
+    image: orthancteam/orthanc:26.11.1
+    restart: unless-stopped
+    environment:
+      ORTHANC__NAME: MedAI
+      ORTHANC__AUTHENTICATION_ENABLED: "true"
+      ORTHANC__REGISTERED_USERS: '{"${ORTHANC_USERNAME:?set ORTHANC_USERNAME in .env}": "${ORTHANC_PASSWORD:?set ORTHANC_PASSWORD in .env}"}'
+      DICOM_WEB_PLUGIN_ENABLED: "true"
+      # The classic DICOM network port (C-STORE etc.) is not needed: images
+      # arrive over HTTP. Keep it off to reduce the attack surface.
+      ORTHANC__DICOM_SERVER_ENABLED: "false"
+    volumes:
+      - orthanc_data:/var/lib/orthanc/db
+    ports:
+      - "127.0.0.1:${ORTHANC_PORT:-8042}:8042"
+    healthcheck:
+      # Probe script shipped with the image; reads port and login from the config.
+      test: ["CMD", "python3", "/probes/test-aliveness.py"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # OHIF web viewer for the images in Orthanc (infra/viewer/). Its nginx
+  # proxies DICOMweb to Orthanc read-only and adds the login server-side.
+  viewer:
+    build: ./infra/viewer
+    image: medai/viewer:v3.13.18
+    restart: unless-stopped
+    depends_on:
+      orthanc:
+        condition: service_healthy
+    environment:
+      ORTHANC_USERNAME: ${ORTHANC_USERNAME}
+      ORTHANC_PASSWORD: ${ORTHANC_PASSWORD}
+    ports:
+      - "127.0.0.1:${VIEWER_PORT:-3001}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -129,6 +178,31 @@ services:
       - synthea_output:/data:ro
     command: ["python", "/app/import_fhir.py", "/data/fhir"]
 
+  # Loads the public MRI studies of data/imaging/manifest.json into Orthanc and
+  # links them to patients via FHIR ImagingStudy (labelled demo assignment).
+  imaging-import:
+    image: python:3.12-slim
+    profiles: ["tools"]
+    depends_on:
+      orthanc:
+        condition: service_healthy
+      fhir:
+        condition: service_healthy
+    environment:
+      ORTHANC_URL: http://orthanc:8042
+      ORTHANC_USERNAME: ${ORTHANC_USERNAME}
+      ORTHANC_PASSWORD: ${ORTHANC_PASSWORD}
+      FHIR_BASE_URL: http://fhir:8080/fhir
+      IMAGING_PATIENTS: ${IMAGING_PATIENTS:-}
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./data/imaging/import_imaging.py:/app/import_imaging.py:ro
+      - ./data/imaging/manifest.json:/app/manifest.json:ro
+      - imaging_cache:/cache
+    command: ["python", "/app/import_imaging.py", "/app/manifest.json"]
+
 volumes:
   pgdata:
   synthea_output:
+  orthanc_data:
+  imaging_cache:

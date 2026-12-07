@@ -159,3 +159,28 @@ class Created(BaseModel):
 
     id: str
     ids: list[str] = []
+
+
+class ImagingSeries(BaseModel):
+    uid: str | None
+    modality: str | None  # DICOM modality code, e.g. "MR", "CT", "DX"
+    description: str | None
+    instances: int | None
+    body_site: str | None
+
+
+class ImagingStudy(BaseModel):
+    id: str
+    study_uid: str | None  # DICOM Study Instance UID (without "urn:oid:")
+    status: str | None
+    started: datetime | None
+    description: str | None
+    modalities: list[str]
+    number_of_series: int | None
+    number_of_instances: int | None
+    location: str | None
+    note: str | None
+    # True if the images are in the MedAI archive (Orthanc) and can be opened in
+    # the viewer. Synthea's own ImagingStudy entries are metadata only.
+    viewable: bool
+    series: list[ImagingSeries]

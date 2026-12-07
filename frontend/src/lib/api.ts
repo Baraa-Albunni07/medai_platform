@@ -122,6 +122,30 @@ export type Note = {
   text: string | null;
 };
 
+export type ImagingSeries = {
+  uid: string | null;
+  modality: string | null;
+  description: string | null;
+  instances: number | null;
+  body_site: string | null;
+};
+
+export type ImagingStudy = {
+  id: string;
+  study_uid: string | null;
+  status: string | null;
+  started: string | null;
+  description: string | null;
+  modalities: string[];
+  number_of_series: number | null;
+  number_of_instances: number | null;
+  location: string | null;
+  note: string | null;
+  /** Images are in the MedAI archive and can be opened in the viewer. */
+  viewable: boolean;
+  series: ImagingSeries[];
+};
+
 export type CatalogItem = {
   system: string;
   code: string;
@@ -175,6 +199,9 @@ export const getCarePlans = (patientId: string) =>
   get<CarePlan[]>(`/patients/${id(patientId)}/careplans`);
 
 export const getNotes = (patientId: string) => get<Note[]>(`/patients/${id(patientId)}/notes`);
+
+export const getImaging = (patientId: string) =>
+  get<ImagingStudy[]>(`/patients/${id(patientId)}/imaging`);
 
 export function searchCatalog(name: string, q: string, limit = 15) {
   const params = new URLSearchParams({ q, limit: String(limit) });

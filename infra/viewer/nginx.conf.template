@@ -1,0 +1,30 @@
+server {
+  listen ${PORT} default_server;
+  server_tokens off;
+  gzip_static always;
+  gunzip on;
+
+  # Read-only DICOMweb proxy to Orthanc. Only GET/HEAD pass: the viewer can
+  # search and display images but never upload, change or delete them.
+  location /dicom-web/ {
+    limit_except GET {
+      deny all;
+    }
+    proxy_pass ${ORTHANC_URL}/dicom-web/;
+    proxy_set_header Authorization "Basic ${ORTHANC_AUTH}";
+    # Orthanc builds absolute retrieve URLs from the Host header; keep the
+    # viewer's host so those URLs come back through this proxy.
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    # Stream large multipart image responses instead of buffering them.
+    proxy_buffering off;
+    proxy_read_timeout 300s;
+  }
+
+  location / {
+    root /usr/share/nginx/html;
+    index index.html;
+    try_files $uri $uri/ /index.html;
+    add_header Cross-Origin-Resource-Policy same-origin;
+  }
+}
