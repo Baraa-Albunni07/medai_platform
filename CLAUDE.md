@@ -58,7 +58,7 @@ Schritte:
 4. [x] FastAPI: /patients (Suche, Paging), /patients/{id},
        /patients/{id}/labs, /patients/{id}/conditions, /patients/{id}/medications
 5. [x] Frontend: Suchseite + Patientenseite mit Laborkurven
-6. [ ] Tests (pytest), GitHub Actions CI, README mit Screenshots
+6. [x] Tests (pytest), GitHub Actions CI, README mit Screenshots
 
 ## Roadmap danach
 F2 Bildarchiv → R1 Hirntumor-Segmentierung → P1 Befund-Erklärer →

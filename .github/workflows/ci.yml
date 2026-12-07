@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Cancel superseded runs of the same branch.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (lint + tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+
+  frontend:
+    name: Frontend (lint + types + tests + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    name: End-to-end (full stack with 10 synthetic patients)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    timeout-minutes: 25
+    env:
+      SYNTHEA_POPULATION: "10"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create .env from template
+        run: cp .env.example .env
+
+      - name: Build and start the stack
+        run: docker compose up -d --build --wait --wait-timeout 600
+
+      - name: Generate and import synthetic patients
+        run: |
+          docker compose run --rm synthea
+          docker compose run --rm fhir-import
+
+      - name: Backend serves the imported patients
+        run: |
+          total=$(curl -fsS "http://127.0.0.1:8000/patients?page_size=1" | jq .total)
+          echo "patients: $total"
+          test "$total" -eq 10
+          id=$(curl -fsS "http://127.0.0.1:8000/patients?page_size=1" | jq -r '.items[0].id')
+          for path in "" /conditions /labs /medications; do
+            curl -fsS -o /dev/null "http://127.0.0.1:8000/patients/$id$path"
+            echo "ok /patients/{id}$path"
+          done
+
+      - name: Frontend renders search and patient pages
+        run: |
+          patient=$(curl -fsS "http://127.0.0.1:8000/patients?page_size=1")
+          id=$(echo "$patient" | jq -r '.items[0].id')
+          # Given name only: full names may contain characters React HTML-escapes (e.g. O'Keefe).
+          given=$(echo "$patient" | jq -r '.items[0].given[0]')
+          curl -fsS http://127.0.0.1:3000/patients | grep -q "Patients"
+          page=$(curl -fsS "http://127.0.0.1:3000/patients/$id")
+          echo "$page" | grep -qF "$given"
+          echo "$page" | grep -q "Lab results"
+          echo "frontend shows patient $given ($id)"
+
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --tail 200

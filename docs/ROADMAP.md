@@ -74,7 +74,7 @@ flowchart LR
 
 ## 3. Foundation
 
-### F1 Patient record (+ F3 data generator) 🔄
+### F1 Patient record (+ F3 data generator) ✅
 
 **Goal:** A local FHIR server with about 500 synthetic patients and a web UI to
 search patients and view their record: demographics, diagnoses, lab values with
@@ -87,7 +87,7 @@ trend charts, medication.
 | 3 | Synthea: generate 500 patients, idempotent import into the FHIR server | ✅ |
 | 4 | FastAPI: `/patients` (search, paging), `/patients/{id}`, `/patients/{id}/labs`, `/patients/{id}/conditions`, `/patients/{id}/medications` | ✅ |
 | 5 | Frontend: patient search page and patient page with lab trend charts | ✅ |
-| 6 | Tests (pytest), GitHub Actions CI, README with screenshots | ⏳ |
+| 6 | Tests (pytest), GitHub Actions CI, README with screenshots | ✅ |
 
 **Done when:** `docker compose up` plus two tool commands give a working patient
 record in the browser, CI is green, and the README shows screenshots.

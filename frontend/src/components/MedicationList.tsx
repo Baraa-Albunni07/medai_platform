@@ -1,30 +1,7 @@
 import { Card } from "@/components/Card";
 import type { Medication } from "@/lib/api";
 import { formatDate } from "@/lib/format";
-
-type MedicationGroup = {
-  display: string;
-  orders: number;
-  latest: Medication;
-  active: boolean;
-};
-
-/** One row per drug: Synthea writes a new order for every refill. */
-function groupByDrug(medications: Medication[]): MedicationGroup[] {
-  const groups = new Map<string, MedicationGroup>();
-  // Input is sorted newest first, so the first order seen per drug is the latest.
-  for (const med of medications) {
-    const key = med.code.code ?? med.display;
-    const group = groups.get(key);
-    if (group) {
-      group.orders += 1;
-      group.active ||= med.status === "active";
-    } else {
-      groups.set(key, { display: med.display, orders: 1, latest: med, active: med.status === "active" });
-    }
-  }
-  return [...groups.values()];
-}
+import { groupByDrug, type MedicationGroup } from "@/lib/grouping";
 
 export function MedicationList({ medications }: { medications: Medication[] }) {
   const groups = groupByDrug(medications);

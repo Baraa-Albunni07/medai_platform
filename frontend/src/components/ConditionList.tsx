@@ -4,42 +4,13 @@ import { useState } from "react";
 
 import { Card } from "@/components/Card";
 import type { Condition } from "@/lib/api";
-import { formatDate, withoutSemanticTag } from "@/lib/format";
-
-// SNOMED tags Synthea uses for social and administrative entries, as opposed
-// to diseases ("disorder"): e.g. "Stress (finding)", "Medication review due (situation)".
-const NON_DISEASE_KINDS = new Set(["finding", "situation"]);
-
-type ConditionGroup = { display: string; latest: Condition; episodes: number; active: boolean };
-
-/** Recurring diagnoses (e.g. repeated viral sinusitis) become one row. */
-function groupByCode(conditions: Condition[]): ConditionGroup[] {
-  const groups = new Map<string, ConditionGroup>();
-  for (const condition of conditions) {
-    const key = condition.code.code ?? condition.display;
-    const active = condition.clinical_status === "active";
-    const group = groups.get(key);
-    if (group) {
-      group.episodes += 1;
-      group.active ||= active;
-    } else {
-      groups.set(key, {
-        display: withoutSemanticTag(condition.display),
-        latest: condition,
-        episodes: 1,
-        active,
-      });
-    }
-  }
-  return [...groups.values()];
-}
+import { formatDate } from "@/lib/format";
+import { type ConditionGroup, groupByCode, isNonDisease, NON_DISEASE_KINDS } from "@/lib/grouping";
 
 export function ConditionList({ conditions }: { conditions: Condition[] }) {
   const [showFindings, setShowFindings] = useState(false);
-  const findingCount = conditions.filter((c) => NON_DISEASE_KINDS.has(c.kind ?? "")).length;
-  const visible = showFindings
-    ? conditions
-    : conditions.filter((c) => !NON_DISEASE_KINDS.has(c.kind ?? ""));
+  const findingCount = conditions.filter(isNonDisease).length;
+  const visible = showFindings ? conditions : conditions.filter((c) => !isNonDisease(c));
   const groups = groupByCode(visible);
   const active = groups.filter((g) => g.active);
   const history = groups.filter((g) => !g.active);
