@@ -58,8 +58,8 @@ Schritte:
 2. [x] OHIF-Viewer mit Proxy zu Orthanc
 3. [x] Import: öffentliche MRT-Serien (TCIA) nach Orthanc + FHIR ImagingStudy
 4. [x] Backend: /patients/{id}/imaging
-5. [x] Frontend: Tab "Bildgebung" mit Link in den Viewer
-6. [ ] Tests, CI, README mit Lizenzen und Screenshots
+5. [x] Frontend: Seite "Bildarchiv" und Tab "Bildgebung" mit Link in den Viewer
+6. [x] Tests, CI, README mit Lizenzen und Screenshots
 
 ## Abgeschlossen: F4 Dokumentation (Schreibzugriff wie im KIS)
 Patienten anlegen, Stammdaten bearbeiten, alles dokumentieren (Besuch,

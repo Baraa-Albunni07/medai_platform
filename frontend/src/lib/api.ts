@@ -203,6 +203,11 @@ export const getNotes = (patientId: string) => get<Note[]>(`/patients/${id(patie
 export const getImaging = (patientId: string) =>
   get<ImagingStudy[]>(`/patients/${id(patientId)}/imaging`);
 
+export type ArchivedStudy = ImagingStudy & { patient: PatientSummary | null };
+
+/** All studies with images in the archive, each with its patient. */
+export const getArchive = () => get<ArchivedStudy[]>("/imaging/studies");
+
 export function searchCatalog(name: string, q: string, limit = 15) {
   const params = new URLSearchParams({ q, limit: String(limit) });
   return get<CatalogItem[]>(`/catalog/${encodeURIComponent(name)}?${params}`);

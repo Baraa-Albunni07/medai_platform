@@ -21,7 +21,7 @@ type NavItem = {
 
 const CLINIC: NavItem[] = [
   { label: "Patienten", href: "/patients", icon: UsersIcon },
-  { label: "Bildarchiv", code: "F2", icon: ImageIcon },
+  { label: "Bildarchiv", href: "/imaging", icon: ImageIcon },
 ];
 
 // The AI modules from the roadmap (docs/ROADMAP.md), in build order.

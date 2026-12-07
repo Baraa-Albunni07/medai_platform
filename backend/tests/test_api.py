@@ -155,3 +155,29 @@ def test_fhir_searches_bypass_the_server_search_cache(client, fhir_mock):
 
     # Without it HAPI may return a cached result that misses a just-saved entry.
     assert route.calls.last.request.headers["Cache-Control"] == "no-cache"
+
+
+def test_archive_lists_studies_with_their_patient(client, fhir_mock):
+    route = fhir_mock.get("/ImagingStudy").respond(
+        json=bundle(
+            {
+                "resourceType": "ImagingStudy",
+                "id": "i1",
+                "identifier": [{"value": "urn:oid:1.2.3"}],
+                "started": "2013-06-28",
+                "subject": {"reference": "Patient/p1"},
+                "endpoint": [{"reference": "Endpoint/medai-orthanc-dicomweb"}],
+            },
+            patient("p1"),
+        )
+    )
+
+    response = client.get("/imaging/studies")
+
+    assert response.status_code == 200
+    [study] = response.json()
+    assert study["viewable"] is True
+    assert study["patient"]["name"] == "Abe Ernie Rogahn"
+    params = route.calls.last.request.url.params
+    assert params["endpoint"] == "Endpoint/medai-orthanc-dicomweb"
+    assert params["_include"] == "ImagingStudy:subject"

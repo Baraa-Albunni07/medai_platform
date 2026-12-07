@@ -16,6 +16,7 @@ research) docking onto shared patient data via **FHIR R4**.
 <details>
 <summary>More screenshots: imaging and viewer, documentation, lab report, vital signs, care plans, notes, patient list, dark mode</summary>
 
+![Imaging archive: all examinations with patient and viewer link](docs/screenshots/imaging-archive.png)
 ![Imaging tab with a viewer link](docs/screenshots/patient-imaging.png)
 ![Brain MRI (FLAIR) in the OHIF viewer](docs/screenshots/viewer-mri.png)
 ![Documentation menu in the patient banner](docs/screenshots/document-menu.png)
@@ -117,8 +118,9 @@ docker compose run --rm imaging-import   # 8 public MRI studies, ~41 MB from TCI
 ## Imaging archive
 
 Medical images are stored in **Orthanc** (DICOM server with the DICOMweb API)
-and shown in the **OHIF viewer**. The patient record lists a patient's studies
-in the *Bildgebung* tab and opens them in the viewer.
+and shown in the **OHIF viewer**. *Bildarchiv* in the sidebar lists every
+examination in the archive with its patient; the patient record lists a
+patient's studies in the *Bildgebung* tab. Both open the images in the viewer.
 
 ```
 browser ──> viewer (OHIF + nginx, :3001) ──read-only DICOMweb──> Orthanc (:8042)
@@ -159,6 +161,7 @@ typed JSON for the frontend. It reads only through the FHIR API.
 | `GET /patients/{id}/allergies` | Allergies and intolerances with reactions, high criticality first |
 | `GET /patients/{id}/encounters` | Visits and stays (outpatient, inpatient, emergency), newest first |
 | `GET /patients/{id}/imaging` | Imaging studies; `viewable` marks those with images in the archive |
+| `GET /imaging/studies` | All studies with images in the archive, each with its patient |
 | `GET /patients/{id}/medications?status=` | Medication orders, newest first |
 | `GET /health` | Backend status and FHIR reachability |
 
@@ -264,7 +267,7 @@ Set `BACKEND_URL` to point at a different backend.
 
 | Where | What | Command |
 | ----- | ---- | ------- |
-| Backend | ruff lint/format, 66 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
+| Backend | ruff lint/format, 67 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
 | Frontend | ESLint, TypeScript, 31 Vitest unit tests, production build | `cd frontend && npm test` |
 | End-to-end | Full stack in Docker, 10 Synthea patients imported, every endpoint and record view checked; then a patient is created and documented in every area ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
 
