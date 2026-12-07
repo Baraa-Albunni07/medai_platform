@@ -1,59 +1,141 @@
 @import "tailwindcss";
 
-/* Design tokens. Chart colors follow the validated dataviz reference palette
-   (series-1 blue, recessive grid/axis grays); dark mode has its own steps. */
+/* Design tokens for a clinical information system: dense, neutral, calm.
+   Red/amber/green are reserved for clinical status and always come with an
+   icon and a label. Chart colors follow the validated dataviz palette. */
 :root {
   color-scheme: light;
-  --page: #f9f9f9;
+  --app: #eef1f5;
   --surface: #ffffff;
-  --ink: #191919;
-  --ink-muted: #666666;
-  --border: rgba(11, 11, 11, 0.1);
-  --accent: #2370cd;
+  --surface-2: #f6f8fa;
+  --border: #dbe1e8;
+  --border-strong: #c4cdd7;
+  --ink: #17212b;
+  --ink-2: #4a5866;
+  --ink-3: #6f7d8b;
+  --accent: #1658b8;
+  --accent-soft: #e7effa;
+  --sidebar: #0f1c2c;
+  --sidebar-2: #172a40;
+  --sidebar-ink: #c5d1de;
+  --sidebar-ink-2: #7f93a8;
+  --critical: #b42318;
+  --critical-soft: #fdeceb;
+  --warning: #9a5b00;
+  --warning-soft: #fff4e2;
+  --ok: #1a7f37;
+  --ok-soft: #e7f5eb;
   --series-1: #257de0;
+  --series-2: #f47230;
   --grid: #e7e7e7;
   --axis: #c2c2c2;
-  --spark: #9c9c9c;
-  --notice-bg: #fff7e6;
-  --notice-ink: #6b4500;
+  --spark: #a3adb8;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #0b0b0b;
-    --surface: #191919;
-    --ink: #efefef;
-    --ink-muted: #9c9c9c;
-    --border: rgba(255, 255, 255, 0.1);
-    --accent: #519ced;
+    --app: #0b0f14;
+    --surface: #141a21;
+    --surface-2: #19212a;
+    --border: #26313d;
+    --border-strong: #34414f;
+    --ink: #e6edf3;
+    --ink-2: #a9b6c3;
+    --ink-3: #7f8d9b;
+    --accent: #5b9cf0;
+    --accent-soft: #15263b;
+    --sidebar: #0a121c;
+    --sidebar-2: #13202f;
+    --sidebar-ink: #c5d1de;
+    --sidebar-ink-2: #6f8398;
+    --critical: #f2867d;
+    --critical-soft: #3a1714;
+    --warning: #f0b35a;
+    --warning-soft: #33240f;
+    --ok: #5cc17a;
+    --ok-soft: #10291a;
     --series-1: #338ced;
-    --grid: #303030;
+    --series-2: #e76624;
+    --grid: #2a333d;
     --axis: #474747;
-    --spark: #666666;
-    --notice-bg: #2a2110;
-    --notice-ink: #f2c46b;
+    --spark: #5d6b79;
   }
 }
 
 @theme inline {
-  --color-page: var(--page);
+  --color-app: var(--app);
   --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
+  --color-surface-2: var(--surface-2);
   --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
   --color-accent: var(--accent);
-  --color-notice: var(--notice-bg);
-  --color-notice-ink: var(--notice-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-2: var(--sidebar-2);
+  --color-sidebar-ink: var(--sidebar-ink);
+  --color-sidebar-ink-2: var(--sidebar-ink-2);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
   --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+html,
 body {
-  background: var(--page);
+  height: 100%;
+}
+
+body {
+  background: var(--app);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Dense clinical tables. In the components layer, so Tailwind utilities on
+   individual cells (e.g. text-right) still win. */
+@layer components {
+.kis-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.kis-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.kis-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.kis-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.kis-table tbody tr:hover td {
+  background: var(--surface-2);
+}
 }

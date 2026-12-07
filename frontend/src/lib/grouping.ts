@@ -14,13 +14,15 @@ export type MedicationGroup = {
   display: string;
   orders: number;
   latest: Medication;
+  /** Date of the first (oldest) order of this drug. */
+  firstOrdered: string | null;
   active: boolean;
 };
 
 /**
  * One row per drug: Synthea writes a new order for every refill.
  * Expects medications sorted newest first (as the backend returns them),
- * so the first order seen per drug is its latest.
+ * so the first order seen per drug is its latest, the last one its oldest.
  */
 export function groupByDrug(medications: Medication[]): MedicationGroup[] {
   const groups = new Map<string, MedicationGroup>();
@@ -31,8 +33,15 @@ export function groupByDrug(medications: Medication[]): MedicationGroup[] {
     if (group) {
       group.orders += 1;
       group.active ||= active;
+      group.firstOrdered = med.authored_on ?? group.firstOrdered;
     } else {
-      groups.set(key, { display: med.display, orders: 1, latest: med, active });
+      groups.set(key, {
+        display: med.display,
+        orders: 1,
+        latest: med,
+        firstOrdered: med.authored_on,
+        active,
+      });
     }
   }
   return [...groups.values()];
@@ -41,6 +50,8 @@ export function groupByDrug(medications: Medication[]): MedicationGroup[] {
 export type ConditionGroup = {
   display: string;
   latest: Condition;
+  /** Onset of the first (oldest) episode. */
+  firstOnset: string | null;
   episodes: number;
   active: boolean;
 };
@@ -58,10 +69,12 @@ export function groupByCode(conditions: Condition[]): ConditionGroup[] {
     if (group) {
       group.episodes += 1;
       group.active ||= active;
+      group.firstOnset = condition.onset ?? group.firstOnset;
     } else {
       groups.set(key, {
         display: withoutSemanticTag(condition.display),
         latest: condition,
+        firstOnset: condition.onset,
         episodes: 1,
         active,
       });

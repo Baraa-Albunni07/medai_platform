@@ -78,21 +78,29 @@ jobs:
           echo "patients: $total"
           test "$total" -eq 10
           id=$(curl -fsS "http://127.0.0.1:8000/patients?page_size=1" | jq -r '.items[0].id')
-          for path in "" /conditions /labs /medications; do
+          for path in "" /conditions /labs /vitals /medications /allergies /encounters; do
             curl -fsS -o /dev/null "http://127.0.0.1:8000/patients/$id$path"
             echo "ok /patients/{id}$path"
           done
 
-      - name: Frontend renders search and patient pages
+      - name: Frontend renders patient list and every record view
         run: |
           patient=$(curl -fsS "http://127.0.0.1:8000/patients?page_size=1")
           id=$(echo "$patient" | jq -r '.items[0].id')
           # Given name only: full names may contain characters React HTML-escapes (e.g. O'Keefe).
           given=$(echo "$patient" | jq -r '.items[0].given[0]')
-          curl -fsS http://127.0.0.1:3000/patients | grep -q "Patients"
+          # Fetch into a variable first: piping curl into "grep -q" makes curl fail
+          # (exit 23) when grep stops reading early, and Actions runs with pipefail.
+          list=$(curl -fsS http://127.0.0.1:3000/patients)
+          grep -q "Patienten" <<< "$list"
           page=$(curl -fsS "http://127.0.0.1:3000/patients/$id")
-          echo "$page" | grep -qF "$given"
-          echo "$page" | grep -q "Lab results"
+          grep -qF "$given" <<< "$page"
+          grep -q "Vitalwerte" <<< "$page"
+          for view in vitals labs conditions medications encounters; do
+            page=$(curl -fsS "http://127.0.0.1:3000/patients/$id/$view")
+            grep -qF "$given" <<< "$page"
+            echo "ok /patients/{id}/$view"
+          done
           echo "frontend shows patient $given ($id)"
 
       - name: Logs on failure

@@ -11,13 +11,15 @@ research) docking onto shared patient data via **FHIR R4**.
 > medical device** (EU MDR) and must not be used for diagnosis or treatment.
 > It contains **only synthetic or public data**, never real patient data.
 
-![Patient record with lab trend chart](docs/screenshots/patient-record.png)
+![Patient record overview: banner with allergies, vital signs, diagnoses, medication, visits and labs](docs/screenshots/patient-overview.png)
 
 <details>
-<summary>More screenshots: patient search, dark mode</summary>
+<summary>More screenshots: cumulative lab report, vital signs, patient list, dark mode</summary>
 
-![Patient search](docs/screenshots/patient-search.png)
-![Patient record in dark mode](docs/screenshots/patient-record-dark.png)
+![Cumulative lab report with trend chart](docs/screenshots/patient-labs.png)
+![Vital signs with blood pressure chart](docs/screenshots/patient-vitals.png)
+![Patient list](docs/screenshots/patient-list.png)
+![Patient record overview in dark mode](docs/screenshots/patient-overview-dark.png)
 
 </details>
 
@@ -100,10 +102,13 @@ typed JSON for the frontend. It reads only through the FHIR API.
 
 | Endpoint | Returns |
 | -------- | ------- |
-| `GET /patients?name=&page=&page_size=` | Patient search with paging, sorted by family name |
+| `GET /patients?name=&page=&page_size=` | Patient search with paging and age, sorted by family name |
 | `GET /patients/{id}` | Demographics and contact data |
 | `GET /patients/{id}/conditions?clinical_status=` | Diagnoses, newest first, with SNOMED semantic tag (`disorder`, `finding`, ...) |
 | `GET /patients/{id}/labs` | Numeric lab results grouped by LOINC code into time series |
+| `GET /patients/{id}/vitals` | Vital signs as time series; blood pressure panels split into systolic/diastolic |
+| `GET /patients/{id}/allergies` | Allergies and intolerances with reactions, high criticality first |
+| `GET /patients/{id}/encounters` | Visits and stays (outpatient, inpatient, emergency), newest first |
 | `GET /patients/{id}/medications?status=` | Medication orders, newest first |
 | `GET /health` | Backend status and FHIR reachability |
 
@@ -122,20 +127,38 @@ uv run python -m uvicorn app.main:app --reload --port 8001
 ```
 
 `python -m uvicorn` instead of plain `uvicorn`: Windows Smart App Control may
-block the unsigned `uvicorn.exe` launcher inside the virtual environment.
+block the unsigned `uvicorn.exe` launcher inside the virtual environment. If it
+blocks the environment's `python.exe` as well, run the checks in a container:
+
+```bash
+docker run --rm -v "$PWD:/app" -w /app -e UV_PROJECT_ENVIRONMENT=/tmp/venv \
+  ghcr.io/astral-sh/uv:python3.12-bookworm-slim \
+  sh -c "uv sync --locked -q && uv run ruff check . && uv run pytest -q"
+```
 
 ## Frontend
 
-Next.js app in [frontend/](frontend/) (App Router, TypeScript, Tailwind, Recharts).
+Next.js app in [frontend/](frontend/) (App Router, TypeScript, Tailwind, Recharts),
+laid out like a clinical information system. The UI is in German; clinical terms
+from the data (SNOMED CT, RxNorm) stay in English, since translating them needs a
+licensed terminology mapping.
 
-- **Patient search** with paging; the search lives in the URL and works without JavaScript.
-- **Patient record:** demographics, lab results with sparklines and a trend chart
-  per test (hover tooltip, table view), diagnoses split into active and history
-  (social findings hidden by default), medication grouped per drug.
+- **App shell:** module sidebar (patient record active; imaging archive and the
+  AI modules from the roadmap shown as planned) and a global quick search.
+- **Patient list:** dense table with name, sex, date of birth, age and patient ID.
+- **Patient record:** a sticky banner with identity, allergies and active
+  diagnoses, and six views:
+  - *Übersicht* – latest vital signs (values older than six months shown muted),
+    active diagnoses, current medication, allergies, recent visits, key labs
+  - *Vitalwerte* – blood pressure chart, small multiples per vital sign, vitals table
+  - *Labor* – cumulative lab report grouped by section (electrolytes, kidney,
+    blood count, ...), German short names for LOINC codes, trend chart per test
+  - *Diagnosen*, *Medikation*, *Verlauf* – tables with filters
 - Data is fetched **server-side** from the backend; the browser never calls the
   backend or FHIR directly. Pages use Cache Components: a static shell renders
   instantly and patient data streams in. Patient data is never cached.
-- Light and dark mode; chart colors are validated for contrast.
+- Light and dark mode; chart colors are validated for contrast and color vision
+  deficiency, and every chart value is also available as a table.
 
 ### Local development
 
@@ -151,9 +174,9 @@ Set `BACKEND_URL` to point at a different backend.
 
 | Where | What | Command |
 | ----- | ---- | ------- |
-| Backend | ruff lint/format, 18 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
-| Frontend | ESLint, TypeScript, Vitest unit tests, production build | `cd frontend && npm test` |
-| End-to-end | Full stack in Docker, 10 Synthea patients imported, backend and pages checked | runs in CI |
+| Backend | ruff lint/format, 24 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
+| Frontend | ESLint, TypeScript, 19 Vitest unit tests, production build | `cd frontend && npm test` |
+| End-to-end | Full stack in Docker, 10 Synthea patients imported, every endpoint and record view checked | runs in CI |
 
 [GitHub Actions](.github/workflows/ci.yml) runs all three on every push and pull request.
 

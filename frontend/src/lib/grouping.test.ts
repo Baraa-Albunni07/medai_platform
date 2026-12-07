@@ -40,7 +40,7 @@ describe("groupByDrug", () => {
     ]);
 
     expect(groups).toHaveLength(2);
-    expect(groups[0]).toMatchObject({ orders: 2, active: true });
+    expect(groups[0]).toMatchObject({ orders: 2, active: true, firstOrdered: "2025-01-01" });
     expect(groups[0].latest.id).toBe("m3");
     expect(groups[1]).toMatchObject({ orders: 1, active: false });
   });

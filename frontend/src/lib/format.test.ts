@@ -1,25 +1,36 @@
 import { describe, expect, it } from "vitest";
 
-import { capitalize, formatDate, formatValue, withoutSemanticTag } from "@/lib/format";
+import {
+  formatDate,
+  formatDateTime,
+  formatPatientName,
+  formatValue,
+  shortId,
+  withoutSemanticTag,
+} from "@/lib/format";
 
 describe("formatDate", () => {
-  it("formats ISO dates unambiguously in UTC", () => {
-    expect(formatDate("2024-03-17T23:30:00Z")).toBe("17 Mar 2024");
-    expect(formatDate("2024-03-17")).toBe("17 Mar 2024");
+  it("formats ISO dates in German notation, in UTC", () => {
+    expect(formatDate("2024-03-17T23:30:00Z")).toBe("17.03.2024");
+    expect(formatDate("2024-03-17")).toBe("17.03.2024");
   });
 
   it("shows a dash for missing dates", () => {
     expect(formatDate(null)).toBe("—");
     expect(formatDate(undefined)).toBe("—");
   });
+
+  it("includes the time in formatDateTime", () => {
+    expect(formatDateTime("2024-03-17T08:05:00Z")).toBe("17.03.2024, 08:05");
+  });
 });
 
 describe("formatValue", () => {
-  it("rounds lab values to at most two decimals without trailing zeros", () => {
-    expect(formatValue(5.9234)).toBe("5.92");
-    expect(formatValue(6.1)).toBe("6.1");
+  it("uses a decimal comma and at most two decimals", () => {
+    expect(formatValue(5.9234)).toBe("5,92");
+    expect(formatValue(6.1)).toBe("6,1");
     expect(formatValue(102)).toBe("102");
-    expect(formatValue(1234.5)).toBe("1,234.5");
+    expect(formatValue(1234.5)).toBe("1.234,5");
   });
 });
 
@@ -37,9 +48,17 @@ describe("withoutSemanticTag", () => {
   });
 });
 
-describe("capitalize", () => {
-  it("capitalizes the first letter", () => {
-    expect(capitalize("female")).toBe("Female");
-    expect(capitalize(null)).toBe("—");
+describe("formatPatientName", () => {
+  it("puts the family name first, as clinical systems do", () => {
+    expect(formatPatientName("Kilback", ["Brinda", "Heike"], "x")).toBe("Kilback, Brinda Heike");
+    expect(formatPatientName("Kilback", [], "x")).toBe("Kilback");
+    expect(formatPatientName(null, ["Brinda"], "Brinda")).toBe("Brinda");
+  });
+});
+
+describe("shortId", () => {
+  it("shortens UUIDs to eight characters", () => {
+    expect(shortId("a66ac766-26d6-8ac4-7b06-c8db052a4252")).toBe("a66ac766");
+    expect(shortId(null)).toBe("—");
   });
 });

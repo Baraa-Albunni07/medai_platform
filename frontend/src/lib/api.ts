@@ -14,12 +14,12 @@ export type PatientSummary = {
   family: string | null;
   gender: string | null;
   birth_date: string | null;
+  age: number | null;
   deceased: boolean;
   mrn: string | null;
 };
 
 export type PatientDetail = PatientSummary & {
-  age: number | null;
   phone: string | null;
   address: {
     line: string[];
@@ -50,14 +50,15 @@ export type Condition = {
   abatement: string | null;
 };
 
-export type LabValue = { observation_id: string; date: string; value: number };
+export type SeriesValue = { observation_id: string; date: string; value: number };
 
-export type LabSeries = {
+/** Numeric time series of one LOINC code (lab result or vital sign), oldest first. */
+export type ObservationSeries = {
   code: Coding;
   display: string;
   unit: string | null;
-  values: LabValue[];
-  latest: LabValue;
+  values: SeriesValue[];
+  latest: SeriesValue;
 };
 
 export type Medication = {
@@ -69,6 +70,32 @@ export type Medication = {
   requester: string | null;
   reason: string | null;
   dosage: string | null;
+};
+
+export type Allergy = {
+  id: string;
+  code: Coding;
+  display: string;
+  type: string | null;
+  categories: string[];
+  criticality: string | null;
+  clinical_status: string | null;
+  verification_status: string | null;
+  recorded: string | null;
+  reactions: string[];
+  severity: string | null;
+};
+
+export type Encounter = {
+  id: string;
+  class_code: string | null;
+  type: string | null;
+  reason: string | null;
+  status: string | null;
+  start: string | null;
+  end: string | null;
+  practitioner: string | null;
+  location: string | null;
 };
 
 export class NotFoundError extends Error {}
@@ -97,7 +124,17 @@ export const getPatient = (patientId: string) => get<PatientDetail>(`/patients/$
 export const getConditions = (patientId: string) =>
   get<Condition[]>(`/patients/${id(patientId)}/conditions`);
 
-export const getLabs = (patientId: string) => get<LabSeries[]>(`/patients/${id(patientId)}/labs`);
+export const getLabs = (patientId: string) =>
+  get<ObservationSeries[]>(`/patients/${id(patientId)}/labs`);
+
+export const getVitals = (patientId: string) =>
+  get<ObservationSeries[]>(`/patients/${id(patientId)}/vitals`);
+
+export const getAllergies = (patientId: string) =>
+  get<Allergy[]>(`/patients/${id(patientId)}/allergies`);
+
+export const getEncounters = (patientId: string) =>
+  get<Encounter[]>(`/patients/${id(patientId)}/encounters`);
 
 export const getMedications = (patientId: string) =>
   get<Medication[]>(`/patients/${id(patientId)}/medications`);

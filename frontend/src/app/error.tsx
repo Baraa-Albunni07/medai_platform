@@ -8,17 +8,17 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
   }, [error]);
 
   return (
-    <div className="border-line bg-surface mx-auto mt-12 max-w-md rounded-lg border p-6 text-center">
-      <h2 className="font-semibold">The patient data could not be loaded</h2>
-      <p className="text-ink-muted mt-2 text-sm">
-        The backend or the FHIR server may not be running. Check{" "}
-        <code className="text-xs">docker compose ps</code> and try again.
+    <div className="border-line bg-surface mx-auto mt-16 max-w-md rounded-md border p-6 text-center">
+      <h2 className="text-[15px] font-semibold">Daten konnten nicht geladen werden</h2>
+      <p className="text-ink-3 mt-1.5">
+        Backend oder FHIR-Server sind eventuell nicht erreichbar. Prüfen Sie{" "}
+        <code className="text-[12px]">docker compose ps</code> und versuchen Sie es erneut.
       </p>
       <button
         onClick={() => retry()}
-        className="bg-accent mt-4 rounded-md px-4 py-2 text-sm font-medium text-white"
+        className="bg-accent mt-4 rounded-md px-4 py-1.5 font-medium text-white"
       >
-        Try again
+        Erneut versuchen
       </button>
     </div>
   );
