@@ -47,5 +47,43 @@ services:
       retries: 10
       start_period: 180s
 
+  # --- Tools: run on demand only, e.g. `docker compose run --rm synthea` ---
+
+  # Generates synthetic patients as FHIR R4 bundles into the synthea_output volume
+  # (a Docker volume, not a host folder, so ~1-2 GB of JSON stays out of OneDrive/git).
+  synthea:
+    build: ./infra/synthea
+    image: medai/synthea:v4.0.0
+    profiles: ["tools"]
+    volumes:
+      - ./data/synthea/synthea.properties:/work/synthea.properties:ro
+      - synthea_output:/work/output
+    # -p: living patients, -s: random seed, -r: reference date ("today" in the
+    # simulation). Fixed seed + date make every run produce identical patients.
+    command:
+      - "-p"
+      - "${SYNTHEA_POPULATION:-500}"
+      - "-s"
+      - "${SYNTHEA_SEED:-42}"
+      - "-r"
+      - "${SYNTHEA_REFERENCE_DATE:-20261201}"
+
+  # Loads the generated bundles into the FHIR server.
+  fhir-import:
+    image: python:3.12-slim
+    profiles: ["tools"]
+    depends_on:
+      fhir:
+        condition: service_healthy
+    environment:
+      FHIR_BASE_URL: http://fhir:8080/fhir
+      IMPORT_WORKERS: ${IMPORT_WORKERS:-4}
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./data/synthea/import_fhir.py:/app/import_fhir.py:ro
+      - synthea_output:/data:ro
+    command: ["python", "/app/import_fhir.py", "/data/fhir"]
+
 volumes:
   pgdata:
+  synthea_output:

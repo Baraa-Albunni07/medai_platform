@@ -61,6 +61,22 @@ yet. PostgreSQL is not exposed to the host at all: every component talks to the
 FHIR API. Data persists in the Docker volume `medai_pgdata`; `docker compose down -v`
 deletes it.
 
+### Load synthetic patients
+
+```bash
+docker compose run --rm synthea        # generate 500 patients (~1 min)
+docker compose run --rm fhir-import    # load them into the FHIR server (~15 min)
+```
+
+- Generation is reproducible: the same `SYNTHEA_SEED` and `SYNTHEA_REFERENCE_DATE`
+  always produce the same patients. Change them in `.env`; use
+  `SYNTHEA_POPULATION=10` for a quick test.
+- The import is idempotent: entries are written with `PUT <Type>/<id>`, so
+  running it again updates instead of duplicating.
+- Generated bundles live in the Docker volume `medai_synthea_output`, not in
+  the repository. Billing resources (`Claim`, `ExplanationOfBenefit`) are
+  excluded; see [data/synthea/synthea.properties](data/synthea/synthea.properties).
+
 ## Data and licenses
 
 | Dataset | Source | License |
@@ -68,6 +84,9 @@ deletes it.
 | Synthetic patients | [Synthea](https://github.com/synthetichealth/synthea) | Apache License 2.0 |
 
 ## Roadmap
+
+The full plan with goals, steps, data sources and quality criteria for every
+module is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 - [ ] **F1** Patient record: FHIR server, ~500 synthetic patients, search and record view
 - [ ] **F3** Synthetic data generator (Synthea import)
