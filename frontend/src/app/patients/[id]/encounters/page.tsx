@@ -16,5 +16,5 @@ export default function EncountersPage({ params }: PageProps<"/patients/[id]/enc
 async function Encounters({ params }: Pick<PageProps<"/patients/[id]/encounters">, "params">) {
   const { id } = await params;
   const encounters = await orNotFound(getEncounters(id));
-  return <EncountersView encounters={encounters} />;
+  return <EncountersView encounters={encounters} patientId={id} />;
 }

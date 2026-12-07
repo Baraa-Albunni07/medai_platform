@@ -1,12 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { EncounterClassBadge } from "@/components/patient/badges";
+import { StatusActions } from "@/components/patient/StatusActions";
 import { Empty, Panel, Segmented } from "@/components/ui";
 import type { Encounter } from "@/lib/api";
 import { formatDateTime, withoutSemanticTag } from "@/lib/format";
 import { encounterClassLabel } from "@/lib/labels";
+import { IN_ERROR } from "@/lib/statusActions";
 
 function duration(start: string | null, end: string | null): string {
   if (!start || !end) return "—";
@@ -16,7 +19,7 @@ function duration(start: string | null, end: string | null): string {
   return `${Math.round(minutes / 1440)} Tage`;
 }
 
-export function EncountersView({ encounters }: { encounters: Encounter[] }) {
+export function EncountersView({ encounters, patientId }: { encounters: Encounter[]; patientId: string }) {
   const [filter, setFilter] = useState("all");
   const classes = [...new Set(encounters.map((e) => e.class_code ?? ""))].filter(Boolean);
   const visible = filter === "all" ? encounters : encounters.filter((e) => e.class_code === filter);
@@ -26,7 +29,11 @@ export function EncountersView({ encounters }: { encounters: Encounter[] }) {
       title="Verlauf"
       meta={`${visible.length} Besuche`}
       action={
-        classes.length > 1 && (
+        <div className="flex items-center gap-3">
+          <Link href={`/patients/${patientId}/document/encounter`} className="text-accent text-[12px] font-medium hover:underline">
+            + Besuch
+          </Link>
+          {classes.length > 1 && (
           <Segmented
             label="Art des Besuchs"
             value={filter}
@@ -39,7 +46,8 @@ export function EncountersView({ encounters }: { encounters: Encounter[] }) {
               })),
             ]}
           />
-        )
+          )}
+        </div>
       }
       flush
     >
@@ -56,6 +64,7 @@ export function EncountersView({ encounters }: { encounters: Encounter[] }) {
               <th>Grund</th>
               <th>Behandler</th>
               <th>Einrichtung</th>
+              <th aria-label="Aktionen" />
             </tr>
           </thead>
           <tbody>
@@ -70,6 +79,14 @@ export function EncountersView({ encounters }: { encounters: Encounter[] }) {
                 <td className="text-ink-2">{e.reason ? withoutSemanticTag(e.reason) : "—"}</td>
                 <td className="whitespace-nowrap text-[12px]">{e.practitioner ?? "—"}</td>
                 <td className="text-ink-2 text-[12px]">{e.location ?? "—"}</td>
+                <td>
+                  <StatusActions
+                    patientId={patientId}
+                    kind="encounters"
+                    ids={[e.id]}
+                    actions={e.status === "in-progress" ? [{ status: "finished", label: "Beenden" }, IN_ERROR] : [IN_ERROR]}
+                  />
+                </td>
               </tr>
             ))}
           </tbody>

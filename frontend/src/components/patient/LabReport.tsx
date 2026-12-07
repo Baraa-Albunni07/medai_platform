@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { Sparkline } from "@/components/Sparkline";
@@ -17,7 +18,7 @@ const dayOf = (iso: string) => iso.slice(0, 10);
  * Cumulative lab report as in clinical systems: parameters grouped by report
  * section, the most recent sampling days as columns, newest on the left.
  */
-export function LabReport({ labs }: { labs: ObservationSeries[] }) {
+export function LabReport({ labs, patientId }: { labs: ObservationSeries[]; patientId: string }) {
   const [columnCount, setColumnCount] = useState<"6" | "12">("6");
   const initial = useMemo(
     () => labs.reduce<ObservationSeries | null>((best, s) => (!best || s.values.length > best.values.length ? s : best), null),
@@ -41,9 +42,15 @@ export function LabReport({ labs }: { labs: ObservationSeries[] }) {
     }));
   }, [labs]);
 
+  const newLink = (
+    <Link href={`/patients/${patientId}/document/lab`} className="text-accent text-[12px] font-medium hover:underline">
+      + Laborwert
+    </Link>
+  );
+
   if (!selected) {
     return (
-      <Panel title="Laborbefund">
+      <Panel title="Laborbefund" action={newLink}>
         <Empty>Keine numerischen Laborwerte vorhanden.</Empty>
       </Panel>
     );
@@ -73,6 +80,8 @@ export function LabReport({ labs }: { labs: ObservationSeries[] }) {
         title="Laborbefund kumulativ"
         meta={`${labs.length} Parameter · ${days.length} Abnahmetage`}
         action={
+          <div className="flex items-center gap-3">
+          {newLink}
           <Segmented
             label="Anzahl Spalten"
             value={columnCount}
@@ -82,6 +91,7 @@ export function LabReport({ labs }: { labs: ObservationSeries[] }) {
               { value: "12", label: "12 Tage" },
             ]}
           />
+          </div>
         }
         flush
       >

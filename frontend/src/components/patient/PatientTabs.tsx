@@ -9,6 +9,8 @@ const TABS = [
   { segment: "/labs", label: "Labor" },
   { segment: "/conditions", label: "Diagnosen" },
   { segment: "/medications", label: "Medikation" },
+  { segment: "/careplans", label: "Behandlungsplan" },
+  { segment: "/notes", label: "Notizen" },
   { segment: "/encounters", label: "Verlauf" },
 ];
 

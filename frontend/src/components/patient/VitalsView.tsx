@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { TrendChart } from "@/components/TrendChart";
@@ -31,11 +32,18 @@ const TABLE_COLUMNS = [
   VITAL.pain,
 ];
 
-export function VitalsView({ vitals }: { vitals: ObservationSeries[] }) {
+export function VitalsView({ vitals, patientId }: { vitals: ObservationSeries[]; patientId: string }) {
   const [view, setView] = useState<"charts" | "table">("charts");
   if (vitals.length === 0) {
     return (
-      <Panel title="Vitalwerte">
+      <Panel
+        title="Vitalwerte"
+        action={
+          <Link href={`/patients/${patientId}/document/vitals`} className="text-accent text-[12px] font-medium hover:underline">
+            + Vitalwerte erfassen
+          </Link>
+        }
+      >
         <Empty>Keine Vitalwerte erfasst.</Empty>
       </Panel>
     );
@@ -44,6 +52,10 @@ export function VitalsView({ vitals }: { vitals: ObservationSeries[] }) {
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h2 className="text-[15px] font-semibold">Vitalwerte</h2>
+        <div className="flex items-center gap-3">
+        <Link href={`/patients/${patientId}/document/vitals`} className="bg-accent rounded-md px-3 py-1.5 font-medium text-white">
+          + Vitalwerte erfassen
+        </Link>
         <Segmented
           label="Darstellung"
           value={view}
@@ -53,6 +65,7 @@ export function VitalsView({ vitals }: { vitals: ObservationSeries[] }) {
             { value: "table", label: "Tabelle" },
           ]}
         />
+        </div>
       </div>
       {view === "charts" ? <Charts vitals={vitals} /> : <VitalsTable vitals={vitals} />}
     </div>

@@ -61,6 +61,9 @@ async function PatientList({ searchParams }: Pick<PageProps<"/patients">, "searc
             Filter zurücksetzen
           </Link>
         )}
+        <Link href="/patients/new" className="bg-accent rounded-md px-3 py-1.5 font-medium text-white">
+          + Neuer Patient
+        </Link>
       </PageHeader>
 
       <div className="border-line bg-surface overflow-hidden rounded-md border">

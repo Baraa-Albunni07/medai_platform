@@ -186,7 +186,19 @@ licensed terminology mapping.
   - *Vitalwerte* – blood pressure chart, small multiples per vital sign, vitals table
   - *Labor* – cumulative lab report grouped by section (electrolytes, kidney,
     blood count, ...), German short names for LOINC codes, trend chart per test
-  - *Diagnosen*, *Medikation*, *Verlauf* – tables with filters
+  - *Diagnosen*, *Medikation*, *Behandlungsplan*, *Notizen*, *Verlauf* – tables,
+    plans and note texts with filters
+- **Documentation:** "Neuer Patient" in the patient list, "Stammdaten" to edit
+  demographics, and a "Dokumentieren" menu in the banner with forms for visits,
+  vital signs, lab results, diagnoses, allergies, prescriptions, treatment plans
+  and notes. Diagnoses, drugs, allergens and lab tests come with a code search
+  (SNOMED CT, RxNorm, LOINC); free text is allowed where it makes sense.
+  Validation errors appear in German at the field; numbers accept a decimal
+  comma; times are entered and shown in German local time.
+- **Status actions** in the tables: resolve a diagnosis, stop a drug, discharge
+  a visit, complete a plan, or mark any entry as entered in error (with
+  confirmation). Nothing is deleted.
+- Forms post to Next.js **Server Actions**, which call the backend.
 - Data is fetched **server-side** from the backend; the browser never calls the
   backend or FHIR directly. Pages use Cache Components: a static shell renders
   instantly and patient data streams in. Patient data is never cached.
@@ -207,8 +219,8 @@ Set `BACKEND_URL` to point at a different backend.
 
 | Where | What | Command |
 | ----- | ---- | ------- |
-| Backend | ruff lint/format, 63 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
-| Frontend | ESLint, TypeScript, 19 Vitest unit tests, production build | `cd frontend && npm test` |
+| Backend | ruff lint/format, 64 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
+| Frontend | ESLint, TypeScript, 28 Vitest unit tests, production build | `cd frontend && npm test` |
 | End-to-end | Full stack in Docker, 10 Synthea patients imported, every endpoint and record view checked | runs in CI |
 
 [GitHub Actions](.github/workflows/ci.yml) runs all three on every push and pull request.

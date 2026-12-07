@@ -16,5 +16,5 @@ export default function VitalsPage({ params }: PageProps<"/patients/[id]/vitals"
 async function Vitals({ params }: Pick<PageProps<"/patients/[id]/vitals">, "params">) {
   const { id } = await params;
   const vitals = await orNotFound(getVitals(id));
-  return <VitalsView vitals={vitals} />;
+  return <VitalsView vitals={vitals} patientId={id} />;
 }

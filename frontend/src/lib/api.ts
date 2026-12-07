@@ -30,6 +30,7 @@ export type PatientDetail = PatientSummary & {
   } | null;
   marital_status: string | null;
   language: string | null;
+  language_code: string | null;
 };
 
 export type PatientPage = {
@@ -98,6 +99,37 @@ export type Encounter = {
   location: string | null;
 };
 
+export type CarePlan = {
+  id: string;
+  title: string;
+  description: string | null;
+  status: string | null;
+  start: string | null;
+  end: string | null;
+  author: string | null;
+  activities: { code: Coding; display: string; status: string | null }[];
+  addresses: string[];
+};
+
+export type Note = {
+  id: string;
+  title: string;
+  type: string | null;
+  status: string | null;
+  date: string | null;
+  author: string | null;
+  encounter_id: string | null;
+  text: string | null;
+};
+
+export type CatalogItem = {
+  system: string;
+  code: string;
+  display: string;
+  count: number;
+  unit: string | null;
+};
+
 export class NotFoundError extends Error {}
 
 async function get<T>(path: string): Promise<T> {
@@ -138,3 +170,34 @@ export const getEncounters = (patientId: string) =>
 
 export const getMedications = (patientId: string) =>
   get<Medication[]>(`/patients/${id(patientId)}/medications`);
+
+export const getCarePlans = (patientId: string) =>
+  get<CarePlan[]>(`/patients/${id(patientId)}/careplans`);
+
+export const getNotes = (patientId: string) => get<Note[]>(`/patients/${id(patientId)}/notes`);
+
+export function searchCatalog(name: string, q: string, limit = 15) {
+  const params = new URLSearchParams({ q, limit: String(limit) });
+  return get<CatalogItem[]>(`/catalog/${encodeURIComponent(name)}?${params}`);
+}
+
+// --- writes ------------------------------------------------------------------
+
+/** Validation problem from the backend: FastAPI/Pydantic error list or a message. */
+export type BackendError = {
+  status: number;
+  detail: string | { loc: (string | number)[]; msg: string; type: string; ctx?: Record<string, unknown> }[];
+};
+
+export type WriteResult<T> = { ok: true; data: T } | { ok: false; error: BackendError };
+
+export async function send<T>(method: "POST" | "PUT" | "PATCH", path: string, body: unknown): Promise<WriteResult<T>> {
+  const response = await fetch(`${BACKEND_URL}${path}`, {
+    method,
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(body),
+  });
+  const payload = await response.json().catch(() => ({ detail: response.statusText }));
+  if (response.ok) return { ok: true, data: payload as T };
+  return { ok: false, error: { status: response.status, detail: payload.detail ?? response.statusText } };
+}

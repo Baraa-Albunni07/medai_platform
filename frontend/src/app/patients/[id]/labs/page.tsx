@@ -16,5 +16,5 @@ export default function LabsPage({ params }: PageProps<"/patients/[id]/labs">) {
 async function Labs({ params }: Pick<PageProps<"/patients/[id]/labs">, "params">) {
   const { id } = await params;
   const labs = await orNotFound(getLabs(id));
-  return <LabReport labs={labs} />;
+  return <LabReport labs={labs} patientId={id} />;
 }

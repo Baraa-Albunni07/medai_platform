@@ -17,6 +17,8 @@ export type MedicationGroup = {
   /** Date of the first (oldest) order of this drug. */
   firstOrdered: string | null;
   active: boolean;
+  /** Ids of all still-active orders: stopping the drug stops each of them. */
+  activeIds: string[];
 };
 
 /**
@@ -34,6 +36,7 @@ export function groupByDrug(medications: Medication[]): MedicationGroup[] {
       group.orders += 1;
       group.active ||= active;
       group.firstOrdered = med.authored_on ?? group.firstOrdered;
+      if (active) group.activeIds.push(med.id);
     } else {
       groups.set(key, {
         display: med.display,
@@ -41,6 +44,7 @@ export function groupByDrug(medications: Medication[]): MedicationGroup[] {
         latest: med,
         firstOrdered: med.authored_on,
         active,
+        activeIds: active ? [med.id] : [],
       });
     }
   }
@@ -54,6 +58,8 @@ export type ConditionGroup = {
   firstOnset: string | null;
   episodes: number;
   active: boolean;
+  /** Ids of all active episodes: resolving the diagnosis resolves each of them. */
+  activeIds: string[];
 };
 
 /**
@@ -70,6 +76,7 @@ export function groupByCode(conditions: Condition[]): ConditionGroup[] {
       group.episodes += 1;
       group.active ||= active;
       group.firstOnset = condition.onset ?? group.firstOnset;
+      if (active) group.activeIds.push(condition.id);
     } else {
       groups.set(key, {
         display: withoutSemanticTag(condition.display),
@@ -77,6 +84,7 @@ export function groupByCode(conditions: Condition[]): ConditionGroup[] {
         firstOnset: condition.onset,
         episodes: 1,
         active,
+        activeIds: active ? [condition.id] : [],
       });
     }
   }

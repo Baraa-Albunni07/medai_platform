@@ -118,7 +118,7 @@ built from the Synthea data, with free text as fallback.
 | # | Step | Status |
 | - | ---- | ------ |
 | 1 | Backend: recorder, code catalogs, write endpoints, status changes, tests | ✅ |
-| 2 | Frontend: new patient, edit demographics, "Document" menu with forms, status actions, treatment plan and notes views | ⏳ |
+| 2 | Frontend: new patient, edit demographics, "Document" menu with forms, status actions, treatment plan and notes views | ✅ |
 | 3 | CI end-to-end test writes data; README and screenshots | ⏳ |
 
 ### F2 Imaging archive ⏳

@@ -57,7 +57,7 @@ Schritte:
 1. [x] Backend: Erfasser, Kataloge, Schreib-Endpunkte (Patient, Encounter,
        Vitalwerte, Labor, Diagnose, Allergie, Verordnung, CarePlan, Notiz),
        Statusänderungen, Tests
-2. [ ] Frontend: Neuer Patient, Stammdaten bearbeiten, Menü "Dokumentieren"
+2. [x] Frontend: Neuer Patient, Stammdaten bearbeiten, Menü "Dokumentieren"
        mit Formularen, Status-Aktionen, Tabs Behandlungsplan und Notizen
 3. [ ] CI-E2E schreibt Daten, README, Screenshots
 

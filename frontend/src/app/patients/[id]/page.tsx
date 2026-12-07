@@ -2,6 +2,7 @@ import { Suspense } from "react";
 
 import { EncounterClassBadge } from "@/components/patient/badges";
 import { RecordSkeleton } from "@/components/patient/RecordSkeleton";
+import { StatusActions } from "@/components/patient/StatusActions";
 import { Sparkline } from "@/components/Sparkline";
 import { Badge, Empty, Panel, PanelLink } from "@/components/ui";
 import {
@@ -20,6 +21,7 @@ import { formatDate, formatValue, withoutSemanticTag } from "@/lib/format";
 import { groupByCode, groupByDrug, isNonDisease } from "@/lib/grouping";
 import { allergyCategoryLabel, criticalityLabel, unitLabel } from "@/lib/labels";
 import { orNotFound } from "@/lib/load";
+import { IN_ERROR } from "@/lib/statusActions";
 
 export default function OverviewPage({ params }: PageProps<"/patients/[id]">) {
   return (
@@ -99,8 +101,13 @@ async function Overview({ params }: Pick<PageProps<"/patients/[id]">, "params">)
           )}
         </Panel>
 
-        <Panel title="Allergien & Unverträglichkeiten" meta={allergies.length} flush>
-          <AllergyList allergies={allergies} />
+        <Panel
+          title="Allergien & Unverträglichkeiten"
+          meta={allergies.length}
+          action={<PanelLink href={`${base}/document/allergy`}>Neu</PanelLink>}
+          flush
+        >
+          <AllergyList allergies={allergies} patientId={id} />
         </Panel>
       </div>
 
@@ -216,7 +223,7 @@ function VitalTiles({ vitals }: { vitals: ObservationSeries[] }) {
   );
 }
 
-function AllergyList({ allergies }: { allergies: Allergy[] }) {
+function AllergyList({ allergies, patientId }: { allergies: Allergy[]; patientId: string }) {
   if (allergies.length === 0) return <Empty>Keine bekannten Allergien.</Empty>;
   return (
     <ul className="divide-line divide-y">
@@ -230,11 +237,17 @@ function AllergyList({ allergies }: { allergies: Allergy[] }) {
               <Badge>{a.categories.map(allergyCategoryLabel).join(", ") || "—"}</Badge>
             )}
           </div>
-          {a.reactions.length > 0 && (
-            <div className="text-ink-3 text-[12px]">
-              Reaktion: {a.reactions.map(withoutSemanticTag).join(", ")}
+          <div className="flex items-start gap-2">
+            <div className="text-ink-3 flex-1 text-[12px]">
+              {a.reactions.length > 0 && <>Reaktion: {a.reactions.map(withoutSemanticTag).join(", ")}</>}
             </div>
-          )}
+            <StatusActions
+              patientId={patientId}
+              kind="allergies"
+              ids={[a.id]}
+              actions={[{ status: "inactive", label: "Inaktiv" }, IN_ERROR]}
+            />
+          </div>
         </li>
       ))}
     </ul>

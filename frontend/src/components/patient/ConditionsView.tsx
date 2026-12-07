@@ -1,15 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { ConditionStatusBadge } from "@/components/patient/badges";
+import { StatusActions } from "@/components/patient/StatusActions";
 import { Empty, Panel, Segmented } from "@/components/ui";
 import type { Condition } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import { groupByCode, isNonDisease } from "@/lib/grouping";
 import { conditionKindLabel } from "@/lib/labels";
+import { IN_ERROR } from "@/lib/statusActions";
 
-export function ConditionsView({ conditions }: { conditions: Condition[] }) {
+export function ConditionsView({ conditions, patientId }: { conditions: Condition[]; patientId: string }) {
   const [scope, setScope] = useState<"active" | "all">("active");
   const [showFindings, setShowFindings] = useState(false);
 
@@ -34,6 +37,9 @@ export function ConditionsView({ conditions }: { conditions: Condition[] }) {
               Soziale Befunde ({findingCount})
             </label>
           )}
+          <Link href={`/patients/${patientId}/document/condition`} className="text-accent text-[12px] font-medium hover:underline">
+            + Diagnose
+          </Link>
           <Segmented
             label="Umfang"
             value={scope}
@@ -60,6 +66,7 @@ export function ConditionsView({ conditions }: { conditions: Condition[] }) {
               <th>Beginn</th>
               <th>Ende</th>
               <th className="text-right">Episoden</th>
+              <th aria-label="Aktionen" />
             </tr>
           </thead>
           <tbody>
@@ -74,6 +81,18 @@ export function ConditionsView({ conditions }: { conditions: Condition[] }) {
                 <td className="tabular whitespace-nowrap">{formatDate(g.firstOnset)}</td>
                 <td className="tabular whitespace-nowrap">{g.active ? "—" : formatDate(g.latest.abatement)}</td>
                 <td className="tabular text-right">{g.episodes}</td>
+                <td>
+                  <StatusActions
+                    patientId={patientId}
+                    kind="conditions"
+                    ids={g.active ? g.activeIds : [g.latest.id]}
+                    actions={
+                      g.active
+                        ? [{ status: "resolved", label: "Abgeklungen" }, IN_ERROR]
+                        : [{ status: "active", label: "Reaktivieren" }, IN_ERROR]
+                    }
+                  />
+                </td>
               </tr>
             ))}
           </tbody>

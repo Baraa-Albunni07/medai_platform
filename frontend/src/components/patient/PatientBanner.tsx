@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AlertIcon } from "@/components/icons";
+import { DocumentMenu } from "@/components/patient/DocumentMenu";
 import { PatientTabs } from "@/components/patient/PatientTabs";
 import { getAllergies, getConditions, getEncounters, getPatient, NotFoundError } from "@/lib/api";
 import { formatDate, formatPatientName, shortId, withoutSemanticTag } from "@/lib/format";
@@ -65,6 +67,15 @@ export async function PatientBanner({ patientId }: { patientId: string }) {
           <dt className="text-ink-3">Besuche</dt>
           <dd className="tabular">{encounters.length}</dd>
         </dl>
+        <div className="flex items-center gap-2">
+          <Link
+            href={`/patients/${patientId}/edit`}
+            className="border-line-strong text-ink-2 hover:bg-surface-2 rounded-md border px-3 py-1.5"
+          >
+            Stammdaten
+          </Link>
+          <DocumentMenu patientId={patientId} />
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2 px-4 pb-2.5 text-[12px]">

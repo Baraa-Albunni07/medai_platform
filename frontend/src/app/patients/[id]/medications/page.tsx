@@ -1,12 +1,15 @@
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { MedicationStatusBadge } from "@/components/patient/badges";
 import { RecordSkeleton } from "@/components/patient/RecordSkeleton";
+import { StatusActions } from "@/components/patient/StatusActions";
 import { Empty, Panel } from "@/components/ui";
 import { getMedications } from "@/lib/api";
 import { formatDate, withoutSemanticTag } from "@/lib/format";
 import { groupByDrug } from "@/lib/grouping";
 import { orNotFound } from "@/lib/load";
+import { IN_ERROR } from "@/lib/statusActions";
 
 export default function MedicationsPage({ params }: PageProps<"/patients/[id]/medications">) {
   return (
@@ -27,6 +30,11 @@ async function Medications({ params }: Pick<PageProps<"/patients/[id]/medication
     <Panel
       title="Medikation"
       meta={`${activeCount} aktiv · ${groups.length} Präparate · ${medications.length} Verordnungen`}
+      action={
+        <Link href={`/patients/${id}/document/medication`} className="text-accent text-[12px] font-medium hover:underline">
+          + Verordnung
+        </Link>
+      }
       flush
     >
       {groups.length === 0 ? (
@@ -42,6 +50,7 @@ async function Medications({ params }: Pick<PageProps<"/patients/[id]/medication
               <th>Letzte Verordnung</th>
               <th className="text-right">Verordnungen</th>
               <th>Verordnet von</th>
+              <th aria-label="Aktionen" />
             </tr>
           </thead>
           <tbody>
@@ -59,6 +68,14 @@ async function Medications({ params }: Pick<PageProps<"/patients/[id]/medication
                 <td className="tabular whitespace-nowrap">{formatDate(g.latest.authored_on)}</td>
                 <td className="tabular text-right">{g.orders}</td>
                 <td className="whitespace-nowrap text-[12px]">{g.latest.requester ?? "—"}</td>
+                <td>
+                  <StatusActions
+                    patientId={id}
+                    kind="medications"
+                    ids={g.active ? g.activeIds : [g.latest.id]}
+                    actions={g.active ? [{ status: "stopped", label: "Absetzen" }, IN_ERROR] : [IN_ERROR]}
+                  />
+                </td>
               </tr>
             ))}
           </tbody>

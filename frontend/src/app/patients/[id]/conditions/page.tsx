@@ -16,5 +16,5 @@ export default function ConditionsPage({ params }: PageProps<"/patients/[id]/con
 async function Conditions({ params }: Pick<PageProps<"/patients/[id]/conditions">, "params">) {
   const { id } = await params;
   const conditions = await orNotFound(getConditions(id));
-  return <ConditionsView conditions={conditions} />;
+  return <ConditionsView conditions={conditions} patientId={id} />;
 }
