@@ -63,6 +63,7 @@ Schritte:
 ## Roadmap danach
 F2 Bildarchiv → R1 Hirntumor-Segmentierung → P1 Befund-Erklärer →
 A6 Leitlinien-Assistent → K1 EKG → K2 Sepsis-Frühwarnung → weitere Module.
+Ausführlicher Plan (Englisch, für GitHub): docs/ROADMAP.md. Status dort mitpflegen.
 
 ## Arbeitsweise
 - Sprache mit mir: Deutsch. Code, Kommentare, Commits: Englisch.

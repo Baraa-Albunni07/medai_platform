@@ -1,0 +1,194 @@
+# MedAI Platform: Project Plan
+
+This document is the full plan for the platform: what gets built, in which
+order, and the rules every part follows. Status is tracked here and in
+[CLAUDE.md](../CLAUDE.md).
+
+> Research and portfolio prototype. Not a medical device (EU MDR), not for
+> diagnosis or treatment. Only synthetic or public data, never real patients.
+
+**Status legend:** ✅ done · 🔄 in progress · ⏳ planned · 💡 candidate (not yet decided)
+
+---
+
+## 1. Vision
+
+An open clinical platform that shows how AI can support clinicians *inside* a
+standards-based hospital IT landscape, not as isolated demos.
+
+- **One core:** a patient record (FHIR) and an imaging archive (DICOM).
+- **Many modules:** AI features for individual specialties dock onto the core
+  one after another. Each module is its own sub-project, but all of them share
+  the same patients.
+- **Audience:** GitHub and LinkedIn portfolio, live demos for clinicians.
+
+## 2. Architecture
+
+```mermaid
+flowchart LR
+    subgraph Core
+        FHIR[(HAPI FHIR R4<br/>+ PostgreSQL)]
+        PACS[(Orthanc<br/>DICOM)]
+    end
+    Synthea[Synthea<br/>synthetic patients] -->|FHIR bundles| FHIR
+    Backend[FastAPI backend] <-->|FHIR REST| FHIR
+    Frontend[Next.js frontend] <--> Backend
+    Viewer[OHIF viewer] <--> PACS
+    subgraph Modules
+        M1[AI module A]
+        M2[AI module B]
+    end
+    M1 <-->|FHIR REST| FHIR
+    M2 <-->|FHIR REST / DICOMweb| FHIR
+    M2 <--> PACS
+```
+
+### Rules every component follows
+
+| Rule | Why |
+| ---- | --- |
+| FHIR R4 for all clinical data, DICOM for images | Interoperable with real hospital systems; skills transfer. |
+| Modules read and write **only through the FHIR API**, never the database | Modules stay replaceable; the database is not exposed to the host at all. |
+| AI results are written back as FHIR resources (`DiagnosticReport`, `Observation`, `RiskAssessment`) | Results appear in the patient record like any other finding. |
+| Every AI output shows its evidence (source data, model, version) | Traceability; the clinician decides, the AI suggests. Recorded via `Provenance`. |
+| Every module runs standalone via Docker and as part of the whole platform | Each module can be demoed and developed on its own. |
+| Local models (e.g. MedGemma) for patient-level data, Claude Sonnet via API for agents, planning, multilingual text | Patient data stays local by default. |
+| Secrets only in `.env`, never committed | Basic security hygiene from day one. |
+
+### Tech stack
+
+| Layer | Technology | Phase |
+| ----- | ---------- | ----- |
+| FHIR server | HAPI FHIR 8.12 + PostgreSQL 17 | F1 |
+| Synthetic data | Synthea 4.0 | F3 |
+| Backend | Python 3.11+, FastAPI | F1 |
+| Frontend | Next.js (TypeScript), Tailwind | F1 |
+| Imaging | Orthanc (DICOM/DICOMweb), OHIF viewer | F2 |
+| Auth | Keycloak, SMART on FHIR | X1 |
+| ML | PyTorch, MONAI | R1+ |
+| LLM | MedGemma (local), Claude Sonnet (API) | P1+ |
+| Orchestration | docker compose | all |
+| CI | GitHub Actions | F1 |
+
+---
+
+## 3. Foundation
+
+### F1 Patient record (+ F3 data generator) 🔄
+
+**Goal:** A local FHIR server with about 500 synthetic patients and a web UI to
+search patients and view their record: demographics, diagnoses, lab values with
+trend charts, medication.
+
+| # | Step | Status |
+| - | ---- | ------ |
+| 1 | Repository structure, `.gitignore`, `.env.example`, README skeleton | ✅ |
+| 2 | docker compose: HAPI FHIR + PostgreSQL with healthchecks | ✅ |
+| 3 | Synthea: generate 500 patients, idempotent import into the FHIR server | 🔄 |
+| 4 | FastAPI: `/patients` (search, paging), `/patients/{id}`, `/patients/{id}/labs`, `/patients/{id}/conditions`, `/patients/{id}/medications` | ⏳ |
+| 5 | Frontend: patient search page and patient page with lab trend charts | ⏳ |
+| 6 | Tests (pytest), GitHub Actions CI, README with screenshots | ⏳ |
+
+**Done when:** `docker compose up` plus two tool commands give a working patient
+record in the browser, CI is green, and the README shows screenshots.
+
+### F2 Imaging archive ⏳
+
+**Goal:** Store and view medical images next to the patient record.
+
+- Orthanc as DICOM server (DICOMweb enabled), OHIF viewer in the browser.
+- Load public DICOM studies and link them to Synthea patients via FHIR
+  `ImagingStudy`, so the patient page shows "imaging" with a viewer link.
+- **Data:** public collections from The Cancer Imaging Archive (TCIA). Licenses
+  differ per collection and are listed in the README.
+
+### X1 Authentication (cross-cutting) ⏳
+
+**Goal:** Log in like in a real clinic, with roles.
+
+- Keycloak as identity provider, SMART on FHIR app launch.
+- Roles: clinician, patient (for P1), researcher (read-only, pseudonymized).
+- Introduced before any module that is demoed outside localhost.
+
+---
+
+## 4. AI modules
+
+Order follows the roadmap: each module builds on what the previous ones added.
+
+### R1 Brain tumor segmentation (Radiology / Neurology) ⏳
+
+- **Input:** brain MRI (T1, T1c, T2, FLAIR) from the imaging archive.
+- **Output:** segmentation mask as DICOM SEG in Orthanc, tumor volumes as FHIR
+  `Observation`, summary as `DiagnosticReport`. Overlay visible in OHIF.
+- **Model:** nnU-Net or a MONAI model trained on the BraTS dataset.
+- **Data:** BraTS challenge data. License to be confirmed before use.
+- **Evidence shown:** model version, input series, Dice score on the validation set.
+
+### P1 Report explainer (Patient communication) ⏳
+
+- **Input:** a `DiagnosticReport` (e.g. from R1 or lab results).
+- **Output:** a plain-language explanation for patients in several languages,
+  every sentence linked to the passage of the report it explains.
+- **Model:** MedGemma locally; Claude Sonnet for translation and tone.
+- **Guardrails:** no new diagnoses, no treatment advice, always a "talk to your
+  doctor" pointer.
+
+### A6 Guideline assistant (Clinical workflow) ⏳
+
+- **Input:** a clinician's question plus the patient's context from FHIR.
+- **Output:** an answer with citations to openly licensed clinical guidelines
+  (retrieval-augmented generation). No answer without a source.
+- **Model:** Claude Sonnet as agent, local embeddings for retrieval.
+- **Data:** only guidelines whose license permits this use; listed in the README.
+
+### K1 ECG analysis (Cardiology) ⏳
+
+- **Input:** 12-lead ECG, stored as FHIR `Observation` with `SampledData`.
+- **Output:** rhythm and pathology classification as `Observation` and
+  `DiagnosticReport`, with the leads and segments that drove the prediction.
+- **Data:** PTB-XL (PhysioNet), CC BY 4.0.
+
+### K2 Sepsis early warning (Intensive care) ⏳
+
+- **Input:** vital signs and lab values over time from FHIR.
+- **Output:** a risk score as FHIR `RiskAssessment`, with the contributing
+  factors (e.g. lactate, heart rate trend). Shown as a warning on the patient page.
+- **Data:** PhysioNet/CinC Challenge 2019 sepsis dataset (license to confirm),
+  plus Synthea vital signs for the demo.
+
+### More modules 💡
+
+Candidates for the remaining specialties. Not yet decided or ordered.
+
+| Specialty | Idea |
+| --------- | ---- |
+| Oncology | Tumor board summary: one page per patient from conditions, imaging, labs and medication. |
+| Neurology | Stroke imaging triage on CT. |
+| Clinical workflow | Discharge letter draft from the encounter's FHIR data. |
+| Research | Cohort finder: natural-language questions turned into FHIR searches over pseudonymized data. |
+
+---
+
+## 5. Quality bar for every module
+
+Each module counts as done only when:
+
+- [ ] It runs standalone (`docker compose` in its folder) and inside the platform.
+- [ ] It reads and writes only through FHIR or DICOMweb.
+- [ ] Its outputs carry `Provenance` (model, version, inputs) and are visible in the UI.
+- [ ] It has tests, and model metrics are documented on a held-out test set.
+- [ ] Its README names the data sources with their licenses and the limits of the model.
+- [ ] It has a screenshot or short demo GIF.
+
+## 6. Data and licenses
+
+| Dataset | Used in | License |
+| ------- | ------- | ------- |
+| Synthea synthetic patients | F1, all | Apache 2.0 |
+| TCIA collections | F2, R1 | Per collection (mostly CC BY) |
+| BraTS | R1 | To confirm |
+| PTB-XL | K1 | CC BY 4.0 |
+| PhysioNet/CinC 2019 Sepsis | K2 | To confirm |
+
+Licenses are checked before a dataset enters the repository or a demo.
