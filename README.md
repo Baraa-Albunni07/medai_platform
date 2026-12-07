@@ -51,6 +51,7 @@ docker compose ps       # wait until "fhir" shows (healthy); first start takes a
 
 | Service | URL |
 | ------- | --- |
+| Backend API docs (Swagger) | http://localhost:8000/docs |
 | FHIR API (R4) | http://localhost:8080/fhir |
 | Capability statement | http://localhost:8080/fhir/metadata |
 | HAPI web tester | http://localhost:8080 |
@@ -76,6 +77,37 @@ docker compose run --rm fhir-import    # load them into the FHIR server (~15 min
 - Generated bundles live in the Docker volume `medai_synthea_output`, not in
   the repository. Billing resources (`Claim`, `ExplanationOfBenefit`) are
   excluded; see [data/synthea/synthea.properties](data/synthea/synthea.properties).
+
+## Backend API
+
+FastAPI service in [backend/](backend/) that turns FHIR resources into flat,
+typed JSON for the frontend. It reads only through the FHIR API.
+
+| Endpoint | Returns |
+| -------- | ------- |
+| `GET /patients?name=&page=&page_size=` | Patient search with paging, sorted by family name |
+| `GET /patients/{id}` | Demographics and contact data |
+| `GET /patients/{id}/conditions?clinical_status=` | Diagnoses, newest first, with SNOMED semantic tag (`disorder`, `finding`, ...) |
+| `GET /patients/{id}/labs` | Numeric lab results grouped by LOINC code into time series |
+| `GET /patients/{id}/medications?status=` | Medication orders, newest first |
+| `GET /health` | Backend status and FHIR reachability |
+
+Known limitation: FHIR name search and sorting cover *all* of a patient's names,
+so a patient may be found or sorted by a maiden name.
+
+### Local development
+
+Requires [uv](https://docs.astral.sh/uv/).
+
+```bash
+cd backend
+uv sync                                    # creates .venv with Python 3.12
+uv run python -m pytest                    # tests run against a mocked FHIR server
+uv run python -m uvicorn app.main:app --reload --port 8001
+```
+
+`python -m uvicorn` instead of plain `uvicorn`: Windows Smart App Control may
+block the unsigned `uvicorn.exe` launcher inside the virtual environment.
 
 ## Data and licenses
 

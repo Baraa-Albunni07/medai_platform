@@ -47,6 +47,26 @@ services:
       retries: 10
       start_period: 180s
 
+  # FastAPI backend: typed patient-record API on top of FHIR (backend/).
+  backend:
+    build: ./backend
+    image: medai/backend:dev
+    restart: unless-stopped
+    depends_on:
+      fhir:
+        condition: service_healthy
+    environment:
+      FHIR_BASE_URL: http://fhir:8080/fhir
+      CORS_ORIGINS: http://localhost:${FRONTEND_PORT:-3000}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 5
+      start_period: 10s
+
   # --- Tools: run on demand only, e.g. `docker compose run --rm synthea` ---
 
   # Generates synthetic patients as FHIR R4 bundles into the synthea_output volume

@@ -55,7 +55,7 @@ Schritte:
 1. [x] Repo-Struktur, .gitignore, .env.example, README-Gerüst
 2. [x] docker compose: HAPI FHIR + PostgreSQL, Healthcheck
 3. [x] Synthea: 500 Patienten erzeugen, Import-Skript in den FHIR-Server
-4. [ ] FastAPI: /patients (Suche, Paging), /patients/{id},
+4. [x] FastAPI: /patients (Suche, Paging), /patients/{id},
        /patients/{id}/labs, /patients/{id}/conditions, /patients/{id}/medications
 5. [ ] Frontend: Suchseite + Patientenseite mit Laborkurven
 6. [ ] Tests (pytest), GitHub Actions CI, README mit Screenshots

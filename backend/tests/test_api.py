@@ -1,0 +1,96 @@
+import httpx
+
+from tests.conftest import FHIR, bundle, condition, lab, patient
+
+
+def test_search_patients_translates_paging_to_fhir(client, fhir_mock):
+    route = fhir_mock.get("/Patient").respond(json=bundle(patient("p3"), total=45))
+
+    response = client.get("/patients", params={"name": "abe", "page": 3, "page_size": 10})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["total"] == 45
+    assert body["page"] == 3
+    assert body["items"][0]["name"] == "Abe Ernie Rogahn"
+    sent = route.calls.last.request.url.params
+    assert sent["name"] == "abe"
+    assert sent["_count"] == "10"
+    assert sent["_offset"] == "20"
+
+
+def test_search_rejects_oversized_page(client):
+    assert client.get("/patients", params={"page_size": 500}).status_code == 422
+
+
+def test_get_patient_returns_detail(client, fhir_mock):
+    fhir_mock.get("/Patient/p1").respond(json=patient("p1"))
+
+    response = client.get("/patients/p1")
+
+    assert response.status_code == 200
+    assert response.json()["address"]["city"] == "Boston"
+
+
+def test_unknown_patient_is_404(client, fhir_mock):
+    fhir_mock.get("/Patient/nope").respond(404)
+    assert client.get("/patients/nope").status_code == 404
+
+
+def test_unknown_patient_subresource_is_404_not_empty_list(client, fhir_mock):
+    fhir_mock.get("/Patient/nope").respond(404)
+    fhir_mock.get("/Condition").respond(json=bundle())
+    assert client.get("/patients/nope/conditions").status_code == 404
+
+
+def test_invalid_patient_id_is_rejected_before_calling_fhir(client, fhir_mock):
+    route = fhir_mock.get(url__regex=r".*")
+    assert client.get("/patients/bad id!").status_code == 422
+    assert not route.called
+
+
+def test_fhir_unreachable_is_502(client, fhir_mock):
+    fhir_mock.get("/Patient/p1").mock(side_effect=httpx.ConnectError("refused"))
+    response = client.get("/patients/p1")
+    assert response.status_code == 502
+    assert response.json() == {"detail": "FHIR server unreachable"}
+
+
+def test_labs_follow_next_links_across_pages(client, fhir_mock):
+    page2_url = f"{FHIR}?_getpages=abc&_getpagesoffset=1"
+    fhir_mock.get("/Patient/p1").respond(json=patient("p1"))
+    fhir_mock.get("/Observation").respond(
+        json=bundle(lab("o1", "4548-4", "HbA1c", 5.9, "2020-01-01T00:00:00Z"), next_url=page2_url)
+    )
+    fhir_mock.get(page2_url).respond(
+        json=bundle(lab("o2", "4548-4", "HbA1c", 6.4, "2023-01-01T00:00:00Z"))
+    )
+
+    response = client.get("/patients/p1/labs")
+
+    assert response.status_code == 200
+    [series] = response.json()
+    assert [v["value"] for v in series["values"]] == [5.9, 6.4]
+    assert series["latest"]["observation_id"] == "o2"
+
+
+def test_conditions_filter_is_passed_to_fhir(client, fhir_mock):
+    fhir_mock.get("/Patient/p1").respond(json=patient("p1"))
+    route = fhir_mock.get("/Condition").respond(
+        json=bundle(condition("c1", "Hypertension (disorder)", "active", "2015-01-01T00:00:00Z"))
+    )
+
+    response = client.get("/patients/p1/conditions", params={"clinical_status": "active"})
+
+    assert response.status_code == 200
+    assert response.json()[0]["kind"] == "disorder"
+    params = route.calls.last.request.url.params
+    assert params["clinical-status"] == "active"
+    assert params["patient"] == "p1"
+
+
+def test_health_reports_fhir_down(client, fhir_mock):
+    fhir_mock.get("/metadata").mock(side_effect=httpx.ConnectError("refused"))
+    response = client.get("/health")
+    assert response.status_code == 503
+    assert response.json()["fhir"] == "down"
