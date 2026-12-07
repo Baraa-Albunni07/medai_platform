@@ -94,3 +94,54 @@ def test_health_reports_fhir_down(client, fhir_mock):
     response = client.get("/health")
     assert response.status_code == 503
     assert response.json()["fhir"] == "down"
+
+
+def test_vitals_endpoint_queries_vital_signs_category(client, fhir_mock):
+    fhir_mock.get("/Patient/p1").respond(json=patient("p1"))
+    route = fhir_mock.get("/Observation").respond(
+        json=bundle(lab("v1", "8867-4", "Heart rate", 72, "2024-01-01T00:00:00Z", unit="/min"))
+    )
+
+    response = client.get("/patients/p1/vitals")
+
+    assert response.status_code == 200
+    assert response.json()[0]["latest"]["value"] == 72
+    assert route.calls.last.request.url.params["category"] == "vital-signs"
+
+
+def test_allergies_are_sorted_high_criticality_first(client, fhir_mock):
+    fhir_mock.get("/Patient/p1").respond(json=patient("p1"))
+    fhir_mock.get("/AllergyIntolerance").respond(
+        json=bundle(
+            {
+                "resourceType": "AllergyIntolerance",
+                "id": "a1",
+                "criticality": "low",
+                "code": {"text": "Dust mite"},
+            },
+            {
+                "resourceType": "AllergyIntolerance",
+                "id": "a2",
+                "criticality": "high",
+                "code": {"text": "Peanut"},
+            },
+        )
+    )
+
+    response = client.get("/patients/p1/allergies")
+
+    assert [a["display"] for a in response.json()] == ["Peanut", "Dust mite"]
+
+
+def test_encounters_are_newest_first(client, fhir_mock):
+    fhir_mock.get("/Patient/p1").respond(json=patient("p1"))
+    fhir_mock.get("/Encounter").respond(
+        json=bundle(
+            {"resourceType": "Encounter", "id": "old", "period": {"start": "2020-01-01T00:00:00Z"}},
+            {"resourceType": "Encounter", "id": "new", "period": {"start": "2025-01-01T00:00:00Z"}},
+        )
+    )
+
+    response = client.get("/patients/p1/encounters")
+
+    assert [e["id"] for e in response.json()] == ["new", "old"]

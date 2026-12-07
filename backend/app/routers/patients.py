@@ -10,7 +10,15 @@ from fastapi import APIRouter, Depends, Path, Query, Request
 
 from app import mappers
 from app.fhir_client import FhirClient, entries
-from app.models import Condition, LabSeries, Medication, PatientDetail, PatientPage
+from app.models import (
+    Allergy,
+    Condition,
+    Encounter,
+    Medication,
+    ObservationSeries,
+    PatientDetail,
+    PatientPage,
+)
 
 router = APIRouter(prefix="/patients", tags=["patients"])
 
@@ -43,7 +51,7 @@ async def search_patients(
         params["name"] = name
     bundle = await fhir.search("Patient", params)
     return PatientPage(
-        items=[mappers.to_patient_summary(p) for p in entries(bundle)],
+        items=[mappers.to_patient_summary(p, today=date.today()) for p in entries(bundle)],
         total=bundle.get("total", 0),
         page=page,
         page_size=page_size,
@@ -84,13 +92,37 @@ async def get_conditions(
     return mappers.sort_newest_first([mappers.to_condition(c) for c in resources], "onset")
 
 
-@router.get("/{patient_id}/labs", response_model=list[LabSeries])
-async def get_labs(fhir: Fhir, patient_id: PatientId) -> list[LabSeries]:
+@router.get("/{patient_id}/labs", response_model=list[ObservationSeries])
+async def get_labs(fhir: Fhir, patient_id: PatientId) -> list[ObservationSeries]:
     """Numeric lab results grouped by test into time series, for trend charts."""
     resources = await _search_for_patient(
         fhir, patient_id, "Observation", {"category": "laboratory"}
     )
-    return mappers.to_lab_series(resources)
+    return mappers.to_observation_series(resources)
+
+
+@router.get("/{patient_id}/vitals", response_model=list[ObservationSeries])
+async def get_vitals(fhir: Fhir, patient_id: PatientId) -> list[ObservationSeries]:
+    """Vital signs as time series; blood pressure is split into systolic and diastolic."""
+    resources = await _search_for_patient(
+        fhir, patient_id, "Observation", {"category": "vital-signs"}
+    )
+    return mappers.to_observation_series(resources)
+
+
+@router.get("/{patient_id}/allergies", response_model=list[Allergy])
+async def get_allergies(fhir: Fhir, patient_id: PatientId) -> list[Allergy]:
+    """Allergies and intolerances, high criticality first."""
+    resources = await _search_for_patient(fhir, patient_id, "AllergyIntolerance", {})
+    allergies = [mappers.to_allergy(a) for a in resources]
+    return sorted(allergies, key=lambda a: (a.criticality != "high", a.display.lower()))
+
+
+@router.get("/{patient_id}/encounters", response_model=list[Encounter])
+async def get_encounters(fhir: Fhir, patient_id: PatientId) -> list[Encounter]:
+    """Encounters (visits, stays), newest first."""
+    resources = await _search_for_patient(fhir, patient_id, "Encounter", {"_sort": "-date"})
+    return mappers.sort_newest_first([mappers.to_encounter(e) for e in resources], "start")
 
 
 @router.get("/{patient_id}/medications", response_model=list[Medication])

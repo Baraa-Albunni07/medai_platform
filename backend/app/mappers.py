@@ -12,13 +12,15 @@ from datetime import date, datetime
 from app.fhir_client import FhirResource
 from app.models import (
     Address,
+    Allergy,
     Coding,
     Condition,
-    LabSeries,
-    LabValue,
+    Encounter,
     Medication,
+    ObservationSeries,
     PatientDetail,
     PatientSummary,
+    SeriesValue,
 )
 
 # "Prediabetes (finding)" -> "finding"
@@ -62,7 +64,7 @@ def _official_name(patient: FhirResource) -> FhirResource:
     return next((n for n in names if n.get("use") == "official"), names[0])
 
 
-def to_patient_summary(patient: FhirResource) -> PatientSummary:
+def to_patient_summary(patient: FhirResource, today: date) -> PatientSummary:
     name = _official_name(patient)
     given = name.get("given", [])
     family = name.get("family")
@@ -75,13 +77,15 @@ def to_patient_summary(patient: FhirResource) -> PatientSummary:
         ),
         None,
     )
+    birth_date = parse_date(patient.get("birthDate"))
     return PatientSummary(
         id=patient["id"],
         name=display,
         given=given,
         family=family,
         gender=patient.get("gender"),
-        birth_date=parse_date(patient.get("birthDate")),
+        birth_date=birth_date,
+        age=age_on(birth_date, today),
         deceased=bool(patient.get("deceasedBoolean") or patient.get("deceasedDateTime")),
         mrn=mrn,
     )
@@ -95,7 +99,7 @@ def age_on(birth_date: date | None, today: date) -> int | None:
 
 
 def to_patient_detail(patient: FhirResource, today: date) -> PatientDetail:
-    summary = to_patient_summary(patient)
+    summary = to_patient_summary(patient, today)
     phone = next(
         (t.get("value") for t in patient.get("telecom", []) if t.get("system") == "phone"),
         None,
@@ -115,7 +119,6 @@ def to_patient_detail(patient: FhirResource, today: date) -> PatientDetail:
     communication = (patient.get("communication") or [{}])[0]
     return PatientDetail(
         **summary.model_dump(),
-        age=age_on(summary.birth_date, today),
         phone=phone,
         address=address,
         marital_status=concept_text(patient.get("maritalStatus")),
@@ -148,42 +151,55 @@ def sort_newest_first(items: list, key: str) -> list:
     return [*reversed(dated), *(i for i in items if not getattr(i, key))]
 
 
-# --- Observation (labs) ----------------------------------------------------
+# --- Observation (labs, vital signs) --------------------------------------
 
 
-def to_lab_series(observations: list[FhirResource]) -> list[LabSeries]:
-    """Group numeric lab observations by test code into time series.
+def _numeric_parts(obs: FhirResource) -> list[tuple[FhirResource, FhirResource]]:
+    """(code, valueQuantity) pairs of an observation.
 
-    Observations without a numeric valueQuantity (e.g. coded urine results)
-    are skipped: they cannot be drawn as a curve.
+    A plain observation yields one pair. A panel such as blood pressure
+    (LOINC 85354-9) carries its values in components and yields one pair per
+    component (systolic 8480-6, diastolic 8462-4).
     """
-    groups: dict[tuple[str | None, str | None], list[FhirResource]] = defaultdict(list)
+    if "component" in obs:
+        return [
+            (component.get("code"), component["valueQuantity"])
+            for component in obs["component"]
+            if isinstance((component.get("valueQuantity") or {}).get("value"), int | float)
+        ]
+    quantity = obs.get("valueQuantity") or {}
+    if isinstance(quantity.get("value"), int | float):
+        return [(obs.get("code"), quantity)]
+    return []
+
+
+def to_observation_series(observations: list[FhirResource]) -> list[ObservationSeries]:
+    """Group numeric observations by code into time series, oldest value first.
+
+    Observations without a numeric value (e.g. coded urine results) are
+    skipped: they cannot be drawn as a curve.
+    """
+    groups: dict[tuple[str | None, str | None], list[tuple[FhirResource, SeriesValue]]] = (
+        defaultdict(list)
+    )
     for obs in observations:
-        quantity = obs.get("valueQuantity") or {}
-        when = obs.get("effectiveDateTime") or obs.get("issued")
-        if isinstance(quantity.get("value"), int | float) and when:
-            code = first_coding(obs.get("code"))
-            groups[(code.system, code.code)].append(obs)
+        when = parse_datetime(obs.get("effectiveDateTime") or obs.get("issued"))
+        if when is None:
+            continue
+        for concept, quantity in _numeric_parts(obs):
+            code = first_coding(concept)
+            value = SeriesValue(observation_id=obs["id"], date=when, value=float(quantity["value"]))
+            groups[(code.system, code.code)].append(((concept, quantity), value))
 
     series = []
-    for group in groups.values():
-        values = sorted(
-            (
-                LabValue(
-                    observation_id=obs["id"],
-                    date=parse_datetime(obs.get("effectiveDateTime") or obs.get("issued")),
-                    value=float(obs["valueQuantity"]["value"]),
-                )
-                for obs in group
-            ),
-            key=lambda v: v.date,
-        )
-        first = group[0]
+    for entries in groups.values():
+        (concept, quantity), _ = entries[0]
+        values = sorted((value for _, value in entries), key=lambda v: v.date)
         series.append(
-            LabSeries(
-                code=first_coding(first.get("code")),
-                display=concept_text(first.get("code")) or "(unknown test)",
-                unit=first["valueQuantity"].get("unit") or first["valueQuantity"].get("code"),
+            ObservationSeries(
+                code=first_coding(concept),
+                display=concept_text(concept) or "(unknown measurement)",
+                unit=quantity.get("unit") or quantity.get("code"),
                 values=values,
                 latest=values[-1],
             )
@@ -210,4 +226,52 @@ def to_medication(request: FhirResource) -> Medication:
         requester=(request.get("requester") or {}).get("display"),
         reason=(reason.get("display") or concept_text(reason)) if reason else None,
         dosage=dosage.get("text"),
+    )
+
+
+# --- AllergyIntolerance ----------------------------------------------------
+
+_SEVERITY_RANK = {"mild": 1, "moderate": 2, "severe": 3}
+
+
+def to_allergy(allergy: FhirResource) -> Allergy:
+    reactions = allergy.get("reaction", [])
+    manifestations = [
+        concept_text(m) for r in reactions for m in r.get("manifestation", []) if concept_text(m)
+    ]
+    severities = [r["severity"] for r in reactions if r.get("severity") in _SEVERITY_RANK]
+    return Allergy(
+        id=allergy["id"],
+        code=first_coding(allergy.get("code")),
+        display=concept_text(allergy.get("code")) or "(unknown allergy)",
+        type=allergy.get("type"),
+        categories=allergy.get("category", []),
+        criticality=allergy.get("criticality"),
+        clinical_status=status_code(allergy.get("clinicalStatus")),
+        verification_status=status_code(allergy.get("verificationStatus")),
+        recorded=parse_datetime(allergy.get("recordedDate")),
+        reactions=list(dict.fromkeys(manifestations)),  # unique, order kept
+        severity=max(severities, key=_SEVERITY_RANK.get) if severities else None,
+    )
+
+
+# --- Encounter -------------------------------------------------------------
+
+
+def to_encounter(encounter: FhirResource) -> Encounter:
+    period = encounter.get("period") or {}
+    reason_code = (encounter.get("reasonCode") or [None])[0]
+    reason_ref = (encounter.get("reasonReference") or [None])[0]
+    participant = (encounter.get("participant") or [{}])[0]
+    location = (encounter.get("location") or [{}])[0].get("location") or {}
+    return Encounter(
+        id=encounter["id"],
+        class_code=(encounter.get("class") or {}).get("code"),
+        type=concept_text((encounter.get("type") or [None])[0]),
+        reason=concept_text(reason_code) or (reason_ref or {}).get("display"),
+        status=encounter.get("status"),
+        start=parse_datetime(period.get("start")),
+        end=parse_datetime(period.get("end")),
+        practitioner=(participant.get("individual") or {}).get("display"),
+        location=location.get("display") or (encounter.get("serviceProvider") or {}).get("display"),
     )

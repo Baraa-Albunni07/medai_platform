@@ -65,7 +65,9 @@ services:
       interval: 10s
       timeout: 6s
       retries: 5
-      start_period: 10s
+      # /health also checks FHIR. After a Docker restart all containers start at
+      # once and HAPI needs ~1 min, so failures in this window must not count.
+      start_period: 120s
 
   # Next.js frontend (frontend/). Fetches data server-side from the backend;
   # the browser only talks to this service.

@@ -25,6 +25,7 @@ class PatientSummary(BaseModel):
     family: str | None
     gender: str | None
     birth_date: date | None
+    age: int | None
     deceased: bool
     mrn: str | None  # medical record number
 
@@ -65,20 +66,25 @@ class Condition(BaseModel):
     abatement: datetime | None
 
 
-class LabValue(BaseModel):
+class SeriesValue(BaseModel):
     observation_id: str
     date: datetime
     value: float
 
 
-class LabSeries(BaseModel):
-    """All numeric results of one lab test (one LOINC code), oldest first."""
+class ObservationSeries(BaseModel):
+    """All numeric results of one measurement (one LOINC code), oldest first.
+
+    Used for lab results and vital signs. Multi-part observations such as a
+    blood pressure panel are split into one series per component
+    (systolic, diastolic), each pointing back to the panel's observation id.
+    """
 
     code: Coding
     display: str
     unit: str | None
-    values: list[LabValue]
-    latest: LabValue
+    values: list[SeriesValue]
+    latest: SeriesValue
 
 
 class Medication(BaseModel):
@@ -90,3 +96,29 @@ class Medication(BaseModel):
     requester: str | None
     reason: str | None
     dosage: str | None
+
+
+class Allergy(BaseModel):
+    id: str
+    code: Coding
+    display: str
+    type: str | None  # "allergy" | "intolerance"
+    categories: list[str]  # e.g. "food", "medication", "environment"
+    criticality: str | None  # "low" | "high" | "unable-to-assess"
+    clinical_status: str | None
+    verification_status: str | None
+    recorded: datetime | None
+    reactions: list[str]  # manifestations, e.g. "Hives"
+    severity: str | None  # most severe reaction: "mild" | "moderate" | "severe"
+
+
+class Encounter(BaseModel):
+    id: str
+    class_code: str | None  # v3 ActCode: AMB, IMP, EMER, ...
+    type: str | None
+    reason: str | None
+    status: str | None
+    start: datetime | None
+    end: datetime | None
+    practitioner: str | None
+    location: str | None
