@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { MyName, RequireWrite } from "@/components/auth/MeProvider";
 import { DocumentationForm } from "@/components/forms/DocumentationForm";
 import { RecordSkeleton } from "@/components/patient/RecordSkeleton";
 import { Panel } from "@/components/ui";
@@ -26,8 +27,10 @@ async function Document({ params }: Pick<PageProps<"/patients/[id]/document/[kin
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Panel title={DOC_META[kind].title} meta="Erfasser: Dr. Demo">
-        <DocumentationForm kind={kind} patientId={id} context={{ encounters, conditions: activeConditions }} />
+      <Panel title={DOC_META[kind].title} meta={<>Erfasser: <MyName withRole /></>}>
+        <RequireWrite area={DOC_META[kind].endpoint}>
+          <DocumentationForm kind={kind} patientId={id} context={{ encounters, conditions: activeConditions }} />
+        </RequireWrite>
       </Panel>
     </div>
   );

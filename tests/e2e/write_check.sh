@@ -5,12 +5,20 @@
 #
 # Usage: tests/e2e/write_check.sh [BACKEND_URL] [FRONTEND_URL]
 # Requires curl and jq. Writes fictional test data into the FHIR server.
-# Backend calls use the medai-e2e service account (role arzt), see token.sh.
+# Backend calls use the medai-e2e service account (role arzt), see token.sh;
+# frontend pages are fetched logged in as the demo users (login.sh), whose
+# passwords come from DEMO_DOCTOR_PASSWORD / DEMO_NURSE_PASSWORD or .env.
 set -euo pipefail
 
 BACKEND="${1:-http://127.0.0.1:8000}"
-FRONTEND="${2:-http://127.0.0.1:3000}"
-TOKEN="${TOKEN:-$(bash "$(dirname "$0")/token.sh")}"
+FRONTEND="${2:-http://localhost:3000}"
+here="$(cd "$(dirname "$0")" && pwd)"
+from_env_file() { grep -E "^$1=" "$here/../../.env" 2>/dev/null | tail -1 | cut -d= -f2-; }
+DOCTOR_PW="${DEMO_DOCTOR_PASSWORD:-$(from_env_file DEMO_DOCTOR_PASSWORD)}"
+NURSE_PW="${DEMO_NURSE_PASSWORD:-$(from_env_file DEMO_NURSE_PASSWORD)}"
+JARS="$(mktemp -d)"
+trap 'rm -rf "$JARS"' EXIT
+TOKEN="${TOKEN:-$(bash "$here/token.sh")}"
 AUTH="Authorization: Bearer $TOKEN"
 
 step() { echo "--- $*"; }
@@ -83,10 +91,16 @@ step "backend reads show the documentation immediately"
 [[ $(get "/patients/$pid/notes" | jq 'length') == "0" ]] || fail "note in error still visible"
 echo "ok: all entries readable, statuses applied, entry in error hidden"
 
-step "frontend renders the new patient's record"
+step "frontend requires a login"
+status=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$FRONTEND/patients/$pid")
+[[ $status == "307 $FRONTEND/login?returnTo="* ]] || fail "record without login: expected redirect to /login, got $status"
+echo "ok: record without login redirects to /login"
+
+step "frontend renders the new patient's record (logged in as dr.demo)"
+bash "$here/login.sh" dr.demo "$DOCTOR_PW" "$JARS/doctor"
 check_page() {
-  local path=$1 needle=$2 page
-  page=$(curl -fsS "$FRONTEND$path")
+  local path=$1 needle=$2 jar=${3:-$JARS/doctor} page
+  page=$(curl -fsS -b "$jar" "$FRONTEND$path")
   grep -qF "$needle" <<< "$page" || fail "$path does not contain '$needle'"
   echo "ok: $path shows '$needle'"
 }
@@ -96,5 +110,23 @@ check_page "/patients/$pid/medications" "lisinopril"
 check_page "/patients/$pid/careplans" "Blutdruckeinstellung"
 check_page "/patients/$pid/document/vitals" "Vitalwerte erfassen"
 check_page "/patients/new" "Neuen Patienten anlegen"
+# Rendered link (HTML attribute). Hidden links still appear in the page's
+# embedded RSC data as JSON, so match the attribute, not the label.
+check_page "/patients/$pid/medications" "href=\"/patients/$pid/document/medication\""
+
+step "roles: the nurse documents vitals but cannot prescribe"
+bash "$here/login.sh" pflege.demo "$NURSE_PW" "$JARS/nurse"
+check_page "/" "Jonas Beispiel" "$JARS/nurse"
+check_page "/patients/$pid/document/medication" "darf keine Verordnungen dokumentieren" "$JARS/nurse"
+page=$(curl -fsS -b "$JARS/nurse" "$FRONTEND/patients/$pid/medications")
+! grep -qF "href=\"/patients/$pid/document/medication\"" <<< "$page" || fail "nurse sees the prescription link"
+echo "ok: no prescription link for the nurse"
+
+step "logout ends the session"
+status=$(curl -sS -b "$JARS/nurse" -c "$JARS/nurse" -o /dev/null -w '%{http_code}' -X POST "$FRONTEND/auth/logout")
+[[ $status == 303 ]] || fail "logout: expected 303, got $status"
+status=$(curl -sS -b "$JARS/nurse" -o /dev/null -w '%{http_code}' "$FRONTEND/patients")
+[[ $status == 307 ]] || fail "after logout: expected redirect to /login, got $status"
+echo "ok: logged out"
 
 echo "write check passed"

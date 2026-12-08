@@ -2,6 +2,7 @@
 // after saving. Pure functions over FormData, unit-tested.
 
 import { coded, number, text } from "@/lib/forms";
+import type { Area } from "@/lib/permissions";
 
 export const DOC_KINDS = [
   "encounter",
@@ -18,7 +19,8 @@ export type DocKind = (typeof DOC_KINDS)[number];
 
 export const isDocKind = (value: string): value is DocKind => (DOC_KINDS as readonly string[]).includes(value);
 
-export const DOC_META: Record<DocKind, { title: string; endpoint: string; tab: string }> = {
+/** endpoint: backend path segment, which is also the permission area (see lib/permissions). */
+export const DOC_META: Record<DocKind, { title: string; endpoint: Area; tab: string }> = {
   encounter: { title: "Besuch / Aufnahme", endpoint: "encounters", tab: "/encounters" },
   vitals: { title: "Vitalwerte erfassen", endpoint: "vitals", tab: "/vitals" },
   lab: { title: "Laborwert eingeben", endpoint: "labs", tab: "/labs" },

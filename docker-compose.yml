@@ -83,14 +83,24 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+      keycloak:
+        condition: service_healthy
     environment:
       BACKEND_URL: http://backend:8000
       # Browser-facing address of the image viewer, used for "open in viewer" links.
       VIEWER_URL: http://localhost:${VIEWER_PORT:-3001}
+      # Login: the app's public address (redirect target after Keycloak login),
+      # the realm as the browser sees it, and the internal address of Keycloak.
+      APP_URL: http://localhost:${FRONTEND_PORT:-3000}
+      OIDC_ISSUER: http://localhost:${KEYCLOAK_PORT:-8081}/realms/medai
+      OIDC_INTERNAL_URL: http://keycloak:8080/realms/medai
+      OIDC_CLIENT_ID: medai-web
+      OIDC_CLIENT_SECRET: ${KEYCLOAK_WEB_CLIENT_SECRET:?set KEYCLOAK_WEB_CLIENT_SECRET in .env}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET in .env}
     ports:
       - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/patients"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/login"]
       interval: 10s
       timeout: 5s
       retries: 5

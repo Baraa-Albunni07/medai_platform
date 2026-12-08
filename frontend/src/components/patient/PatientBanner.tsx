@@ -10,6 +10,7 @@ import { formatDate, formatPatientName, shortId, withoutSemanticTag } from "@/li
 import { isNonDisease } from "@/lib/grouping";
 import { printPageMargins } from "@/lib/print";
 import { genderLabel } from "@/lib/labels";
+import { Can } from "@/components/auth/MeProvider";
 
 /**
  * Patient banner, always visible while the record is open: identity, allergies
@@ -90,12 +91,14 @@ export async function PatientBanner({ patientId }: { patientId: string }) {
             <PrinterIcon className="size-4" />
             Drucken
           </Link>
-          <Link
-            href={`/patients/${patientId}/edit`}
-            className="border-line-strong text-ink-2 hover:bg-surface-2 rounded-md border px-3 py-1.5"
-          >
-            Stammdaten
-          </Link>
+          <Can area="patients">
+            <Link
+              href={`/patients/${patientId}/edit`}
+              className="border-line-strong text-ink-2 hover:bg-surface-2 rounded-md border px-3 py-1.5"
+            >
+              Stammdaten
+            </Link>
+          </Can>
           <DocumentMenu patientId={patientId} />
         </div>
       </div>

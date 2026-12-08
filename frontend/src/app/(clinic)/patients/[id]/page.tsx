@@ -22,6 +22,7 @@ import { groupByCode, groupByDrug, isNonDisease } from "@/lib/grouping";
 import { allergyCategoryLabel, criticalityLabel, unitLabel } from "@/lib/labels";
 import { orNotFound } from "@/lib/load";
 import { IN_ERROR } from "@/lib/statusActions";
+import { Can } from "@/components/auth/MeProvider";
 
 export default function OverviewPage({ params }: PageProps<"/patients/[id]">) {
   return (
@@ -104,7 +105,11 @@ async function Overview({ params }: Pick<PageProps<"/patients/[id]">, "params">)
         <Panel
           title="Allergien & Unverträglichkeiten"
           meta={allergies.length}
-          action={<PanelLink href={`${base}/document/allergy`}>Neu</PanelLink>}
+          action={
+            <Can area="allergies">
+              <PanelLink href={`${base}/document/allergy`}>Neu</PanelLink>
+            </Can>
+          }
           flush
         >
           <AllergyList allergies={allergies} patientId={id} />

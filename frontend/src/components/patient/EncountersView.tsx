@@ -10,6 +10,7 @@ import type { Encounter } from "@/lib/api";
 import { formatDateTime, withoutSemanticTag } from "@/lib/format";
 import { encounterClassLabel } from "@/lib/labels";
 import { IN_ERROR } from "@/lib/statusActions";
+import { Can } from "@/components/auth/MeProvider";
 
 function duration(start: string | null, end: string | null): string {
   if (!start || !end) return "—";
@@ -30,9 +31,11 @@ export function EncountersView({ encounters, patientId }: { encounters: Encounte
       meta={`${visible.length} Besuche`}
       action={
         <div className="flex items-center gap-3">
-          <Link href={`/patients/${patientId}/document/encounter`} className="text-accent text-[12px] font-medium hover:underline">
-            + Besuch
-          </Link>
+          <Can area="encounters">
+            <Link href={`/patients/${patientId}/document/encounter`} className="text-accent text-[12px] font-medium hover:underline">
+              + Besuch
+            </Link>
+          </Can>
           {classes.length > 1 && (
           <Segmented
             label="Art des Besuchs"

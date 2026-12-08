@@ -8,6 +8,7 @@ import { Empty, Panel, PanelLink } from "@/components/ui";
 import { getArchive, getWorklist } from "@/lib/api";
 import { formatDate, formatDateTime, formatPatientName, withoutSemanticTag } from "@/lib/format";
 import { groupByDay, modalityName } from "@/lib/imaging";
+import { Can, MyName } from "@/components/auth/MeProvider";
 
 export const metadata: Metadata = { title: "Arbeitsplatz" };
 
@@ -17,12 +18,16 @@ export default function StartPage() {
       <div className="flex flex-wrap items-end gap-3">
         <div>
           <h1 className="text-[18px] font-semibold tracking-tight">Arbeitsplatz</h1>
-          <p className="text-ink-3 text-[12px]">Angemeldet als Dr. Demo · Forschungsprototyp mit synthetischen Daten</p>
+          <p className="text-ink-3 text-[12px]">
+            Angemeldet als <MyName withRole /> · Forschungsprototyp mit synthetischen Daten
+          </p>
         </div>
         <div className="ml-auto flex flex-wrap gap-2">
-          <Link href="/patients/new" className="bg-accent rounded-md px-3 py-1.5 font-medium text-white">
-            + Neuer Patient
-          </Link>
+          <Can area="patients">
+            <Link href="/patients/new" className="bg-accent rounded-md px-3 py-1.5 font-medium text-white">
+              + Neuer Patient
+            </Link>
+          </Can>
           <Link href="/patients" className="border-line-strong text-ink-2 hover:bg-surface-2 rounded-md border px-3 py-1.5">
             Patient suchen
           </Link>

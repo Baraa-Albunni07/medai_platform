@@ -54,7 +54,7 @@
       "webOrigins": [],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "http://localhost:${FRONTEND_PORT:3000}/login"
+        "post.logout.redirect.uris": "http://localhost:${FRONTEND_PORT:3000}/login*"
       },
       "protocolMappers": [
         {

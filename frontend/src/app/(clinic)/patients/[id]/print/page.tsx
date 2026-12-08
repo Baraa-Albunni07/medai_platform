@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { MyName } from "@/components/auth/MeProvider";
 import { PrintButton } from "@/components/PrintButton";
 import { RecordSkeleton } from "@/components/patient/RecordSkeleton";
 import { getAllergies, getConditions, getLabs, getMedications, getPatient, getVitals } from "@/lib/api";
@@ -71,7 +72,7 @@ async function PrintSummary({ params }: Pick<PageProps<"/patients/[id]/print">, 
           <div className="tabular text-right text-[11px] text-black/70">
             Stand: {formatDateTime(createdAt)}
             <br />
-            Erstellt von: Dr. Demo
+            Erstellt von: <MyName />
           </div>
         </header>
 

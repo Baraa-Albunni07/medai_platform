@@ -3,24 +3,34 @@
 import { useState, useTransition } from "react";
 
 import { changeStatus, type StatusKind } from "@/app/actions";
+import { Can } from "@/components/auth/MeProvider";
+import { type Area, areaOfStatusKind } from "@/lib/permissions";
 import type { StatusAction } from "@/lib/statusActions";
 
-/**
- * Small row actions such as "Absetzen" or "Fehlerhaft". Marking an entry as
- * entered in error asks for confirmation: it disappears from the record
- * (it stays in the FHIR history).
- */
-export function StatusActions({
-  patientId,
-  kind,
-  ids,
-  actions,
-}: {
+type Props = {
   patientId: string;
   kind: StatusKind;
   ids: string[];
   actions: StatusAction[];
-}) {
+  /** Documentation area, if it differs from `kind` (observations: vitals or labs). */
+  area?: Area;
+};
+
+/**
+ * Small row actions such as "Absetzen" or "Fehlerhaft". Marking an entry as
+ * entered in error asks for confirmation: it disappears from the record
+ * (it stays in the FHIR history). Shown only to roles that may document the
+ * entry's area.
+ */
+export function StatusActions(props: Props) {
+  return (
+    <Can area={props.area ?? areaOfStatusKind(props.kind)}>
+      <StatusButtons {...props} />
+    </Can>
+  );
+}
+
+function StatusButtons({ patientId, kind, ids, actions }: Props) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 

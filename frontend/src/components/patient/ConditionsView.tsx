@@ -11,6 +11,7 @@ import { formatDate } from "@/lib/format";
 import { groupByCode, isNonDisease } from "@/lib/grouping";
 import { conditionKindLabel } from "@/lib/labels";
 import { IN_ERROR } from "@/lib/statusActions";
+import { Can } from "@/components/auth/MeProvider";
 
 export function ConditionsView({ conditions, patientId }: { conditions: Condition[]; patientId: string }) {
   const [scope, setScope] = useState<"active" | "all">("active");
@@ -37,9 +38,11 @@ export function ConditionsView({ conditions, patientId }: { conditions: Conditio
               Soziale Befunde ({findingCount})
             </label>
           )}
-          <Link href={`/patients/${patientId}/document/condition`} className="text-accent text-[12px] font-medium hover:underline">
-            + Diagnose
-          </Link>
+          <Can area="conditions">
+            <Link href={`/patients/${patientId}/document/condition`} className="text-accent text-[12px] font-medium hover:underline">
+              + Diagnose
+            </Link>
+          </Can>
           <Segmented
             label="Umfang"
             value={scope}

@@ -8,6 +8,7 @@ import { type CarePlan, getCarePlans, getConditions } from "@/lib/api";
 import { formatDate, withoutSemanticTag } from "@/lib/format";
 import { orNotFound } from "@/lib/load";
 import { IN_ERROR } from "@/lib/statusActions";
+import { Can } from "@/components/auth/MeProvider";
 
 const STATUS_LABEL: Record<string, string> = {
   active: "aktiv",
@@ -38,9 +39,11 @@ async function CarePlans({ params }: Pick<PageProps<"/patients/[id]/careplans">,
         <h2 className="text-[15px] font-semibold">
           Behandlungspläne <span className="text-ink-3 font-normal">({active.length} aktiv)</span>
         </h2>
-        <Link href={`/patients/${id}/document/careplan`} className="bg-accent rounded-md px-3 py-1.5 font-medium text-white">
-          + Neuer Behandlungsplan
-        </Link>
+        <Can area="careplans">
+          <Link href={`/patients/${id}/document/careplan`} className="bg-accent rounded-md px-3 py-1.5 font-medium text-white">
+            + Neuer Behandlungsplan
+          </Link>
+        </Can>
       </div>
       {plans.length === 0 ? (
         <Panel title="Behandlungspläne">

@@ -1,7 +1,14 @@
 import "server-only";
 
+import { redirect } from "next/navigation";
+import { cache } from "react";
+
+import { readSession } from "@/lib/auth/server";
+import type { Me } from "@/lib/permissions";
+
 // Typed client for the MedAI backend (backend/app/models.py mirrors these types).
 // Runs on the server only: the browser never talks to the backend or FHIR directly.
+// Every request carries the logged-in user's access token from the session.
 
 const BACKEND_URL = (process.env.BACKEND_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "");
 
@@ -156,10 +163,17 @@ export type CatalogItem = {
 
 export class NotFoundError extends Error {}
 
+async function authorization(): Promise<Record<string, string>> {
+  const session = await readSession();
+  return session ? { Authorization: `Bearer ${session.accessToken}` } : {};
+}
+
 async function get<T>(path: string): Promise<T> {
   const response = await fetch(`${BACKEND_URL}${path}`, {
-    headers: { Accept: "application/json" },
+    headers: { Accept: "application/json", ...(await authorization()) },
   });
+  // Session no longer accepted (e.g. Keycloak restarted): log in again.
+  if (response.status === 401) redirect("/login?error=expired");
   if (response.status === 404) throw new NotFoundError(path);
   if (!response.ok) throw new Error(`Backend returned ${response.status} for ${path}`);
   return response.json() as Promise<T>;
@@ -226,6 +240,9 @@ export type Worklist = {
 
 export const getWorklist = () => get<Worklist>("/worklist");
 
+/** The logged-in user and what their role may document (once per request). */
+export const getMe = cache(() => get<Me>("/me"));
+
 export function searchCatalog(name: string, q: string, limit = 15) {
   const params = new URLSearchParams({ q, limit: String(limit) });
   return get<CatalogItem[]>(`/catalog/${encodeURIComponent(name)}?${params}`);
@@ -244,9 +261,12 @@ export type WriteResult<T> = { ok: true; data: T } | { ok: false; error: Backend
 export async function send<T>(method: "POST" | "PUT" | "PATCH", path: string, body: unknown): Promise<WriteResult<T>> {
   const response = await fetch(`${BACKEND_URL}${path}`, {
     method,
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers: { "Content-Type": "application/json", Accept: "application/json", ...(await authorization()) },
     body: JSON.stringify(body),
   });
+  if (response.status === 401) {
+    return { ok: false, error: { status: 401, detail: "Sitzung abgelaufen. Bitte neu anmelden." } };
+  }
   const payload = await response.json().catch(() => ({ detail: response.statusText }));
   if (response.ok) return { ok: true, data: payload as T };
   return { ok: false, error: { status: response.status, detail: payload.detail ?? response.statusText } };

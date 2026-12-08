@@ -10,6 +10,7 @@ import { formatDate, withoutSemanticTag } from "@/lib/format";
 import { groupByDrug } from "@/lib/grouping";
 import { orNotFound } from "@/lib/load";
 import { IN_ERROR } from "@/lib/statusActions";
+import { Can } from "@/components/auth/MeProvider";
 
 export default function MedicationsPage({ params }: PageProps<"/patients/[id]/medications">) {
   return (
@@ -31,9 +32,11 @@ async function Medications({ params }: Pick<PageProps<"/patients/[id]/medication
       title="Medikation"
       meta={`${activeCount} aktiv · ${groups.length} Präparate · ${medications.length} Verordnungen`}
       action={
-        <Link href={`/patients/${id}/document/medication`} className="text-accent text-[12px] font-medium hover:underline">
-          + Verordnung
-        </Link>
+        <Can area="medications">
+          <Link href={`/patients/${id}/document/medication`} className="text-accent text-[12px] font-medium hover:underline">
+            + Verordnung
+          </Link>
+        </Can>
       }
       flush
     >

@@ -8,6 +8,7 @@ import { Empty, Panel } from "@/components/ui";
 import type { Note } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
 import { IN_ERROR } from "@/lib/statusActions";
+import { Can } from "@/components/auth/MeProvider";
 
 const TYPE_LABEL: Record<string, string> = {
   "Progress note": "Verlaufsnotiz",
@@ -28,9 +29,11 @@ export function NotesView({ notes, patientId }: { notes: Note[]; patientId: stri
         <h2 className="text-[15px] font-semibold">
           Notizen und Befundtexte <span className="text-ink-3 font-normal">({notes.length})</span>
         </h2>
-        <Link href={`/patients/${patientId}/document/note`} className="bg-accent rounded-md px-3 py-1.5 font-medium text-white">
-          + Neue Notiz
-        </Link>
+        <Can area="notes">
+          <Link href={`/patients/${patientId}/document/note`} className="bg-accent rounded-md px-3 py-1.5 font-medium text-white">
+            + Neue Notiz
+          </Link>
+        </Can>
       </div>
       {!selected ? (
         <Panel title="Notizen">

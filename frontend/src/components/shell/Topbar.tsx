@@ -1,7 +1,8 @@
 import { SearchIcon } from "@/components/icons";
 import { SidebarToggle } from "@/components/shell/SidebarDrawer";
+import { UserMenu } from "@/components/shell/UserMenu";
 
-/** Global header: quick patient search (plain GET form, works without JS). */
+/** Global header: quick patient search (plain GET form, works without JS) and the logged-in user. */
 export function Topbar() {
   return (
     <header id="app-topbar" className="border-line bg-surface flex h-12 shrink-0 items-center gap-3 border-b px-4">
@@ -22,6 +23,7 @@ export function Topbar() {
         <span className="border-warning/30 bg-warning-soft text-warning whitespace-nowrap rounded-full border px-2.5 py-0.5 font-medium">
           Demo · synthetische Daten
         </span>
+        <UserMenu />
       </div>
     </header>
   );

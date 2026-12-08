@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 
+import { RequireWrite } from "@/components/auth/MeProvider";
 import { PatientForm } from "@/components/forms/PatientForm";
 import { RecordSkeleton } from "@/components/patient/RecordSkeleton";
 import { Panel } from "@/components/ui";
@@ -20,7 +21,9 @@ async function Edit({ params }: Pick<PageProps<"/patients/[id]/edit">, "params">
   return (
     <div className="mx-auto max-w-3xl">
       <Panel title="Stammdaten bearbeiten" meta={`PID ${patient.mrn ?? patient.id}`}>
-        <PatientForm patient={patient} />
+        <RequireWrite area="patients">
+          <PatientForm patient={patient} />
+        </RequireWrite>
       </Panel>
     </div>
   );

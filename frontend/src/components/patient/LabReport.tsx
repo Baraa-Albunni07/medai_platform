@@ -10,6 +10,7 @@ import type { ObservationSeries } from "@/lib/api";
 import { LAB_GROUP_ORDER, type LabGroup, labGroup, labName } from "@/lib/clinical";
 import { formatDate, formatValue } from "@/lib/format";
 import { unitLabel } from "@/lib/labels";
+import { Can } from "@/components/auth/MeProvider";
 
 const keyOf = (s: ObservationSeries) => `${s.code.system}|${s.code.code}`;
 const dayOf = (iso: string) => iso.slice(0, 10);
@@ -43,9 +44,11 @@ export function LabReport({ labs, patientId }: { labs: ObservationSeries[]; pati
   }, [labs]);
 
   const newLink = (
-    <Link href={`/patients/${patientId}/document/lab`} className="text-accent text-[12px] font-medium hover:underline">
-      + Laborwert
-    </Link>
+    <Can area="labs">
+      <Link href={`/patients/${patientId}/document/lab`} className="text-accent text-[12px] font-medium hover:underline">
+        + Laborwert
+      </Link>
+    </Can>
   );
 
   if (!selected) {

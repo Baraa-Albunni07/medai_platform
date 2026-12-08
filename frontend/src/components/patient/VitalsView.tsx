@@ -9,6 +9,7 @@ import type { ObservationSeries } from "@/lib/api";
 import { findSeries, VITAL, vitalName, vitalShortName } from "@/lib/clinical";
 import { formatDate, formatValue } from "@/lib/format";
 import { unitLabel } from "@/lib/labels";
+import { Can } from "@/components/auth/MeProvider";
 
 const SMALL_CHARTS = [
   VITAL.heartRate,
@@ -39,9 +40,11 @@ export function VitalsView({ vitals, patientId }: { vitals: ObservationSeries[];
       <Panel
         title="Vitalwerte"
         action={
-          <Link href={`/patients/${patientId}/document/vitals`} className="text-accent text-[12px] font-medium hover:underline">
-            + Vitalwerte erfassen
-          </Link>
+          <Can area="vitals">
+            <Link href={`/patients/${patientId}/document/vitals`} className="text-accent text-[12px] font-medium hover:underline">
+              + Vitalwerte erfassen
+            </Link>
+          </Can>
         }
       >
         <Empty>Keine Vitalwerte erfasst.</Empty>
@@ -53,9 +56,11 @@ export function VitalsView({ vitals, patientId }: { vitals: ObservationSeries[];
       <div className="flex items-center justify-between">
         <h2 className="text-[15px] font-semibold">Vitalwerte</h2>
         <div className="flex items-center gap-3">
-        <Link href={`/patients/${patientId}/document/vitals`} className="bg-accent rounded-md px-3 py-1.5 font-medium text-white">
-          + Vitalwerte erfassen
-        </Link>
+        <Can area="vitals">
+          <Link href={`/patients/${patientId}/document/vitals`} className="bg-accent rounded-md px-3 py-1.5 font-medium text-white">
+            + Vitalwerte erfassen
+          </Link>
+        </Can>
         <Segmented
           label="Darstellung"
           value={view}

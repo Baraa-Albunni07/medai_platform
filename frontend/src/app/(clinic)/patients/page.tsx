@@ -8,6 +8,7 @@ import { searchPatients } from "@/lib/api";
 import { formatDate, formatPatientName, shortId } from "@/lib/format";
 import { genderLabel } from "@/lib/labels";
 import { describeQuery, parsePatientQuery } from "@/lib/search";
+import { Can } from "@/components/auth/MeProvider";
 
 export const metadata: Metadata = { title: "Patienten" };
 
@@ -63,9 +64,11 @@ async function PatientList({ searchParams }: Pick<PageProps<"/patients">, "searc
             Filter zurücksetzen
           </Link>
         )}
-        <Link href="/patients/new" className="bg-accent rounded-md px-3 py-1.5 font-medium text-white">
-          + Neuer Patient
-        </Link>
+        <Can area="patients">
+          <Link href="/patients/new" className="bg-accent rounded-md px-3 py-1.5 font-medium text-white">
+            + Neuer Patient
+          </Link>
+        </Can>
       </PageHeader>
 
       <div className="border-line bg-surface overflow-hidden rounded-md border">
