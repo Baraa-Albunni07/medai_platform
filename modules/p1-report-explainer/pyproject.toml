@@ -1,0 +1,27 @@
+[project]
+name = "medai-p1-report-explainer"
+version = "0.1.0"
+description = "P1 report explainer: turns laboratory reports into plain language for patients. Reads and writes only through the FHIR API."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.6",
+]

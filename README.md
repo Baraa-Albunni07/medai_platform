@@ -62,7 +62,7 @@ infra/          FHIR server, database, configuration
 data/synthea/   Synthea config and scripts (generated data is not committed)
 backend/        FastAPI service
 frontend/       Next.js web app
-modules/        AI modules, one subfolder each
+modules/        AI modules, one subfolder each (p1-report-explainer: in progress)
 docs/           Architecture notes, screenshots
 ```
 
@@ -158,6 +158,25 @@ browser ──> viewer (OHIF + nginx, :3001) ──read-only DICOMweb──> Ort
   The record lists them as "keine Bilder"; only studies in the archive get a
   viewer link.
 - The classic DICOM network port is disabled; images arrive over HTTP.
+
+## AI module P1: report explainer (in progress)
+
+[modules/p1-report-explainer](modules/p1-report-explainer) turns laboratory
+reports into plain language for patients, with **MedGemma 4B running locally**
+via Ollama on the NVIDIA GPU, so no data leaves the machine. It reads only
+through the FHIR API. So far it produces a first draft per report; guardrails,
+the stored result with provenance, the doctor's release and the UI follow
+(see the [roadmap](docs/ROADMAP.md)).
+
+```bash
+docker compose --profile ai up -d                  # adds Ollama (needs an NVIDIA GPU)
+docker compose --profile ai run --rm ollama-pull   # once: download medgemma:4b (~3.3 GB)
+```
+
+Without a GPU, `P1_PROVIDER=fake` in `.env` runs the module with a
+deterministic stand-in (as CI does). MedGemma is provided under the
+[Health AI Developer Foundations Terms of Use](https://developers.google.com/health-ai-developer-foundations/terms);
+the project does not redistribute it.
 
 ## Login and roles (Keycloak)
 
@@ -387,11 +406,12 @@ Set `BACKEND_URL` to point at a different backend.
 
 | Where | What | Command |
 | ----- | ---- | ------- |
-| Backend | ruff lint/format, 95 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
+| Backend | ruff lint/format, 100 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
+| Module P1 | ruff lint/format, pytest against mocked FHIR and Ollama, with the fake model (no GPU in CI) | `cd modules/p1-report-explainer && uv run pytest` |
 | Frontend | ESLint, TypeScript, 59 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
 | End-to-end | Full stack in Docker, 10 Synthea patients imported, Keycloak included; every endpoint and record view checked with a real login; then a patient is created and documented in every area, and doctor vs. nurse permissions and logout are checked ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
 
-[GitHub Actions](.github/workflows/ci.yml) runs all three on every push and pull request.
+[GitHub Actions](.github/workflows/ci.yml) runs all of them on every push and pull request.
 
 ## Data and licenses
 

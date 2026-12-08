@@ -193,6 +193,61 @@ services:
       retries: 10
       start_period: 60s
 
+  # P1 report explainer (modules/p1-report-explainer): plain-language
+  # explanations of laboratory reports. Reads and writes only through FHIR.
+  # Internal API for the backend; not published to the host.
+  p1-explainer:
+    build: ./modules/p1-report-explainer
+    image: medai/p1-explainer:dev
+    restart: unless-stopped
+    depends_on:
+      fhir:
+        condition: service_healthy
+    environment:
+      FHIR_BASE_URL: http://fhir:8080/fhir
+      # "ollama" (MedGemma, needs the "ai" profile below) or "fake" (no GPU)
+      P1_PROVIDER: ${P1_PROVIDER:-ollama}
+      OLLAMA_URL: http://ollama:11434
+      P1_MODEL: ${P1_MODEL:-medgemma:4b}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 5
+      start_period: 120s
+
+  # Ollama: serves the local language model (MedGemma) on the NVIDIA GPU.
+  # Only with `docker compose --profile ai up -d`, since it needs a GPU;
+  # without it P1 reports the model as unavailable (or runs with P1_PROVIDER=fake).
+  # Models live in the ollama_models volume; load one with the ollama-pull tool.
+  ollama:
+    image: ollama/ollama:0.40.21
+    profiles: ["ai"]
+    restart: unless-stopped
+    environment:
+      # Loading the model into the GPU takes 1-2 minutes on a laptop; keep it
+      # loaded for 30 minutes after the last request (default: 5), and allow
+      # a slow first load when memory is tight (default: 5 minutes).
+      OLLAMA_KEEP_ALIVE: 30m
+      OLLAMA_LOAD_TIMEOUT: 15m
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      - "127.0.0.1:${OLLAMA_PORT:-11434}:11434"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
   # --- Tools: run on demand only, e.g. `docker compose run --rm synthea` ---
 
   # Generates synthetic patients as FHIR R4 bundles into the synthea_output volume
@@ -257,8 +312,23 @@ services:
       - imaging_cache:/cache
     command: ["python", "/app/import_imaging.py", "/app/manifest.json"]
 
+  # Downloads the language model into the ollama service (~3.3 GB for
+  # medgemma:4b): docker compose --profile ai run --rm ollama-pull
+  # MedGemma is provided under the Health AI Developer Foundations terms of use.
+  ollama-pull:
+    image: ollama/ollama:0.40.21
+    profiles: ["ai"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama"]
+    command: ["pull", "${P1_MODEL:-medgemma:4b}"]
+
 volumes:
   pgdata:
+  ollama_models:
   synthea_output:
   orthanc_data:
   imaging_cache:

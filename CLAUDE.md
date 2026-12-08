@@ -56,7 +56,7 @@ Foundations; keine öffentliche Demo ohne Prüfung).
 
 Schritte:
 1. [x] Befunde in der Akte: /patients/{id}/reports, Reiter "Befunde"
-2. [ ] Modul-Gerüst: modules/p1-report-explainer (FastAPI, Docker), Ollama +
+2. [x] Modul-Gerüst: modules/p1-report-explainer (FastAPI, Docker), Ollama +
        MedGemma, austauschbares Modell (Fake für Tests)
 3. [ ] Fakten und Leitplanken: Referenzbereiche mit Quelle, Prompt, JSON-Antwort,
        Prüfregeln (Quellen, Zahlen, keine Diagnosen/Medikamente)
