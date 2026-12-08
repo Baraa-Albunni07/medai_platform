@@ -164,7 +164,9 @@ Later: SMART on FHIR app launch and protection at the FHIR server itself; roles
 
 Order follows the roadmap: each module builds on what the previous ones added.
 
-### R1 Brain tumor segmentation (Radiology / Neurology) ⏳
+### R1 Brain tumor segmentation (Radiology / Neurology) ⏸️ deferred
+
+Deferred in favour of P1; the imaging archive it needs is in place.
 
 - **Input:** brain MRI (T1, T1c, T2, FLAIR) from the imaging archive.
 - **Output:** segmentation mask as DICOM SEG in Orthanc, tumor volumes as FHIR
@@ -173,14 +175,31 @@ Order follows the roadmap: each module builds on what the previous ones added.
 - **Data:** BraTS challenge data. License to be confirmed before use.
 - **Evidence shown:** model version, input series, Dice score on the validation set.
 
-### P1 Report explainer (Patient communication) ⏳
+### P1 Report explainer (Patient communication) 🔄
 
-- **Input:** a `DiagnosticReport` (e.g. from R1 or lab results).
+- **Input:** a laboratory `DiagnosticReport` with its results (Synthea panels:
+  electrolytes and kidney, blood count, lipids, ...); imaging reports once R1
+  exists.
 - **Output:** a plain-language explanation for patients in several languages,
-  every sentence linked to the passage of the report it explains.
-- **Model:** MedGemma locally; Claude Sonnet for translation and tone.
-- **Guardrails:** no new diagnoses, no treatment advice, always a "talk to your
-  doctor" pointer.
+  every sentence linked to the results it explains, stored as a
+  `DocumentReference` with `Provenance` (model, version, inputs). Preliminary
+  until a doctor releases it.
+- **Facts from code, words from the model:** values, units and the flag
+  (high / normal / low, from a reference-range table with its source) are
+  computed by the module; the model only phrases them. A validator rejects
+  sentences without a source, numbers that are not in the report, diagnoses
+  and medication advice; the "talk to your doctor" sentence is added by code.
+- **Model:** MedGemma 4B locally via Ollama (Health AI Developer Foundations
+  terms); the model interface is swappable (a fake model for tests and CI).
+
+| # | Step | Status |
+| - | ---- | ------ |
+| 1 | Reports in the record: `GET /patients/{id}/reports`, *Befunde* tab | ✅ |
+| 2 | Module skeleton `modules/p1-report-explainer` (FastAPI, Docker), Ollama + MedGemma, swappable model | ⏳ |
+| 3 | Facts and guardrails: reference ranges with source, prompt, JSON output, validator | ⏳ |
+| 4 | Write-back: `DocumentReference` (preliminary) + `Provenance`; release or discard by doctors only | ⏳ |
+| 5 | UI: "explain for patient", sentence-to-value highlighting, language choice, patient printout | ⏳ |
+| 6 | More languages, evaluation on ~30 reports, tests and CI, README | ⏳ |
 
 ### A6 Guideline assistant (Clinical workflow) ⏳
 

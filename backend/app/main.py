@@ -22,7 +22,7 @@ from app.fhir_client import (
     FhirUnavailableError,
 )
 from app.recorder import Recorder
-from app.routers import catalog, documentation, imaging, me, patients, worklist
+from app.routers import catalog, documentation, imaging, me, patients, reports, worklist
 from app.status import StatusNotAllowedError
 
 DISCLAIMER = "Research prototype with synthetic data. Not a medical device, not for diagnosis."
@@ -57,7 +57,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Every API route requires a logged-in user with a clinical role (401/403
     # otherwise); write routes check the role's permissions on top.
     login_required = [Depends(current_user)]
-    for module in (me, patients, documentation, catalog, imaging, worklist):
+    for module in (me, patients, reports, documentation, catalog, imaging, worklist):
         app.include_router(module.router, dependencies=login_required)
 
     @app.exception_handler(FhirNotFoundError)

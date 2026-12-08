@@ -27,6 +27,8 @@ from app.models import (
     ObservationSeries,
     PatientDetail,
     PatientSummary,
+    Report,
+    ReportResult,
     SeriesValue,
 )
 
@@ -396,4 +398,52 @@ def to_imaging_study(study: FhirResource) -> ImagingStudy:
         note=((study.get("note") or [{}])[0]).get("text"),
         viewable=any(e.get("reference") == ARCHIVE_ENDPOINT for e in study.get("endpoint", [])),
         series=series,
+    )
+
+
+# --- DiagnosticReport --------------------------------------------------------
+
+
+def to_report_result(obs: FhirResource) -> ReportResult:
+    quantity = obs.get("valueQuantity") or {}
+    value = quantity.get("value")
+    numeric = isinstance(value, int | float)
+    text = None
+    if not numeric:
+        text = concept_text(obs.get("valueCodeableConcept")) or obs.get("valueString")
+    coding = first_coding(obs.get("code"))
+    return ReportResult(
+        observation_id=obs["id"],
+        code=coding,
+        display=concept_text(obs.get("code")) or coding.display or coding.code or "?",
+        value=float(value) if numeric else None,
+        value_text=text,
+        unit=quantity.get("unit") if numeric else None,
+    )
+
+
+def to_report(report: FhirResource, observations: dict[str, FhirResource]) -> Report:
+    """A report with its results, in the order the report lists them.
+
+    observations: result resources by id (from _include). Missing ones, and
+    results marked entered-in-error, are left out.
+    """
+    results = []
+    for ref in report.get("result") or []:
+        obs = observations.get((ref.get("reference") or "").removeprefix("Observation/"))
+        if obs is not None and obs.get("status") != "entered-in-error":
+            results.append(to_report_result(obs))
+    coding = first_coding(report.get("code"))
+    category = first_coding((report.get("category") or [None])[0])
+    performer = (report.get("performer") or [{}])[0].get("display")
+    return Report(
+        id=report["id"],
+        code=coding,
+        display=concept_text(report.get("code")) or coding.display or "?",
+        category=category.code,
+        status=report.get("status"),
+        effective=parse_datetime(report.get("effectiveDateTime")),
+        issued=parse_datetime(report.get("issued")),
+        performer=performer,
+        results=results,
     )

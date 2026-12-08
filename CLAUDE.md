@@ -46,7 +46,27 @@ medai_platform/
   docs/           # Architektur, Screenshots
 ```
 
-## Aktuelles Projekt: Demo-Qualität (vor R1)
+## Aktuelles Projekt: P1 Befund-Erklärer (R1 zurückgestellt)
+Ziel: Laborbefunde für Patienten verständlich erklären, in mehreren Sprachen.
+Jeder Satz verweist auf die Werte, auf die er sich stützt; Zahlen und
+Bewertungen (hoch/normal/niedrig) berechnet der Code, das Modell formuliert nur.
+Die Erklärung ist vorläufig, bis eine Ärztin sie freigibt.
+Modell: MedGemma lokal über Ollama (Nutzungsbedingungen: Health AI Developer
+Foundations; keine öffentliche Demo ohne Prüfung).
+
+Schritte:
+1. [x] Befunde in der Akte: /patients/{id}/reports, Reiter "Befunde"
+2. [ ] Modul-Gerüst: modules/p1-report-explainer (FastAPI, Docker), Ollama +
+       MedGemma, austauschbares Modell (Fake für Tests)
+3. [ ] Fakten und Leitplanken: Referenzbereiche mit Quelle, Prompt, JSON-Antwort,
+       Prüfregeln (Quellen, Zahlen, keine Diagnosen/Medikamente)
+4. [ ] Zurückschreiben: DocumentReference (vorläufig) + Provenance;
+       Freigeben/Verwerfen nur durch Arzt
+5. [ ] Oberfläche: "Für Patienten erklären", Satz ↔ Wert markieren,
+       Sprachwahl, Patientenausdruck
+6. [ ] Weitere Sprachen, Evaluation (ca. 30 Befunde), Tests/CI, README
+
+## Abgeschlossen: Demo-Qualität
 Ziel: Die Plattform so abrunden, dass sie Ärzten gezeigt werden kann.
 
 Schritte:

@@ -222,6 +222,31 @@ export const getCarePlans = (patientId: string) =>
 
 export const getNotes = (patientId: string) => get<Note[]>(`/patients/${id(patientId)}/notes`);
 
+export type ReportResult = {
+  observation_id: string;
+  code: Coding;
+  display: string;
+  value: number | null;
+  /** Non-numeric results, e.g. "Not detected". */
+  value_text: string | null;
+  unit: string | null;
+};
+
+export type Report = {
+  id: string;
+  code: Coding;
+  display: string;
+  category: string | null;
+  status: string | null;
+  effective: string | null;
+  issued: string | null;
+  performer: string | null;
+  results: ReportResult[];
+};
+
+/** Laboratory reports with their results, newest first. */
+export const getReports = (patientId: string) => get<Report[]>(`/patients/${id(patientId)}/reports`);
+
 export const getImaging = (patientId: string) =>
   get<ImagingStudy[]>(`/patients/${id(patientId)}/imaging`);
 

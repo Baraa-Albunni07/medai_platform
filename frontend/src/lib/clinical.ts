@@ -91,8 +91,29 @@ const LABS: Record<string, [string, LabGroup]> = {
   "5787-7": ["Epithelzellen (Urinsediment)", "Urin"],
 };
 
-export function labName(series: ObservationSeries): string {
+export function labName(series: Pick<ObservationSeries, "code" | "display">): string {
   return LABS[series.code.code ?? ""]?.[0] ?? series.display;
+}
+
+// German names of the laboratory panels (DiagnosticReport codes) Synthea produces.
+const REPORT_NAMES: Record<string, string> = {
+  "51990-0": "Elektrolyte, Niere, Glukose (Basis-Stoffwechselprofil)",
+  "24323-8": "Erweitertes Stoffwechselprofil (mit Leberwerten)",
+  "58410-2": "Kleines Blutbild",
+  "57023-4": "Differentialblutbild",
+  "57698-3": "Lipidprofil (Blutfette)",
+  "75689-0": "Eisenstatus",
+  "89577-1": "Troponin I (hochsensitiv)",
+  "34528-0": "Gerinnung (Quick/INR)",
+  "24357-6": "Urinstatus (Teststreifen)",
+  "94531-1": "SARS-CoV-2-PCR",
+  "92143-7": "Atemwegserreger (PCR-Panel)",
+  "80381-7": "Influenza A/B (Schnelltest)",
+  "600-7": "Blutkultur",
+};
+
+export function reportName(report: { code: { code: string | null }; display: string }): string {
+  return REPORT_NAMES[report.code.code ?? ""] ?? report.display;
 }
 
 export function labGroup(series: ObservationSeries): LabGroup {

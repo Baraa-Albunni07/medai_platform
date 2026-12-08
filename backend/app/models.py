@@ -195,3 +195,29 @@ class Me(BaseModel):
     role_label: str
     practitioner_id: str
     may_write: dict[str, bool]
+
+
+class ReportResult(BaseModel):
+    """One result of a diagnostic report, e.g. the sodium value of a panel."""
+
+    observation_id: str
+    code: Coding
+    display: str
+    value: float | None
+    #: Non-numeric results, e.g. "Not detected" for a PCR test
+    value_text: str | None
+    unit: str | None
+
+
+class Report(BaseModel):
+    """A diagnostic report (for now: laboratory panels) with its results."""
+
+    id: str
+    code: Coding
+    display: str
+    category: str | None
+    status: str | None
+    effective: datetime | None
+    issued: datetime | None
+    performer: str | None
+    results: list[ReportResult]

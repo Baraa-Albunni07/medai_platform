@@ -256,6 +256,8 @@ Every endpoint except `/health` requires a Keycloak access token
 | `GET /patients/{id}/allergies` | Allergies and intolerances with reactions, high criticality first |
 | `GET /patients/{id}/encounters` | Visits and stays (outpatient, inpatient, emergency), newest first |
 | `GET /patients/{id}/imaging` | Imaging studies; `viewable` marks those with images in the archive |
+| `GET /patients/{id}/reports` | Laboratory reports (`DiagnosticReport`) with their results in the order of the report, newest first |
+| `GET /patients/{id}/reports/{report_id}` | One report with its results (404 for another patient's report) |
 | `GET /imaging/studies` | All studies with images in the archive, each with its patient |
 | `GET /worklist` | Start page: key figures and open visits across all patients |
 | `GET /patients/{id}/medications?status=` | Medication orders, newest first |
@@ -337,6 +339,9 @@ licensed terminology mapping.
   - *Vitalwerte* – blood pressure chart, small multiples per vital sign, vitals table
   - *Labor* – cumulative lab report grouped by section (electrolytes, kidney,
     blood count, ...), German short names for LOINC codes, trend chart per test
+  - *Befunde* – the laboratory reports one by one, as the lab sent them (panel
+    name in German, results in the report's order); the input for the P1
+    report explainer
   - *Diagnosen*, *Medikation*, *Behandlungsplan*, *Notizen*, *Verlauf* – tables,
     plans and note texts with filters
 - **Documentation:** "Neuer Patient" in the patient list, "Stammdaten" to edit

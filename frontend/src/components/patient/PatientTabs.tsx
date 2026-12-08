@@ -8,6 +8,7 @@ const TABS = [
   { segment: "", label: "Übersicht" },
   { segment: "/vitals", label: "Vitalwerte" },
   { segment: "/labs", label: "Labor" },
+  { segment: "/reports", label: "Befunde" },
   { segment: "/imaging", label: "Bildgebung" },
   { segment: "/conditions", label: "Diagnosen" },
   { segment: "/medications", label: "Medikation" },
