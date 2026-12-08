@@ -71,14 +71,14 @@ docs/           Architecture notes, screenshots
 Requirements: Docker with Docker Compose v2 (about 4 GB RAM free for containers).
 
 ```bash
-cp .env.example .env    # then set your own POSTGRES_PASSWORD
+cp .env.example .env    # then replace every "change-me" and the SESSION_SECRET with your own values
 docker compose up -d --build
 docker compose ps       # wait until "fhir" shows (healthy); first start takes a few minutes
 ```
 
 | Service | URL |
 | ------- | --- |
-| **Patient record (web app)** | http://localhost:3000 |
+| **Patient record (web app; log in as `dr.demo` or `pflege.demo`)** | http://localhost:3000 |
 | Image viewer (OHIF) | http://localhost:3001 |
 | Orthanc admin UI (login from `.env`) | http://localhost:8042 |
 | Keycloak (login, users, roles; admin login from `.env`) | http://localhost:8081/admin |
@@ -88,9 +88,11 @@ docker compose ps       # wait until "fhir" shows (healthy); first start takes a
 | HAPI web tester | http://localhost:8080 |
 | Swagger UI | http://localhost:8080/fhir/swagger-ui/index.html |
 
-All services are bound to `127.0.0.1` only, because there is no authentication
-yet. PostgreSQL is not exposed to the host at all: every component talks to the
-FHIR API. Data persists in the Docker volume `medai_pgdata`; `docker compose down -v`
+All services are bound to `127.0.0.1` only. The web app and the backend
+require a login (see [Login and roles](#login-and-roles-keycloak)); the FHIR
+server, Orthanc's DICOMweb behind the viewer and the viewer itself do not yet,
+so they must stay on localhost. PostgreSQL is not exposed to the host at all:
+every component talks to the FHIR API. Data persists in the Docker volume `medai_pgdata`; `docker compose down -v`
 deletes it.
 
 ### Load synthetic patients
@@ -159,8 +161,7 @@ browser ──> viewer (OHIF + nginx, :3001) ──read-only DICOMweb──> Ort
 
 ## Login and roles (Keycloak)
 
-> Work in progress (roadmap X1): Keycloak and the backend checks are in place;
-> the frontend login follows.
+![Login page](docs/screenshots/login.png)
 
 **Keycloak** is the identity provider. Its realm `medai` lives in
 [infra/keycloak/medai-realm.json](infra/keycloak/medai-realm.json) and is
@@ -202,8 +203,41 @@ The users are fictional; their e-mail addresses use the reserved domain
   keep "Dr. Demo".
 - Scripts and CI call the API as the `medai-e2e` service account:
   `curl -H "Authorization: Bearer $(tests/e2e/token.sh)" http://127.0.0.1:8000/me`
-- Dev mode serves plain HTTP on localhost only. A real deployment needs HTTPS,
-  a database and a production start (`kc.sh start`).
+- **Login in the web app** (Authorization Code flow with PKCE, the
+  "backend for frontend" pattern): *Anmelden* sends the browser to Keycloak's
+  login page; Keycloak returns a one-time code to `/auth/callback`, and the
+  Next.js server exchanges it for tokens with the client secret
+  ([openid-client](https://github.com/panva/openid-client), a certified OIDC
+  library, checks state, nonce and the ID token). The tokens never reach the
+  page: they are kept in cookies encrypted with `SESSION_SECRET` (JWE,
+  AES-256-GCM), `httpOnly` and `SameSite=Lax`. Server Components send the
+  access token to the backend.
+- **Staying logged in:** [frontend/src/proxy.ts](frontend/src/proxy.ts) runs
+  before every page. Without a session it redirects to `/login` (keeping the
+  requested page as `returnTo`, only paths on this site); shortly before the
+  5-minute access token expires it fetches a new one with the refresh token.
+  After 30 minutes without activity the refresh token is gone and the login
+  page appears again.
+- **By role:** the header shows name and role. Actions the role may not use
+  are hidden (e.g. no *Verordnung* or *Absetzen* for nurses), and forms they
+  open by URL show "Ihre Rolle (Pflege) darf keine Verordnungen
+  dokumentieren." The permissions come from `GET /me`, so the table exists
+  only in the backend. Forms show the logged-in user as *Erfasser*, printouts
+  as *Erstellt von*.
+- **Logout** (`POST /auth/logout`) deletes the cookies and ends the Keycloak
+  session (RP-initiated logout with the ID token), so the next login asks for
+  the password again.
+- CI logs in through Keycloak's real login form with curl
+  ([tests/e2e/login.sh](tests/e2e/login.sh)) and checks pages and roles
+  ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)).
+- **Limits:** dev mode serves plain HTTP on localhost only; a real deployment
+  needs HTTPS, a database for Keycloak and a production start (`kc.sh start`).
+  The FHIR server, Orthanc and the viewer are not behind the login yet
+  (localhost only); protecting the data at the FHIR server itself comes with
+  SMART on FHIR. Roles for patients (P1) and researchers follow with the
+  modules that need them.
+
+![Record as seen by the nurse: no prescribing actions](docs/screenshots/login-nurse-view.png)
 
 ## Backend API
 
@@ -235,8 +269,8 @@ so a patient may be found or sorted by a maiden name.
 
 Every entry is written through the FHIR API as a standard resource, validated
 first (required fields, catalog codes, plausibility ranges such as heart rate
-20–300). Each entry records author and time; until authentication exists the
-author is the demo practitioner "Dr. Demo".
+20–300). Each entry records author (the logged-in user) and time. What a user
+may write depends on their role (see [Login and roles](#login-and-roles-keycloak)).
 
 | Endpoint | Creates |
 | -------- | ------- |
@@ -288,7 +322,8 @@ from the data (SNOMED CT, RxNorm) stay in English, since translating them needs 
 licensed terminology mapping.
 
 - **App shell:** module sidebar (patient record active; imaging archive and the
-  AI modules from the roadmap shown as planned) and a global quick search.
+  AI modules from the roadmap shown as planned), a global quick search and the
+  logged-in user with role and logout. Every page requires a login.
 - **Arbeitsplatz (start page):** key figures, open visits across all patients,
   recently opened records (remembered in this browser only) and the latest
   imaging examinations.
@@ -347,9 +382,9 @@ Set `BACKEND_URL` to point at a different backend.
 
 | Where | What | Command |
 | ----- | ---- | ------- |
-| Backend | ruff lint/format, 70 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
-| Frontend | ESLint, TypeScript, 41 Vitest unit tests, production build | `cd frontend && npm test` |
-| End-to-end | Full stack in Docker, 10 Synthea patients imported, every endpoint and record view checked; then a patient is created and documented in every area ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
+| Backend | ruff lint/format, 95 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
+| Frontend | ESLint, TypeScript, 59 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
+| End-to-end | Full stack in Docker, 10 Synthea patients imported, Keycloak included; every endpoint and record view checked with a real login; then a patient is created and documented in every area, and doctor vs. nurse permissions and logout are checked ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
 
 [GitHub Actions](.github/workflows/ci.yml) runs all three on every push and pull request.
 

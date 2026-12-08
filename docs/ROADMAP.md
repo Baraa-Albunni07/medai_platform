@@ -112,7 +112,7 @@ as a FHIR resource through the FHIR API.
 
 Rules: nothing is deleted (errors are marked `entered-in-error` and stay in the
 history, as clinical records must remain traceable); every entry records who and
-when (demo user "Dr. Demo" until X1 authentication); codes come from a catalog
+when (the logged-in user since X1; before that the demo user "Dr. Demo"); codes come from a catalog
 built from the Synthea data, with free text as fallback.
 
 | # | Step | Status |
@@ -140,7 +140,7 @@ built from the Synthea data, with free text as fallback.
 | 5 | Frontend: *Bildarchiv* page and *Bildgebung* tab with links into the viewer | ✅ |
 | 6 | Tests, CI, README with licenses and screenshots | ✅ |
 
-### X1 Authentication (cross-cutting) 🔄
+### X1 Authentication (cross-cutting) ✅
 
 **Goal:** Log in like in a real clinic, with roles.
 
@@ -152,8 +152,11 @@ built from the Synthea data, with free text as fallback.
 | - | ---- | ------ |
 | 1 | Keycloak in docker compose: realm `medai`, roles `arzt` and `pflege`, demo users, clients for frontend, API audience and CI | ✅ |
 | 2 | Backend: verify tokens (signature, issuer, audience, expiry), role-based write permissions, logged-in user as recorder | ✅ |
-| 3 | Frontend: login (Authorization Code + PKCE, server-side session), user and logout in the header, actions per role | ⏳ |
-| 4 | Tests, CI with Keycloak, README | ⏳ |
+| 3 | Frontend: login (Authorization Code + PKCE, server-side session), user and logout in the header, actions per role | ✅ |
+| 4 | Tests, CI with Keycloak, README | ✅ |
+
+Later: SMART on FHIR app launch and protection at the FHIR server itself; roles
+`patient` (with P1) and `researcher` (with the research modules).
 
 ---
 

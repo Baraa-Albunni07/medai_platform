@@ -55,11 +55,11 @@ Schritte:
        geöffnete Patienten, neue Bilder, Schnellaktionen
 3. [x] Druckansicht / PDF: Übersicht mit Medikationsplan
 4. [x] Tablet-tauglich: einklappbare Seitenleiste, getestet im iPad-Format
-5. [ ] Anmeldung (X1): Keycloak, Demo-Benutzer mit Rollen, Benutzer als Erfasser
+5. [x] Anmeldung (X1): Keycloak, Demo-Benutzer mit Rollen, Benutzer als Erfasser
    - [x] 5a Keycloak im docker compose (Realm, Rollen arzt/pflege, Demo-Benutzer)
    - [x] 5b Backend prüft Token und Rolle, Benutzer als Erfasser
-   - [ ] 5c Frontend: Anmeldung, Name/Rolle/Abmelden, Knöpfe je Rolle
-   - [ ] 5d Tests, CI mit Keycloak, README
+   - [x] 5c Frontend: Anmeldung, Name/Rolle/Abmelden, Knöpfe je Rolle
+   - [x] 5d Tests, CI mit Keycloak, README
 
 ## Abgeschlossen: F2 Bildarchiv
 Ziel: Medizinische Bilder (DICOM) speichern und im Browser ansehen, verknüpft
