@@ -3,7 +3,7 @@ import { SearchIcon } from "@/components/icons";
 /** Global header: quick patient search (plain GET form, works without JS). */
 export function Topbar() {
   return (
-    <header className="border-line bg-surface flex h-12 shrink-0 items-center gap-4 border-b px-4">
+    <header id="app-topbar" className="border-line bg-surface flex h-12 shrink-0 items-center gap-4 border-b px-4">
       <form action="/patients" role="search" className="relative w-full max-w-sm">
         <label htmlFor="global-search" className="sr-only">
           Patient suchen

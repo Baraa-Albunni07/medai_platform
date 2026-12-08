@@ -139,3 +139,55 @@ body {
   background: var(--surface-2);
 }
 }
+
+/* Printing: only the content. The app shell (fixed height, scrolling main)
+   would otherwise print just the first screen, and navigation is useless on
+   paper. Elements marked print:hidden disappear as well. */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000;
+    font-size: 11px;
+  }
+  body > aside,
+  #app-topbar {
+    display: none !important;
+  }
+  #main {
+    overflow: visible !important;
+  }
+  .kis-table th {
+    position: static;
+  }
+  /* Scroll boxes (e.g. the lab report) must print in full, not cut off. */
+  .overflow-auto,
+  .overflow-y-auto,
+  .overflow-x-auto,
+  [class*="max-h-"] {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  /* Controls have no use on paper. Selection buttons (aria-pressed), such as
+     lab parameter names, carry content and stay. */
+  button:not([aria-pressed]),
+  [role="radiogroup"],
+  a[href*="/document/"] {
+    display: none !important;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  /* The printable summary has its own identity header. */
+  body:has([data-print-summary]) .patient-print-header {
+    display: none !important;
+  }
+}

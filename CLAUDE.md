@@ -53,7 +53,7 @@ Schritte:
 1. [x] Bessere Suche: Name, Geburtsdatum (TT.MM.JJJJ) oder Patientennummer
 2. [x] Startseite / Arbeitsplatz: Kennzahlen, offene Besuche, zuletzt
        geöffnete Patienten, neue Bilder, Schnellaktionen
-3. [ ] Druckansicht / PDF: Übersicht mit Medikationsplan
+3. [x] Druckansicht / PDF: Übersicht mit Medikationsplan
 4. [ ] Tablet-tauglich: einklappbare Seitenleiste, getestet im iPad-Format
 5. [ ] Anmeldung (X1): Keycloak, Demo-Benutzer mit Rollen, Benutzer als Erfasser
 

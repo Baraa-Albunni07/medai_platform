@@ -18,6 +18,7 @@ research) docking onto shared patient data via **FHIR R4**.
 
 ![Start page: key figures, open visits, recently opened records, latest imaging](docs/screenshots/start-page.png)
 ![Imaging archive: all examinations with patient and viewer link](docs/screenshots/imaging-archive.png)
+![Print preview of the patient summary](docs/screenshots/print-preview.png)
 ![Imaging tab with a viewer link](docs/screenshots/patient-imaging.png)
 ![Brain MRI (FLAIR) in the OHIF viewer](docs/screenshots/viewer-mri.png)
 ![Documentation menu in the patient banner](docs/screenshots/document-menu.png)
@@ -256,6 +257,13 @@ licensed terminology mapping.
   (SNOMED CT, RxNorm, LOINC); free text is allowed where it makes sense.
   Validation errors appear in German at the field; numbers accept a decimal
   comma; times are entered and shown in German local time.
+- **Printing / PDF:** *Drucken* in the banner opens a one-page patient summary
+  (identity, allergies, active diagnoses, medication plan, latest vital signs
+  and labs, date and author). Every page can be printed: navigation and
+  buttons are left out, scroll boxes print in full, and every printed page
+  carries the patient's name, date of birth and PID plus "Seite X von Y"
+  (CSS page margin boxes). "Save as PDF" in the browser's print dialog
+  produces the PDF.
 - **Status actions** in the tables: resolve a diagnosis, stop a drug, discharge
   a visit, complete a plan, or mark any entry as entered in error (with
   confirmation). Nothing is deleted.
@@ -281,7 +289,7 @@ Set `BACKEND_URL` to point at a different backend.
 | Where | What | Command |
 | ----- | ---- | ------- |
 | Backend | ruff lint/format, 70 pytest tests against a mocked FHIR server | `cd backend && uv run python -m pytest` |
-| Frontend | ESLint, TypeScript, 39 Vitest unit tests, production build | `cd frontend && npm test` |
+| Frontend | ESLint, TypeScript, 41 Vitest unit tests, production build | `cd frontend && npm test` |
 | End-to-end | Full stack in Docker, 10 Synthea patients imported, every endpoint and record view checked; then a patient is created and documented in every area ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
 
 [GitHub Actions](.github/workflows/ci.yml) runs all three on every push and pull request.

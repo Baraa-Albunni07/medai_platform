@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { AlertIcon } from "@/components/icons";
+import { AlertIcon, PrinterIcon } from "@/components/icons";
 import { DocumentMenu } from "@/components/patient/DocumentMenu";
 import { PatientTabs } from "@/components/patient/PatientTabs";
 import { RememberPatient } from "@/components/patient/RememberPatient";
 import { getAllergies, getConditions, getEncounters, getPatient, NotFoundError } from "@/lib/api";
 import { formatDate, formatPatientName, shortId, withoutSemanticTag } from "@/lib/format";
 import { isNonDisease } from "@/lib/grouping";
+import { printPageMargins } from "@/lib/print";
 import { genderLabel } from "@/lib/labels";
 
 /**
@@ -46,7 +47,19 @@ export async function PatientBanner({ patientId }: { patientId: string }) {
   ].filter(Boolean);
 
   return (
-    <div className="border-line bg-surface sticky top-0 z-10 border-b shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+    <>
+    {/* Every printed page names the patient and its page number (CSS page
+        margin boxes, repeated by the browser on each page). */}
+    <style>{printPageMargins(`${name} · geb. ${formatDate(patient.birth_date)} · PID ${shortId(patient.mrn ?? patient.id)}`)}</style>
+    {/* Printed pages must always identify the patient (the banner is screen-only). */}
+    <div className="patient-print-header mb-3 hidden border-b-2 border-black pb-1 text-[12px] print:block">
+      <strong className="text-[14px]">{name}</strong> · geb. {formatDate(patient.birth_date)} ·{" "}
+      {genderLabel(patient.gender)} · PID {shortId(patient.mrn ?? patient.id)}
+      {activeAllergies.length > 0 && (
+        <> · ⚠ Allergien: {activeAllergies.map((a) => withoutSemanticTag(a.display)).join(", ")}</>
+      )}
+    </div>
+    <div className="border-line bg-surface sticky top-0 z-10 border-b shadow-[0_1px_2px_rgba(0,0,0,0.04)] print:hidden">
       <title>{`${name} · MedAI`}</title>
       <RememberPatient patient={{ id: patientId, name, birthDate: patient.birth_date, gender: patient.gender }} />
       <div className="flex flex-wrap items-start gap-x-6 gap-y-2 px-4 pb-2 pt-3">
@@ -70,6 +83,13 @@ export async function PatientBanner({ patientId }: { patientId: string }) {
           <dd className="tabular">{encounters.length}</dd>
         </dl>
         <div className="flex items-center gap-2">
+          <Link
+            href={`/patients/${patientId}/print`}
+            className="border-line-strong text-ink-2 hover:bg-surface-2 flex items-center gap-1.5 rounded-md border px-3 py-1.5"
+          >
+            <PrinterIcon className="size-4" />
+            Drucken
+          </Link>
           <Link
             href={`/patients/${patientId}/edit`}
             className="border-line-strong text-ink-2 hover:bg-surface-2 rounded-md border px-3 py-1.5"
@@ -102,6 +122,7 @@ export async function PatientBanner({ patientId }: { patientId: string }) {
 
       <PatientTabs patientId={patientId} />
     </div>
+    </>
   );
 }
 

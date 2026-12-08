@@ -10,7 +10,7 @@ export default function PatientLayout({ children, params }: LayoutProps<"/patien
       <Suspense fallback={<PatientBannerSkeleton />}>
         <Banner params={params} />
       </Suspense>
-      <div className="p-4">{children}</div>
+      <div className="p-4 print:p-0">{children}</div>
     </>
   );
 }

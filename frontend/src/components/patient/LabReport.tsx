@@ -106,7 +106,7 @@ export function LabReport({ labs, patientId }: { labs: ObservationSeries[]; pati
                     {formatDate(day)}
                   </th>
                 ))}
-                <th>Verlauf</th>
+                <th className="print:hidden">Verlauf</th>
               </tr>
             </thead>
             <tbody>
@@ -173,7 +173,7 @@ function GroupRows({
                 </td>
               );
             })}
-            <td>
+            <td className="print:hidden">
               <Sparkline values={s.values} />
             </td>
           </tr>
