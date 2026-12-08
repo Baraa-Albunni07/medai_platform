@@ -17,8 +17,9 @@ class Settings:
     provider: Provider
     ollama_url: str
     model: str
-    #: A local model on a laptop GPU may need a while for long reports.
-    model_timeout_s: float = 180.0
+    #: The first request after a while loads the model into the GPU, which can
+    #: take several minutes on a laptop with little free memory.
+    model_timeout_s: float = 600.0
 
 
 def get_settings() -> Settings:
@@ -30,5 +31,5 @@ def get_settings() -> Settings:
         provider=provider,  # type: ignore[arg-type]
         ollama_url=os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/"),
         model=os.environ.get("P1_MODEL", "medgemma:4b"),
-        model_timeout_s=float(os.environ.get("P1_MODEL_TIMEOUT_S", "180")),
+        model_timeout_s=float(os.environ.get("P1_MODEL_TIMEOUT_S", "600")),
     )

@@ -164,9 +164,13 @@ browser ──> viewer (OHIF + nginx, :3001) ──read-only DICOMweb──> Ort
 [modules/p1-report-explainer](modules/p1-report-explainer) turns laboratory
 reports into plain language for patients, with **MedGemma 4B running locally**
 via Ollama on the NVIDIA GPU, so no data leaves the machine. It reads only
-through the FHIR API. So far it produces a first draft per report; guardrails,
-the stored result with provenance, the doctor's release and the UI follow
-(see the [roadmap](docs/ROADMAP.md)).
+through the FHIR API. **Facts come from code, words from the model:** values,
+reference ranges and the flag (low / normal / high) are computed by the module;
+the model only phrases them as sentences that cite the values they are about,
+and every sentence is checked (no invented numbers, no wrong flags, no
+diagnosis, no advice). The stored result with provenance, the doctor's release
+and the UI follow (see the [roadmap](docs/ROADMAP.md) and the
+[module README](modules/p1-report-explainer/README.md)).
 
 ```bash
 docker compose --profile ai up -d                  # adds Ollama (needs an NVIDIA GPU)
@@ -420,6 +424,8 @@ Set `BACKEND_URL` to point at a different backend.
 | Synthetic patients | [Synthea](https://github.com/synthetichealth/synthea) | Apache License 2.0 |
 | Code catalogs (SNOMED CT, LOINC, RxNorm codes as used by Synthea) | [backend/app/catalogs/](backend/app/catalogs/) | Terminology licenses apply, see below |
 | Brain MRI, 10 examinations (UPENN-GBM collection, [The Cancer Imaging Archive](https://www.cancerimagingarchive.net/)) | [doi:10.7937/TCIA.709X-DN49](https://doi.org/10.7937/TCIA.709X-DN49) | Creative Commons Attribution 4.0 (CC BY 4.0) |
+| Laboratory reference ranges used by P1 (adult, conventional units; chosen within the ranges listed there; demo values, not for clinical use) | Wikipedia, [Reference ranges for blood tests](https://en.wikipedia.org/w/index.php?title=Reference_ranges_for_blood_tests&oldid=1374126566) (fixed revision), in [modules/p1-report-explainer/app/data/reference_ranges.json](modules/p1-report-explainer/app/data/reference_ranges.json) | CC BY-SA 4.0 |
+| Language model MedGemma 4B (downloaded by each user, not part of this repository) | [Google Health AI Developer Foundations](https://developers.google.com/health-ai-developer-foundations/medgemma) | [HAI-DEF Terms of Use](https://developers.google.com/health-ai-developer-foundations/terms) |
 
 The code catalogs contain only the codes and display texts that occur in the
 Synthea data. This material contains content from LOINC® (http://loinc.org),

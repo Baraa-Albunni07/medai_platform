@@ -58,7 +58,7 @@ Schritte:
 1. [x] Befunde in der Akte: /patients/{id}/reports, Reiter "Befunde"
 2. [x] Modul-Gerüst: modules/p1-report-explainer (FastAPI, Docker), Ollama +
        MedGemma, austauschbares Modell (Fake für Tests)
-3. [ ] Fakten und Leitplanken: Referenzbereiche mit Quelle, Prompt, JSON-Antwort,
+3. [x] Fakten und Leitplanken: Referenzbereiche mit Quelle, Prompt, JSON-Antwort,
        Prüfregeln (Quellen, Zahlen, keine Diagnosen/Medikamente)
 4. [ ] Zurückschreiben: DocumentReference (vorläufig) + Provenance;
        Freigeben/Verwerfen nur durch Arzt

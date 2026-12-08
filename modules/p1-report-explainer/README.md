@@ -1,9 +1,10 @@
 # P1 Report explainer
 
 Module of the MedAI platform that explains laboratory reports to patients in
-plain language. Work in progress (roadmap P1, step 2 of 6): the module reads a
-report through FHIR and asks the language model for a first draft. Guardrails,
-the stored result (`DocumentReference` + `Provenance`) and the UI follow.
+plain language. Work in progress (roadmap P1, step 3 of 6): the module reads a
+report through FHIR and returns a checked explanation, every sentence linked to
+the values it is about. The stored result (`DocumentReference` +
+`Provenance`), the doctor's release and the UI follow.
 
 > Research prototype with synthetic data. Not a medical device, not for
 > diagnosis or treatment. Every explanation is a draft until a doctor
@@ -12,10 +13,51 @@ the stored result (`DocumentReference` + `Provenance`) and the UI follow.
 ## How it works
 
 ```
-backend ──POST /v1/drafts──> p1-explainer ──FHIR read──> DiagnosticReport + Observations
-                                   │
-                                   └──> language model (Ollama, local GPU)
+backend ──POST /v1/explanations──> p1-explainer ──FHIR read──> DiagnosticReport, Observations, Patient
+                                         │
+              1. facts by code ──────────┤  values, units, reference range, flag (low/normal/high)
+              2. model phrases ──────────┤  JSON sentences, each citing fact ids (F1, F2, ...)
+              3. checks ─────────────────┤  sources, numbers, flags, no diagnosis, no advice
+              4. code adds ──────────────┘  opening sentence + "talk to your doctor" sentence
 ```
+
+**Facts from code, words from the model.** The model never decides whether a
+value is normal. [app/facts.py](app/facts.py) computes the flag from a
+reference table with its source ([app/data/reference_ranges.json](app/data/reference_ranges.json):
+adult ranges chosen within those listed by Wikipedia's *Reference ranges for
+blood tests*, fixed revision, CC BY-SA; sex-specific where needed; lipid
+limits are common targets). Values without a range, or in a different unit,
+get no flag, and the model must not judge them.
+
+**Every sentence is checked** ([app/validate.py](app/validate.py)):
+
+| Rule | Example that is rejected |
+| ---- | ------------------------ |
+| cites at least one fact, only facts of this report | a sentence without `sources` |
+| every number is a value or range limit of a cited fact | "Ihr Blutzucker liegt bei 95 mg/dL" (it is 73,14) |
+| "normal" / "erhöht" / "erniedrigt" / "außerhalb" match the computed flag | "Der RDW-Wert liegt im Referenzbereich" (no range) |
+| no diagnosis, disease or cause | "Das deutet auf eine Nierenerkrankung hin" |
+| no advice on medication, treatment or diet | "Vermeiden Sie kaliumreiche Lebensmittel" |
+
+If anything fails, the model gets one more attempt with the list of problems.
+Sentences that still fail are removed and reported in `removed`; the whole
+explanation is rejected (HTTP 422) if a value outside its range would go
+unexplained. The opening sentence and the closing *"Bitte besprechen Sie
+diesen Befund mit Ihrer Ärztin oder Ihrem Arzt …"* come from code, so they are
+always there.
+
+Example (MedGemma 4B, synthetic patient, basic metabolic panel):
+
+> Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 22.08.2026 in einfacher Sprache.
+> Ihr Blutzucker liegt mit 73,14 mg/dL im Referenzbereich von 70 bis 100 mg/dL. *[F1]*
+> … *(six more values in range)*
+> Ihr Bikarbonat liegt mit 21,27 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L. *[F8]*
+> Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen.
+
+Known limits of the 4B model so far: a monotonous style, little explanation of
+what a value means, and occasional grammar mistakes ("Ihr Rote
+Blutkörperchen"); the checks catch wrong statements, not style. Step 6
+measures this on about 30 reports.
 
 - **Only FHIR:** the module reads the report and its results through the FHIR
   API; it has no database and no access to other components.
@@ -37,7 +79,8 @@ docker compose --profile ai run --rm ollama-pull   # once: download medgemma:4b 
 Without a GPU, set `P1_PROVIDER=fake` in `.env`.
 
 On a laptop RTX 5070 (8 GB) MedGemma 4B runs fully on the GPU: a draft for an
-8-value panel takes about 2 seconds once the model is loaded (~34 tokens/s).
+8-value panel takes 3-12 seconds once the model is loaded (~34 tokens/s), a
+retry about twice that.
 The first request after a start loads the model into the GPU and takes 1-2
 minutes; Ollama keeps it loaded for 30 minutes. The Docker VM needs about
 3 GB of free memory for loading; with the whole platform running on a 16 GB

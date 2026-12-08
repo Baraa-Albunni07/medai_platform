@@ -38,6 +38,9 @@ class FhirClient:
             raise FhirError(f"FHIR {response.status_code} for {url}")
         return response.json()
 
+    async def read(self, resource_type: str, resource_id: str) -> Resource:
+        return await self._get(f"{self._base}/{resource_type}/{resource_id}")
+
     async def report_with_results(self, report_id: str) -> tuple[Resource, list[Resource]]:
         """A DiagnosticReport and its result Observations, in the report's order."""
         bundle = await self._get(

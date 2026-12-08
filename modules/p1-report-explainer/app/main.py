@@ -1,9 +1,9 @@
 """P1 report explainer: plain-language explanations of laboratory reports.
 
 A module of the MedAI platform. It reads the report from the FHIR server,
-asks a language model to phrase it for patients, and (from step 4 on)
-writes the result back to FHIR. It has no database and no access to any
-other component's internals.
+lets a language model phrase it for patients under strict checks
+(app.explain), and (from step 4 on) writes the result back to FHIR. It has
+no database and no access to any other component's internals.
 
 The API is meant for the platform backend inside the Docker network (the
 backend checks who may ask); it is not published to the outside.
@@ -21,34 +21,56 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
-from app.facts import ReportFacts, report_facts
+from app.explain import ExplanationRejectedError, explain
+from app.facts import FLAG_TEXT, ReportFacts, Sex, reference_table, report_facts
 from app.fhir import FhirClient, FhirError, NotFoundError
 from app.llm import FakeModel, Model, ModelUnavailableError, OllamaModel
 
 FhirId = Annotated[str, Field(pattern=r"^[A-Za-z0-9\-.]{1,64}$")]
 
 
-class DraftRequest(BaseModel):
+class ExplanationRequest(BaseModel):
     patient_id: FhirId
     report_id: FhirId
     language: Literal["de"] = "de"
 
 
 class FactOut(BaseModel):
+    id: str
     source: str
     loinc: str | None
     name: str
-    value: float | None
-    value_text: str | None
-    unit: str | None
+    value: str
+    reference_range: str | None
+    flag: Literal["low", "normal", "high", "none"]
+    flag_text: str
 
 
-class DraftResponse(BaseModel):
+class SentenceOut(BaseModel):
+    text: str
+    #: Fact ids (F1, ...) the sentence is about; empty for system sentences
+    facts: list[str]
+    #: The FHIR resources behind those facts
+    sources: list[str]
+    origin: Literal["model", "system"]
+
+
+class RemovedOut(BaseModel):
+    text: str
+    problems: list[str]
+
+
+class ExplanationResponse(BaseModel):
     report: str
+    patient: str
+    language: str
     model: str
     model_version: str
+    reference_source: str
     facts: list[FactOut]
-    text: str
+    sentences: list[SentenceOut]
+    attempts: int
+    removed: list[RemovedOut]
 
 
 def build_model(settings: Settings, http: httpx.AsyncClient) -> Model:
@@ -80,6 +102,16 @@ def create_app(settings: Settings | None = None, model: Model | None = None) -> 
             status_code=503, content={"detail": f"Sprachmodell nicht verfügbar: {err}"}
         )
 
+    @app.exception_handler(ExplanationRejectedError)
+    async def rejected(_: Request, err: ExplanationRejectedError) -> JSONResponse:
+        return JSONResponse(
+            status_code=422,
+            content={
+                "detail": "Die Erklärung hat die Prüfung nicht bestanden und wurde verworfen.",
+                "problems": err.problems,
+            },
+        )
+
     @app.exception_handler(FhirError)
     async def fhir_error(_: Request, __: FhirError) -> JSONResponse:
         return JSONResponse(status_code=502, content={"detail": "FHIR server error"})
@@ -91,34 +123,61 @@ def create_app(settings: Settings | None = None, model: Model | None = None) -> 
         fhir_up = await request.app.state.fhir.ping()
         try:
             info = await request.app.state.model.info()
-            model = {"status": "ready", "name": info.name, "version": info.version}
+            model_status = {"status": "ready", "name": info.name, "version": info.version}
         except ModelUnavailableError as err:
-            model = {"status": "unavailable", "detail": str(err)}
+            model_status = {"status": "unavailable", "detail": str(err)}
         return JSONResponse(
             status_code=200 if fhir_up else 503,
-            content={"fhir": "up" if fhir_up else "down", "model": model},
+            content={"fhir": "up" if fhir_up else "down", "model": model_status},
         )
 
-    @app.post("/v1/drafts", response_model=DraftResponse)
-    async def draft(request: Request, body: DraftRequest) -> DraftResponse:
-        """A first plain-language draft for one laboratory report (no
-        guardrails yet, nothing stored)."""
-        facts = await load_facts(request.app.state.fhir, body.patient_id, body.report_id)
-        model: Model = request.app.state.model
-        info = await model.info()
-        text = await model.generate(DRAFT_SYSTEM, draft_prompt(facts))
-        return DraftResponse(
+    @app.post("/v1/explanations", response_model=ExplanationResponse)
+    async def create_explanation(request: Request, body: ExplanationRequest) -> ExplanationResponse:
+        """A checked plain-language explanation of one laboratory report
+        (not stored yet). 422 if it fails the checks, 503 without a model."""
+        facts, panel = await load_facts(request.app.state.fhir, body.patient_id, body.report_id)
+        result = await explain(request.app.state.model, facts, panel)
+        by_id = facts.by_id()
+        return ExplanationResponse(
             report=facts.report,
-            model=info.name,
-            model_version=info.version,
-            facts=[FactOut(**fact.__dict__) for fact in facts.facts],
-            text=text.strip(),
+            patient=facts.patient,
+            language=body.language,
+            model=result.model.name,
+            model_version=result.model.version,
+            reference_source=reference_table()["source"]["url"],
+            facts=[
+                FactOut(
+                    id=f.id,
+                    source=f.source,
+                    loinc=f.loinc,
+                    name=f.name,
+                    value=f.shown_value,
+                    reference_range=f.range_text,
+                    flag=f.flag,
+                    flag_text=FLAG_TEXT[f.flag],
+                )
+                for f in facts.facts
+            ],
+            sentences=[
+                SentenceOut(
+                    text=s.text,
+                    facts=s.sources,
+                    sources=[by_id[fid].source for fid in s.sources],
+                    origin=s.origin,  # type: ignore[arg-type]
+                )
+                for s in result.sentences
+            ],
+            attempts=result.attempts,
+            removed=[RemovedOut(text=r.text, problems=r.problems) for r in result.removed],
         )
 
     return app
 
 
-async def load_facts(fhir: FhirClient, patient_id: str, report_id: str) -> ReportFacts:
+async def load_facts(
+    fhir: FhirClient, patient_id: str, report_id: str
+) -> tuple[ReportFacts, str | None]:
+    """The report's facts and its panel code; 404 for another patient's report."""
     try:
         report, results = await fhir.report_with_results(report_id)
     except NotFoundError as err:
@@ -126,27 +185,11 @@ async def load_facts(fhir: FhirClient, patient_id: str, report_id: str) -> Repor
     if (report.get("subject") or {}).get("reference") != f"Patient/{patient_id}":
         # Same answer as for a missing report: reveal nothing about other patients.
         raise HTTPException(404, "Befund nicht gefunden")
-    return report_facts(report, results)
-
-
-DRAFT_SYSTEM = (
-    "Du erklärst Laborbefunde für Patientinnen und Patienten in einfacher deutscher "
-    "Sprache, kurze Sätze, ohne Fachbegriffe. Du stellst keine Diagnosen und gibst "
-    "keine Behandlungs- oder Medikamentenempfehlungen."
-)
-
-
-def draft_prompt(facts: ReportFacts) -> str:
-    lines = [f"Befund: {facts.title}"]
-    for fact in facts.facts:
-        value = (
-            f"{fact.value:g} {fact.unit or ''}".strip()
-            if fact.value is not None
-            else (fact.value_text or "kein Wert")
-        )
-        lines.append(f"- {fact.name}: {value}")
-    lines.append("Erkläre in 3 bis 5 Sätzen, was in diesem Befund gemessen wurde.")
-    return "\n".join(lines)
+    patient = await fhir.read("Patient", patient_id)
+    gender = patient.get("gender")
+    sex: Sex = gender if gender in ("male", "female") else None
+    panel = (((report.get("code") or {}).get("coding") or [{}])[0]).get("code")
+    return report_facts(report, results, sex), panel
 
 
 app = create_app()

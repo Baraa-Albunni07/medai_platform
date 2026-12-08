@@ -1,0 +1,253 @@
+{
+  "source": {
+    "title": "Reference ranges for blood tests (Wikipedia, CC BY-SA 4.0)",
+    "url": "https://en.wikipedia.org/w/index.php?title=Reference_ranges_for_blood_tests&oldid=1374126566",
+    "note": "Adult ranges in conventional units, chosen within the ranges listed on that page (which collects several published sources). Every laboratory uses its own reference ranges; these are demo values for synthetic data, not for clinical use. Lipid limits are commonly used targets. Codes without a range (e.g. eGFR, implausible Synthea values) get no flag."
+  },
+  "tests": {
+    "2339-0": {
+      "name": "Blutzucker (Glukose)",
+      "unit": "mg/dL",
+      "low": 70,
+      "high": 100,
+      "note": "gilt nüchtern"
+    },
+    "6299-2": {
+      "name": "Harnstoff-Stickstoff",
+      "unit": "mg/dL",
+      "low": 7,
+      "high": 21
+    },
+    "38483-4": {
+      "name": "Kreatinin",
+      "unit": "mg/dL",
+      "male": [
+        0.7,
+        1.3
+      ],
+      "female": [
+        0.6,
+        1.1
+      ]
+    },
+    "49765-1": {
+      "name": "Calcium",
+      "unit": "mg/dL",
+      "low": 8.5,
+      "high": 10.2
+    },
+    "2947-0": {
+      "name": "Natrium",
+      "unit": "mmol/L",
+      "low": 135,
+      "high": 145
+    },
+    "6298-4": {
+      "name": "Kalium",
+      "unit": "mmol/L",
+      "low": 3.5,
+      "high": 5.1
+    },
+    "2069-3": {
+      "name": "Chlorid",
+      "unit": "mmol/L",
+      "low": 98,
+      "high": 106
+    },
+    "20565-8": {
+      "name": "Bikarbonat (CO₂ gesamt)",
+      "unit": "mmol/L",
+      "low": 23,
+      "high": 30
+    },
+    "1751-7": {
+      "name": "Albumin",
+      "unit": "g/dL",
+      "low": 3.5,
+      "high": 5.5
+    },
+    "2885-2": {
+      "name": "Gesamteiweiß",
+      "unit": "g/dL",
+      "low": 6.0,
+      "high": 8.4
+    },
+    "1975-2": {
+      "name": "Bilirubin gesamt",
+      "unit": "mg/dL",
+      "low": 0.1,
+      "high": 1.2
+    },
+    "6768-6": {
+      "name": "Alkalische Phosphatase",
+      "unit": "U/L",
+      "male": [
+        53,
+        128
+      ],
+      "female": [
+        42,
+        98
+      ]
+    },
+    "1742-6": {
+      "name": "ALT (GPT, Leberwert)",
+      "unit": "U/L",
+      "low": 7,
+      "high": 56
+    },
+    "1920-8": {
+      "name": "AST (GOT, Leberwert)",
+      "unit": "U/L",
+      "male": [
+        8,
+        40
+      ],
+      "female": [
+        6,
+        34
+      ]
+    },
+    "718-7": {
+      "name": "Hämoglobin (roter Blutfarbstoff)",
+      "unit": "g/dL",
+      "male": [
+        13.5,
+        17.5
+      ],
+      "female": [
+        12.0,
+        16.0
+      ]
+    },
+    "4544-3": {
+      "name": "Hämatokrit",
+      "unit": "%",
+      "male": [
+        41,
+        53
+      ],
+      "female": [
+        36,
+        46
+      ]
+    },
+    "20570-8": {
+      "name": "Hämatokrit",
+      "unit": "%",
+      "male": [
+        41,
+        53
+      ],
+      "female": [
+        36,
+        46
+      ]
+    },
+    "789-8": {
+      "name": "Rote Blutkörperchen (Erythrozyten)",
+      "unit": "10*6/uL",
+      "male": [
+        4.3,
+        5.9
+      ],
+      "female": [
+        3.9,
+        5.5
+      ]
+    },
+    "6690-2": {
+      "name": "Weiße Blutkörperchen (Leukozyten)",
+      "unit": "10*3/uL",
+      "low": 4.5,
+      "high": 11.0
+    },
+    "777-3": {
+      "name": "Blutplättchen (Thrombozyten)",
+      "unit": "10*3/uL",
+      "low": 150,
+      "high": 450
+    },
+    "787-2": {
+      "name": "MCV (Größe der roten Blutkörperchen)",
+      "unit": "fL",
+      "low": 80,
+      "high": 100
+    },
+    "785-6": {
+      "name": "MCH (Farbstoff je rotem Blutkörperchen)",
+      "unit": "pg",
+      "low": 27,
+      "high": 33
+    },
+    "786-4": {
+      "name": "MCHC (Farbstoffkonzentration)",
+      "unit": "g/dL",
+      "low": 32,
+      "high": 36
+    },
+    "32623-1": {
+      "name": "MPV (Größe der Blutplättchen)",
+      "unit": "fL",
+      "low": 7.5,
+      "high": 11.5
+    },
+    "788-0": {
+      "name": "RDW (Größenverteilung der roten Blutkörperchen)",
+      "unit": "fL"
+    },
+    "32207-3": {
+      "name": "Verteilungsbreite der Blutplättchen",
+      "unit": "fL"
+    },
+    "10834-0": {
+      "name": "Globulin",
+      "unit": "g/L"
+    },
+    "33914-3": {
+      "name": "Nierenfiltrationsrate (eGFR)",
+      "unit": "mL/min"
+    },
+    "2093-3": {
+      "name": "Gesamtcholesterin",
+      "unit": "mg/dL",
+      "high": 200,
+      "note": "üblicher Zielwert"
+    },
+    "18262-6": {
+      "name": "LDL-Cholesterin",
+      "unit": "mg/dL",
+      "high": 130,
+      "note": "üblicher Zielwert"
+    },
+    "2085-9": {
+      "name": "HDL-Cholesterin",
+      "unit": "mg/dL",
+      "male": [
+        40,
+        null
+      ],
+      "female": [
+        50,
+        null
+      ],
+      "note": "üblicher Zielwert"
+    },
+    "2571-8": {
+      "name": "Triglyceride (Blutfette)",
+      "unit": "mg/dL",
+      "high": 150,
+      "note": "üblicher Zielwert"
+    }
+  },
+  "panels": {
+    "51990-0": "Elektrolyte, Niere, Blutzucker",
+    "24323-8": "Erweitertes Stoffwechselprofil (mit Leberwerten)",
+    "58410-2": "Kleines Blutbild",
+    "57023-4": "Differentialblutbild",
+    "57698-3": "Blutfette (Lipidprofil)",
+    "75689-0": "Eisenstatus",
+    "34528-0": "Blutgerinnung",
+    "24357-6": "Urinstatus"
+  }
+}
