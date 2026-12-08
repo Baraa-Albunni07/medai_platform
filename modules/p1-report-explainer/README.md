@@ -48,6 +48,32 @@ unexplained. The opening sentence and the closing *"Bitte besprechen Sie
 diesen Befund mit Ihrer Ärztin oder Ihrem Arzt …"* come from code, so they are
 always there.
 
+**Languages: German, English, Turkish, Arabic, Ukrainian.** The explanation
+is always written and checked in German first. For another language the model
+translates the checked sentences one by one as plain text (a 4B model handles
+one short sentence far better than a JSON document: asked for JSON, it
+returned German instead of Arabic), and every translation is checked again
+([app/translate.py](app/translate.py), word lists per language in
+[app/languages.py](app/languages.py)):
+
+- no new numbers, and the patient's measured value must still be there (a
+  range limit may be dropped: less information, not wrong information);
+- the words for within / above / below must match the computed flags
+  ("the normal range" and limits such as "under 200" or "вище 50" describe
+  the range and are not read as a judgement);
+- no advice or diagnosis words; digits 0-9 only; the target script; not left
+  in German.
+
+A failing sentence gets one more attempt; then it is left out, and the
+translation is rejected if a value outside its range would go unexplained.
+Opening and closing sentences and the handout's headings are fixed texts per
+language, written by the developer (not certified translations). The record
+shows every translated sentence with its checked German original, and states
+that only someone who reads the language can judge the wording: the checks
+catch wrong numbers and wrong flags, **not** a wrong word for a substance
+(seen in testing: Arabic "urea in urine" for urea in blood, "creatine" for
+creatinine).
+
 **Stored in FHIR** ([app/writeback.py](app/writeback.py)), in one transaction:
 
 | Resource | Content |

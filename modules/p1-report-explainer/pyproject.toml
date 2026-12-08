@@ -22,6 +22,7 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.ruff.lint.per-file-ignores]
 # The prompt and the test sentences are prose; wrapping them would change them.
 "app/prompt.py" = ["E501"]
+"app/languages.py" = ["E501"]
 "tests/*" = ["E501"]
 
 [dependency-groups]

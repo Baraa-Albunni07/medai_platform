@@ -250,7 +250,9 @@ export const getReports = (patientId: string) => get<Report[]>(`/patients/${id(p
 export type ExplanationFact = {
   id: string;
   source: string;
+  /** In the explanation's language; nameDe in German. */
   name: string;
+  name_de: string | null;
   value: string;
   reference_range: string | null;
   flag: "low" | "normal" | "high" | "none";
@@ -259,6 +261,8 @@ export type ExplanationFact = {
 
 export type ExplanationSentence = {
   text: string;
+  /** The checked German sentence it was translated from. */
+  text_de: string | null;
   /** Fact ids (F1, ...) the sentence relies on; empty for the fixed sentences. */
   facts: string[];
   origin: "model" | "system";
@@ -277,6 +281,7 @@ export type Explanation = {
   released_by: string | null;
   released_at: string | null;
   language: string | null;
+  title_de: string | null;
   reference_source: string | null;
   facts: ExplanationFact[];
   sentences: ExplanationSentence[];

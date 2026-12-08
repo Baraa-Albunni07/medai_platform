@@ -12,10 +12,11 @@ from __future__ import annotations
 
 import asyncio
 from datetime import UTC, datetime
-from typing import Annotated
+from typing import Annotated, Literal
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Path, Request, status
+from pydantic import BaseModel
 
 from app import mappers
 from app.auth import User, may_write
@@ -30,6 +31,11 @@ DocId = Annotated[str, Path(pattern=r"^[A-Za-z0-9\-.]{1,64}$")]
 ExplanationWriter = Annotated[User, Depends(may_write("explanations"))]
 PROVENANCE_ROLE = "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
 DATA_OPERATION = "http://terminology.hl7.org/CodeSystem/v3-DataOperation"
+
+
+class ExplanationOrder(BaseModel):
+    #: Written and checked in German, then translated (P1 module)
+    language: Literal["de", "en", "tr", "ar", "uk"] = "de"
 
 
 def get_recorder(request: Request) -> Recorder:
@@ -69,8 +75,10 @@ async def create_explanation(
     user: ExplanationWriter,
     patient_id: PatientId,
     report_id: DocId,
+    body: ExplanationOrder | None = None,
 ) -> Explanation:
-    """Ask the P1 module for a checked explanation of a laboratory report.
+    """Ask the P1 module for a checked explanation of a laboratory report,
+    in German or translated into the patient's language.
     422 if the explanation fails the module's checks (nothing is stored),
     503 if the language model is not available."""
     requested_by = await recorder.ensure(fhir, user)
@@ -78,7 +86,12 @@ async def create_explanation(
     try:
         response = await request.app.state.p1_http.post(
             f"{settings.p1_url}/v1/explanations",
-            json={"patient_id": patient_id, "report_id": report_id, "requested_by": requested_by},
+            json={
+                "patient_id": patient_id,
+                "report_id": report_id,
+                "language": (body or ExplanationOrder()).language,
+                "requested_by": requested_by,
+            },
             timeout=settings.p1_timeout_s,
         )
     except httpx.RequestError as err:

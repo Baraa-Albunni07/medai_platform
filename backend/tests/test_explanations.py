@@ -88,8 +88,44 @@ def test_doctor_creates_an_explanation_via_the_module(client, fhir_mock):
     assert sent == {
         "patient_id": "p1",
         "report_id": "r1",
+        "language": "de",
         "requested_by": {"reference": "Practitioner/medai-user-dr.test", "display": "Dr. Test"},
     }
+
+
+def test_language_is_passed_to_the_module_and_unknown_ones_refused(client, fhir_mock):
+    mock_recorder(fhir_mock)
+    fhir_mock.get("/DocumentReference/d1").respond(json=document())
+    with respx.mock(base_url=P1) as p1:
+        call = p1.post("/v1/explanations").respond(json={"document": "DocumentReference/d1"})
+        assert (
+            client.post("/patients/p1/reports/r1/explanations", json={"language": "tr"}).status_code
+            == 201
+        )
+        assert json.loads(call.calls.last.request.content)["language"] == "tr"
+        assert (
+            client.post("/patients/p1/reports/r1/explanations", json={"language": "xx"}).status_code
+            == 422
+        )
+
+
+def test_translated_sentences_keep_the_german_original(client, fhir_mock):
+    fhir_mock.get("/Patient/p1").respond(json=patient("p1"))
+    structure = {**STRUCTURE, "language": "en", "title": "Blood fats", "title_de": "Blutfette",
+                 "sentences": [{"text": "Your potassium is above the range.", "text_de": "Ihr Kalium liegt oberhalb.",
+                                "facts": ["F1"], "origin": "model"}]}  # fmt: skip
+    doc = document()
+    doc["content"][1]["attachment"]["data"] = base64.b64encode(
+        json.dumps(structure).encode()
+    ).decode()
+    fhir_mock.get("/DocumentReference").respond(json=bundle(doc))
+    [explanation] = client.get("/patients/p1/explanations").json()
+    assert (explanation["language"], explanation["title"], explanation["title_de"]) == (
+        "en",
+        "Blood fats",
+        "Blutfette",
+    )
+    assert explanation["sentences"][0]["text_de"] == "Ihr Kalium liegt oberhalb."
 
 
 def test_nurse_may_not_create_or_release(anonymous_client, fhir_mock, make_token):

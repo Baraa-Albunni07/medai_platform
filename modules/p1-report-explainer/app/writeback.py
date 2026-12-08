@@ -2,7 +2,8 @@
 
 - DocumentReference: the explanation for the patient. docStatus
   "preliminary" until a doctor releases it (the platform backend does that).
-  Two attachments: the plain text, and the sentences with the facts and FHIR
+  Attachments: the plain text in the patient's language, for other languages
+  also the checked German original, and the sentences with the facts and FHIR
   resources they rely on (JSON), which the UI uses to show the evidence.
 - Device: the language model that wrote it (name and exact build).
 - Provenance: who and what produced it: the model as author, the doctor who
@@ -23,6 +24,7 @@ from datetime import UTC, datetime
 
 from app.explain import Explanation
 from app.facts import FLAG_TEXT, reference_table
+from app.translate import Translation
 
 CATEGORY = {
     "system": "urn:medai:document-category",
@@ -32,7 +34,8 @@ CATEGORY = {
 DOC_TYPE = {"system": "http://loinc.org", "code": "34895-3", "display": "Education note"}
 PROVENANCE_ROLE = "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
 DATA_OPERATION = "http://terminology.hl7.org/CodeSystem/v3-DataOperation"
-STRUCTURE_FORMAT = "application/vnd.medai.p1-explanation+json; version=1"
+STRUCTURE_FORMAT = "application/vnd.medai.p1-explanation+json; version=2"
+NEWLINE = chr(10)
 
 
 def iso(moment: datetime) -> str:
@@ -47,23 +50,31 @@ def _b64(text: str) -> str:
     return base64.b64encode(text.encode("utf-8")).decode("ascii")
 
 
-def structure(explanation: Explanation, language: str, requested_by: dict) -> dict:
-    """The sentences with their evidence, as stored in the second attachment."""
+def structure(
+    explanation: Explanation, translation: Translation, title_de: str, requested_by: dict
+) -> dict:
+    """The sentences with their evidence, as stored in the JSON attachment.
+    Sentences and names are in the explanation's language, with the checked
+    German original alongside."""
     by_id = explanation.facts.by_id()
     return {
-        "version": 1,
-        "language": language,
+        "version": 2,
+        "language": translation.language.code,
+        "title": translation.title,
+        "title_de": title_de,
         "report": explanation.facts.report,
         "model": {"name": explanation.model.name, "version": explanation.model.version},
         "reference_source": reference_table()["source"]["url"],
         "attempts": explanation.attempts,
+        "translation_attempts": translation.attempts,
         "requested_by": requested_by,
         "facts": [
             {
                 "id": f.id,
                 "source": f.source,
                 "loinc": f.loinc,
-                "name": f.name,
+                "name": translation.names.get(f.id, f.name),
+                "name_de": f.name,
                 "value": f.shown_value,
                 "reference_range": f.range_text,
                 "flag": f.flag,
@@ -74,13 +85,17 @@ def structure(explanation: Explanation, language: str, requested_by: dict) -> di
         "sentences": [
             {
                 "text": s.text,
+                "text_de": s.text_de,
                 "facts": s.sources,
                 "sources": [by_id[fid].source for fid in s.sources],
                 "origin": s.origin,
             }
-            for s in explanation.sentences
+            for s in translation.sentences
         ],
-        "removed": [{"text": r.text, "problems": r.problems} for r in explanation.removed],
+        "removed": [
+            {"text": r.text, "problems": r.problems}
+            for r in [*explanation.removed, *translation.removed]
+        ],
     }
 
 
@@ -100,11 +115,45 @@ def build_device(explanation: Explanation) -> dict:
 
 
 def build_document(
-    explanation: Explanation, title: str, language: str, requested_by: dict, now: datetime
+    explanation: Explanation,
+    translation: Translation,
+    title: str,
+    requested_by: dict,
+    now: datetime,
 ) -> dict:
-    text = "\n".join(s.text for s in explanation.sentences)
-    data = json.dumps(structure(explanation, language, requested_by), ensure_ascii=False)
+    language = translation.language.code
+    data = json.dumps(structure(explanation, translation, title, requested_by), ensure_ascii=False)
     device = explanation.model.name
+
+    def text_attachment(lang: str, lines: list[str], heading: str) -> dict:
+        return {
+            "attachment": {
+                "contentType": "text/plain; charset=utf-8",
+                "language": lang,
+                "data": _b64(NEWLINE.join(lines)),
+                "title": heading,
+                "creation": iso(now),
+            }
+        }
+
+    content = [
+        text_attachment(language, [s.text for s in translation.sentences], translation.title)
+    ]
+    if language != "de":
+        # The checked German original, for the doctor
+        german = [s.text_de for s in translation.sentences]
+        content.append(text_attachment("de", german, f"Erklärung: {title}"))
+    content.append(
+        {
+            "attachment": {
+                "contentType": STRUCTURE_FORMAT,
+                "language": language,
+                "data": _b64(data),
+                "title": "Sätze mit ihren Quellen",
+                "creation": iso(now),
+            }
+        }
+    )
     return {
         "resourceType": "DocumentReference",
         "status": "current",
@@ -116,26 +165,7 @@ def build_document(
         "author": [{"reference": f"Device/{device_id(device)}", "display": device}],
         "description": f"Erklärung für Patienten: {title}",
         "context": {"related": [{"reference": explanation.facts.report}]},
-        "content": [
-            {
-                "attachment": {
-                    "contentType": "text/plain; charset=utf-8",
-                    "language": language,
-                    "data": _b64(text),
-                    "title": f"Erklärung: {title}",
-                    "creation": iso(now),
-                }
-            },
-            {
-                "attachment": {
-                    "contentType": STRUCTURE_FORMAT,
-                    "language": language,
-                    "data": _b64(data),
-                    "title": "Sätze mit ihren Quellen",
-                    "creation": iso(now),
-                }
-            },
-        ],
+        "content": content,
     }
 
 
@@ -176,7 +206,11 @@ def build_provenance(
 
 
 def build_transaction(
-    explanation: Explanation, title: str, language: str, requested_by: dict, now: datetime
+    explanation: Explanation,
+    translation: Translation,
+    title: str,
+    requested_by: dict,
+    now: datetime,
 ) -> dict:
     """Device (create or update), DocumentReference and Provenance, atomically.
     The Provenance points at the new document through its temporary urn:uuid."""
@@ -189,7 +223,7 @@ def build_transaction(
             {"resource": device, "request": {"method": "PUT", "url": f"Device/{device['id']}"}},
             {
                 "fullUrl": doc_url,
-                "resource": build_document(explanation, title, language, requested_by, now),
+                "resource": build_document(explanation, translation, title, requested_by, now),
                 "request": {"method": "POST", "url": "DocumentReference"},
             },
             {

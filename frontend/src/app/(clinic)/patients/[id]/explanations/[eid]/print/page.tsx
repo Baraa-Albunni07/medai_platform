@@ -7,16 +7,10 @@ import { PrintButton } from "@/components/PrintButton";
 import { RecordSkeleton } from "@/components/patient/RecordSkeleton";
 import { getExplanations, getPatient } from "@/lib/api";
 import { formatDate, formatDateTime, formatPatientName } from "@/lib/format";
+import { languageOf, localizedRange } from "@/lib/languages";
 import { orNotFound } from "@/lib/load";
 
 export const metadata: Metadata = { title: "Erklärung für Patienten" };
-
-const FLAG_PLAIN = {
-  high: "höher als der Referenzbereich",
-  low: "niedriger als der Referenzbereich",
-  normal: "im Referenzbereich",
-  none: "keine Bewertung",
-} as const;
 
 export default function ExplanationPrintPage({ params }: PageProps<"/patients/[id]/explanations/[eid]/print">) {
   return (
@@ -27,9 +21,10 @@ export default function ExplanationPrintPage({ params }: PageProps<"/patients/[i
 }
 
 /**
- * Handout for the patient: only a released explanation, in plain language,
- * with the values it is about and who checked it. No clinical jargon, no
- * internal ids.
+ * Handout for the patient, in the explanation's language: only a released
+ * explanation, in plain language, with the values it is about and who checked
+ * it. No clinical jargon, no internal ids. The headings and notes are fixed
+ * texts (lib/languages), the sentences come from the explanation.
  */
 async function PatientHandout({ params }: Pick<PageProps<"/patients/[id]/explanations/[eid]/print">, "params">) {
   const { id, eid } = await params;
@@ -53,12 +48,14 @@ async function PatientHandout({ params }: Pick<PageProps<"/patients/[id]/explana
     );
   }
 
+  const lang = languageOf(explanation.language);
+  const t = lang.handout;
   const values = explanation.facts.filter((fact) => fact.flag !== "none");
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between print:hidden">
         <p className="text-ink-3">
-          Vorschau des Ausdrucks für den Patienten.{" "}
+          Vorschau des Ausdrucks für den Patienten ({lang.nameDe}).{" "}
           <Link href={back} className="text-accent hover:underline">
             Zurück zu den Befunden
           </Link>
@@ -67,14 +64,14 @@ async function PatientHandout({ params }: Pick<PageProps<"/patients/[id]/explana
       </div>
       <article
         data-print-summary
-        className="bg-surface border-line mx-auto max-w-[210mm] rounded-md border p-8 text-[14px] leading-relaxed print:max-w-none print:rounded-none print:border-0 print:p-0"
+        lang={lang.code}
+        dir={lang.rtl ? "rtl" : "ltr"}
+        className="bg-surface border-line mx-auto max-w-[210mm] rounded-md border p-8 text-start text-[14px] leading-relaxed print:max-w-none print:rounded-none print:border-0 print:p-0"
       >
         <header className="border-b-2 border-black pb-2">
-          <div className="text-[11px] uppercase tracking-wider text-black/60">Ihr Laborbefund, einfach erklärt</div>
+          <div className="text-[11px] uppercase tracking-wider text-black/60">{t.heading}</div>
           <h1 className="text-[20px] font-semibold">{explanation.title}</h1>
-          <div className="text-[12.5px] text-black/70">
-            für {name}, geb. {formatDate(patient.birth_date)}
-          </div>
+          <div className="text-[12.5px] text-black/70">{t.patientLine(name, formatDate(patient.birth_date))}</div>
         </header>
 
         <div className="mt-4 space-y-2">
@@ -87,41 +84,38 @@ async function PatientHandout({ params }: Pick<PageProps<"/patients/[id]/explana
 
         {values.length > 0 && (
           <>
-            <h2 className="mb-1 mt-5 border-b border-black/20 pb-0.5 text-[13px] font-semibold">Ihre Werte</h2>
-            <table className="w-full border-collapse text-left text-[13px] [&_td]:border-b [&_td]:border-black/10 [&_td]:py-1 [&_td]:pr-3 [&_th]:py-1 [&_th]:pr-3 [&_th]:text-[11.5px] [&_th]:font-semibold">
+            <h2 className="mb-1 mt-5 border-b border-black/20 pb-0.5 text-[13px] font-semibold">{t.values}</h2>
+            <table className="w-full border-collapse text-start text-[13px] [&_td]:border-b [&_td]:border-black/10 [&_td]:py-1 [&_td]:px-2 [&_th]:py-1 [&_th]:px-2 [&_th]:text-start [&_th]:text-[11.5px] [&_th]:font-semibold">
               <thead>
                 <tr>
-                  <th>Wert</th>
-                  <th>Ihr Ergebnis</th>
-                  <th>Referenzbereich</th>
-                  <th>Einordnung</th>
+                  {t.columns.map((column) => (
+                    <th key={column}>{column}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
                 {values.map((fact) => (
                   <tr key={fact.id}>
                     <td>{fact.name}</td>
-                    <td className="tabular">{fact.value}</td>
-                    <td className="tabular">{fact.reference_range ?? "—"}</td>
-                    <td className={fact.flag === "normal" ? undefined : "font-semibold"}>{FLAG_PLAIN[fact.flag]}</td>
+                    <td className="tabular" dir="ltr">
+                      {fact.value}
+                    </td>
+                    <td className="tabular" dir="ltr">
+                      {localizedRange(fact.reference_range, lang) ?? "—"}
+                    </td>
+                    <td className={fact.flag === "normal" ? undefined : "font-semibold"}>{t.flags[fact.flag]}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="mt-1 text-[11.5px] text-black/60">
-              Jedes Labor nutzt eigene Referenzbereiche. Ein Wert außerhalb des Bereichs bedeutet nicht automatisch, dass
-              etwas nicht in Ordnung ist.
-            </p>
+            <p className="mt-1 text-[11.5px] text-black/60">{t.labNote}</p>
           </>
         )}
 
         <footer className="mt-6 border-t border-black/20 pt-2 text-[11.5px] text-black/70">
-          Diese Erklärung wurde mit Hilfe eines KI-Sprachmodells ({explanation.model ?? "KI"}) in einfacher Sprache
-          formuliert und von {explanation.released_by ?? "einer Ärztin oder einem Arzt"} am{" "}
-          {formatDateTime(explanation.released_at)} geprüft und freigegeben. Sie ersetzt nicht das Gespräch mit Ihrer
-          Ärztin oder Ihrem Arzt.
+          {t.aiNote(explanation.model ?? "AI", explanation.released_by ?? "—", formatDateTime(explanation.released_at))}
           <br />
-          MedAI · Forschungsprototyp mit synthetischen Daten, kein Medizinprodukt.
+          {t.prototype}
         </footer>
       </article>
     </div>

@@ -9,6 +9,7 @@ import { PrinterIcon } from "@/components/icons";
 import { Badge, Panel } from "@/components/ui";
 import type { Explanation, ExplanationFact } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
+import { LANGUAGES, languageOf } from "@/lib/languages";
 
 const FLAG_TONE = { high: "warning", low: "warning", normal: "ok", none: "neutral" } as const;
 const FLAG_SHORT = { high: "oberhalb", low: "unterhalb", normal: "im Bereich", none: "ohne Bewertung" } as const;
@@ -31,10 +32,11 @@ export function ExplanationPanel({
 }) {
   const [pending, startTransition] = useTransition();
   const [result, setResult] = useState<ExplainResult | null>(null);
+  const [language, setLanguage] = useState("de");
 
   function explain() {
     setResult(null);
-    startTransition(async () => setResult(await explainReport(patientId, reportId)));
+    startTransition(async () => setResult(await explainReport(patientId, reportId, language)));
   }
 
   return (
@@ -43,22 +45,42 @@ export function ExplanationPanel({
       meta="KI-Entwurf (MedGemma, lokal) · Ärztin oder Arzt prüft und gibt frei"
       action={
         <Can area="explanations">
-          <button
-            type="button"
-            onClick={explain}
-            disabled={pending}
-            className="bg-accent rounded-md px-3 py-1 text-[12.5px] font-medium text-white disabled:opacity-60"
-          >
-            {pending ? "Wird erstellt …" : explanations.length ? "Neue Erklärung erstellen" : "Für Patienten erklären"}
-          </button>
+          <div className="flex items-center gap-1.5">
+            <label htmlFor={`lang-${reportId}`} className="sr-only">
+              Sprache der Erklärung
+            </label>
+            <select
+              id={`lang-${reportId}`}
+              value={language}
+              disabled={pending}
+              onChange={(event) => setLanguage(event.target.value)}
+              className="border-line bg-surface rounded-md border px-1.5 py-1 text-[12.5px]"
+            >
+              {LANGUAGES.map((lang) => (
+                <option key={lang.code} value={lang.code}>
+                  {lang.label}
+                  {lang.code !== "de" ? ` (${lang.nameDe})` : ""}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={explain}
+              disabled={pending}
+              className="bg-accent rounded-md px-3 py-1 text-[12.5px] font-medium text-white disabled:opacity-60"
+            >
+              {pending ? "Wird erstellt …" : explanations.length ? "Neue Erklärung erstellen" : "Für Patienten erklären"}
+            </button>
+          </div>
         </Can>
       }
     >
       <div className="space-y-3">
         {pending && (
           <p role="status" className="border-accent/20 bg-accent-soft text-accent rounded-md border px-3 py-2 text-[12.5px]">
-            Das Sprachmodell formuliert die Erklärung, danach wird jeder Satz geprüft. Das dauert meist einige Sekunden,
-            beim ersten Aufruf nach einer Pause bis zu zwei Minuten (das Modell wird geladen).
+            Das Sprachmodell formuliert die Erklärung, danach wird jeder Satz geprüft
+            {language !== "de" ? " und anschließend Satz für Satz übersetzt und erneut geprüft" : ""}. Das dauert meist
+            einige Sekunden, beim ersten Aufruf nach einer Pause bis zu zwei Minuten (das Modell wird geladen).
           </p>
         )}
         {result?.error && (
@@ -102,6 +124,8 @@ function ExplanationCard({
   const [pinned, setPinned] = useState<number | null>(null);
   const facts = new Map(explanation.facts.map((fact) => [fact.id, fact]));
   const final = explanation.status === "final";
+  const lang = languageOf(explanation.language);
+  const translated = lang.code !== "de";
 
   const sourcesOf = (index: number) =>
     explanation.sentences[index].facts.map((id) => facts.get(id)?.source).filter((s): s is string => Boolean(s));
@@ -119,6 +143,7 @@ function ExplanationCard({
     <article className={`rounded-md border ${final ? "border-ok/40" : "border-warning/40"}`}>
       <header className="border-line flex flex-wrap items-center gap-2 border-b px-3 py-2">
         {final ? <Badge tone="ok">Freigegeben</Badge> : <Badge tone="warning">Vorläufig – nicht freigegeben</Badge>}
+        <Badge tone={translated ? "accent" : "neutral"}>{lang.nameDe}</Badge>
         <span className="text-ink-3 text-[12px]">
           {formatDateTime(explanation.created)} · {explanation.model ?? "KI"}
           {explanation.requested_by ? ` · angefordert von ${explanation.requested_by}` : ""}
@@ -158,6 +183,13 @@ function ExplanationCard({
         </div>
       </header>
       {error && <p role="alert" className="text-critical px-3 pt-2 text-[12px]">{error}</p>}
+      {translated && (
+        <p className="border-accent/20 bg-accent-soft text-accent mx-3 mt-2 rounded-md border px-2.5 py-1.5 text-[12px]">
+          Übersetzung durch das Sprachmodell. Zahlen, Bewertungen und verbotene Inhalte wurden auch in der Übersetzung
+          automatisch geprüft; den Wortlaut kann nur beurteilen, wer {lang.nameDe} liest. Unter jedem Satz steht das
+          geprüfte deutsche Original.
+        </p>
+      )}
       <ol className="space-y-1 px-3 py-2" onMouseLeave={() => onHighlight(pinned === null ? [] : sourcesOf(pinned))}>
         {explanation.sentences.map((sentence, index) => {
           const cited = sentence.facts.map((id) => facts.get(id)).filter((f): f is ExplanationFact => Boolean(f));
@@ -179,7 +211,14 @@ function ExplanationCard({
                   system ? "text-ink-2 italic" : pinned === index ? "bg-accent-soft" : "hover:bg-surface-2"
                 }`}
               >
-                {sentence.text}
+                <span dir={lang.rtl ? "rtl" : undefined} lang={lang.code} className={lang.rtl ? "block text-right" : undefined}>
+                  {sentence.text}
+                </span>
+                {translated && sentence.text_de && (
+                  <span lang="de" className="text-ink-3 mt-0.5 block text-[12px] not-italic">
+                    Deutsch (geprüft): {sentence.text_de}
+                  </span>
+                )}
                 {system ? (
                   <span className="text-ink-3 ml-1.5 text-[11px] not-italic">(feste Formulierung des Systems)</span>
                 ) : (
@@ -187,7 +226,7 @@ function ExplanationCard({
                     {cited.map((fact) => (
                       <span key={fact.id} className="text-ink-3 text-[11px]">
                         <Badge tone={FLAG_TONE[fact.flag]}>
-                          {fact.name}: {fact.value} · {FLAG_SHORT[fact.flag]}
+                          {fact.name_de ?? fact.name}: {fact.value} · {FLAG_SHORT[fact.flag]}
                         </Badge>
                       </span>
                     ))}

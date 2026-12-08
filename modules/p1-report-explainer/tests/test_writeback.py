@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 
 from app.explain import explain
 from app.llm import FakeModel
+from app.translate import german
 from app.writeback import CATEGORY, STRUCTURE_FORMAT, build_transaction
 from tests.conftest import sample_facts
 
@@ -16,7 +17,8 @@ REQUESTER = {"reference": "Practitioner/medai-user-dr.demo", "display": "Mara De
 
 def transaction() -> dict:
     explanation = asyncio.run(explain(FakeModel(), sample_facts(), "51990-0"))
-    return build_transaction(explanation, "Elektrolyte, Niere, Blutzucker", "de", REQUESTER, NOW)
+    title = "Elektrolyte, Niere, Blutzucker"
+    return build_transaction(explanation, german(explanation, title), title, REQUESTER, NOW)
 
 
 def decode(attachment: dict) -> str:

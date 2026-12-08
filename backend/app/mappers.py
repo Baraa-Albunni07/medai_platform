@@ -494,9 +494,9 @@ def to_explanation(document: FhirResource) -> Explanation:
     return Explanation(
         id=document["id"],
         report_id=(related.get("reference") or "").removeprefix("DiagnosticReport/") or None,
-        title=(document.get("description") or "Erklärung").removeprefix(
-            "Erklärung für Patienten: "
-        ),
+        title=data.get("title")
+        or (document.get("description") or "Erklärung").removeprefix("Erklärung für Patienten: "),
+        title_de=data.get("title_de"),
         status=document.get("docStatus") or "preliminary",
         created=parse_datetime(document.get("date")),
         model=model.get("name"),
@@ -512,7 +512,10 @@ def to_explanation(document: FhirResource) -> Explanation:
         ],
         sentences=[
             ExplanationSentence(
-                text=s.get("text", ""), facts=s.get("facts") or [], origin=s.get("origin", "model")
+                text=s.get("text", ""),
+                text_de=s.get("text_de") or s.get("text", ""),
+                facts=s.get("facts") or [],
+                origin=s.get("origin", "model"),
             )
             for s in data.get("sentences") or []
         ],

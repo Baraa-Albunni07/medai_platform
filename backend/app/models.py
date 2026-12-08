@@ -228,7 +228,9 @@ class ExplanationFact(BaseModel):
 
     id: str
     source: str
+    #: Name in the explanation's language; name_de the German one
     name: str
+    name_de: str | None = None
     value: str
     reference_range: str | None
     flag: str
@@ -237,6 +239,8 @@ class ExplanationFact(BaseModel):
 
 class ExplanationSentence(BaseModel):
     text: str
+    #: The checked German sentence it was translated from (same as text in German)
+    text_de: str | None = None
     #: Fact ids the sentence is about; empty for the fixed opening/closing sentences
     facts: list[str]
     origin: str  # "model" or "system"
@@ -259,6 +263,8 @@ class Explanation(BaseModel):
     released_by: str | None
     released_at: datetime | None
     language: str | None
+    #: Title in German (for the doctor), title in the explanation's language
+    title_de: str | None = None
     reference_source: str | None
     facts: list[ExplanationFact]
     sentences: list[ExplanationSentence]

@@ -65,6 +65,8 @@ Schritte:
 5. [x] Oberfläche: "Für Patienten erklären", Satz ↔ Wert markieren,
        Sprachwahl, Patientenausdruck
 6. [ ] Weitere Sprachen, Evaluation (ca. 30 Befunde), Tests/CI, README
+   - [x] 6a Sprachen: Englisch, Türkisch, Arabisch (RTL), Ukrainisch; Übersetzung Satz für Satz, erneut geprüft
+   - [ ] 6b Evaluation und abschließende Doku
 
 ## Abgeschlossen: Demo-Qualität
 Ziel: Die Plattform so abrunden, dass sie Ärzten gezeigt werden kann.

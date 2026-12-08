@@ -174,7 +174,10 @@ diagnosis, no advice). The result is stored in FHIR as a **preliminary**
 model as a `Device` and a `Provenance` naming model, requesting doctor, report,
 results and the reference table. Only doctors may create, release or discard
 explanations; releasing records who checked it, again with a `Provenance`.
-In the record's *Befunde* tab a doctor clicks *Für Patienten erklären*;
+Explanations come in German, English, Turkish, Arabic (right to left) and
+Ukrainian: written and checked in German, then translated sentence by sentence
+and checked again; the record shows each translated sentence with its checked
+German original. In the record's *Befunde* tab a doctor clicks *Für Patienten erklären*;
 every AI sentence shows the values it relies on, and hovering it highlights
 them in the results table. Only a released explanation can be printed for the
 patient, with a plain value table and a note that it was written with AI and

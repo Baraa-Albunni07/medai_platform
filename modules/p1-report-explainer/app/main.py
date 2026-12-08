@@ -25,7 +25,9 @@ from app.config import Settings, get_settings
 from app.explain import ExplanationRejectedError, explain, panel_title
 from app.facts import FLAG_TEXT, ReportFacts, Sex, reference_table, report_facts
 from app.fhir import FhirClient, FhirError, NotFoundError
+from app.languages import LANGUAGES
 from app.llm import FakeModel, Model, ModelUnavailableError, OllamaModel
+from app.translate import translate
 from app.writeback import build_transaction
 
 FhirId = Annotated[str, Field(pattern=r"^[A-Za-z0-9\-.]{1,64}$")]
@@ -41,7 +43,8 @@ class Requester(BaseModel):
 class ExplanationRequest(BaseModel):
     patient_id: FhirId
     report_id: FhirId
-    language: Literal["de"] = "de"
+    #: The explanation is written and checked in German, then translated
+    language: Literal["de", "en", "tr", "ar", "uk"] = "de"
     requested_by: Requester
 
 
@@ -58,6 +61,8 @@ class FactOut(BaseModel):
 
 class SentenceOut(BaseModel):
     text: str
+    #: The checked German sentence it was translated from (same as text for German)
+    text_de: str
     #: Fact ids (F1, ...) the sentence is about; empty for system sentences
     facts: list[str]
     #: The FHIR resources behind those facts
@@ -151,13 +156,12 @@ def create_app(settings: Settings | None = None, model: Model | None = None) -> 
         422 if it fails the checks, 503 without a model."""
         fhir: FhirClient = request.app.state.fhir
         facts, panel = await load_facts(fhir, body.patient_id, body.report_id)
-        result = await explain(request.app.state.model, facts, panel)
+        model = request.app.state.model
+        result = await explain(model, facts, panel)
+        title = panel_title(facts, panel)
+        translation = await translate(model, result, title, LANGUAGES[body.language])
         bundle = build_transaction(
-            result,
-            panel_title(facts, panel),
-            body.language,
-            body.requested_by.model_dump(),
-            datetime.now(UTC),
+            result, translation, title, body.requested_by.model_dump(), datetime.now(UTC)
         )
         _, document, provenance = await fhir.transaction(bundle)
         by_id = facts.by_id()
@@ -175,7 +179,7 @@ def create_app(settings: Settings | None = None, model: Model | None = None) -> 
                     id=f.id,
                     source=f.source,
                     loinc=f.loinc,
-                    name=f.name,
+                    name=translation.names.get(f.id, f.name),
                     value=f.shown_value,
                     reference_range=f.range_text,
                     flag=f.flag,
@@ -186,14 +190,18 @@ def create_app(settings: Settings | None = None, model: Model | None = None) -> 
             sentences=[
                 SentenceOut(
                     text=s.text,
+                    text_de=s.text_de,
                     facts=s.sources,
                     sources=[by_id[fid].source for fid in s.sources],
                     origin=s.origin,  # type: ignore[arg-type]
                 )
-                for s in result.sentences
+                for s in translation.sentences
             ],
-            attempts=result.attempts,
-            removed=[RemovedOut(text=r.text, problems=r.problems) for r in result.removed],
+            attempts=result.attempts + translation.attempts,
+            removed=[
+                RemovedOut(text=r.text, problems=r.problems)
+                for r in [*result.removed, *translation.removed]
+            ],
         )
 
     return app

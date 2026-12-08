@@ -75,8 +75,9 @@ function explainError(detail: unknown, status: number): ExplainResult {
 }
 
 /** Ask P1 for a checked explanation of a report (stored as preliminary). */
-export async function explainReport(patientId: string, reportId: string): Promise<ExplainResult> {
-  const result = await send("POST", `/patients/${assertId(patientId)}/reports/${assertId(reportId)}/explanations`, {});
+export async function explainReport(patientId: string, reportId: string, language = "de"): Promise<ExplainResult> {
+  if (!["de", "en", "tr", "ar", "uk"].includes(language)) throw new Error("Unknown language");
+  const result = await send("POST", `/patients/${assertId(patientId)}/reports/${assertId(reportId)}/explanations`, { language });
   if (!result.ok) return explainError(result.error.detail, result.error.status);
   refresh();
   return {};

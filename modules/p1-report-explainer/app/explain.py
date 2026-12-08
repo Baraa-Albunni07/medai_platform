@@ -17,14 +17,12 @@ import json
 from dataclasses import dataclass, field
 
 from app.facts import Fact, ReportFacts, reference_table
+from app.languages import GERMAN
 from app.llm import Model, ModelInfo
 from app.prompt import SCHEMA, SYSTEM, retry_prompt, user_prompt
 from app.validate import Sentence, check_sentence, parse_answer
 
-CLOSING = (
-    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. "
-    "Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
-)
+CLOSING = GERMAN.closing
 MAX_ATTEMPTS = 2
 
 
@@ -76,8 +74,7 @@ def panel_title(facts: ReportFacts, loinc: str | None) -> str:
 
 
 def opening(facts: ReportFacts, title: str) -> str:
-    when = f" vom {facts.effective:%d.%m.%Y}" if facts.effective else ""
-    return f"Hier ist eine Erklärung Ihres Laborbefunds „{title}“{when} in einfacher Sprache."
+    return GERMAN.opening(title, facts.effective)
 
 
 def evaluate(raw: str, facts_by_id: dict[str, Fact]) -> _Attempt:
