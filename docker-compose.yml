@@ -138,6 +138,46 @@ services:
       retries: 5
       start_period: 10s
 
+  # Keycloak: login and roles (arzt, pflege) for frontend and backend.
+  # Dev mode without a database of its own: the realm (clients, roles, demo
+  # users) is imported from infra/keycloak/medai-realm.json on every start, so
+  # that file is the single source of truth. Restarting logs everyone out.
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    restart: unless-stopped
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:?set KEYCLOAK_ADMIN_USERNAME in .env}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?set KEYCLOAK_ADMIN_PASSWORD in .env}
+      # Tokens carry one issuer for everyone: the address the browser uses.
+      # Containers reach Keycloak as http://keycloak:8080; with a dynamic
+      # backchannel, token and key endpoints answer on that address too.
+      KC_HOSTNAME: http://localhost:${KEYCLOAK_PORT:-8081}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HEALTH_ENABLED: "true"
+      # Values substituted into the realm file at import
+      FRONTEND_PORT: ${FRONTEND_PORT:-3000}
+      KEYCLOAK_WEB_CLIENT_SECRET: ${KEYCLOAK_WEB_CLIENT_SECRET:?set KEYCLOAK_WEB_CLIENT_SECRET in .env}
+      KEYCLOAK_E2E_CLIENT_SECRET: ${KEYCLOAK_E2E_CLIENT_SECRET:?set KEYCLOAK_E2E_CLIENT_SECRET in .env}
+      DEMO_DOCTOR_PASSWORD: ${DEMO_DOCTOR_PASSWORD:?set DEMO_DOCTOR_PASSWORD in .env}
+      DEMO_NURSE_PASSWORD: ${DEMO_NURSE_PASSWORD:?set DEMO_NURSE_PASSWORD in .env}
+    volumes:
+      - ./infra/keycloak/medai-realm.json:/opt/keycloak/data/import/medai-realm.json:ro
+    ports:
+      - "127.0.0.1:${KEYCLOAK_PORT:-8081}:8080"
+    healthcheck:
+      # The image has no curl/wget: ask the management port via bash's /dev/tcp.
+      test:
+        - CMD-SHELL
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/9000 &&
+          printf 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          grep -q '"UP"' <&3
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
   # --- Tools: run on demand only, e.g. `docker compose run --rm synthea` ---
 
   # Generates synthetic patients as FHIR R4 bundles into the synthea_output volume

@@ -1,0 +1,129 @@
+{
+  "realm": "medai",
+  "displayName": "MedAI · Klinische Plattform",
+  "displayNameHtml": "<b>MedAI</b> · Klinische Plattform",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "loginWithEmailAllowed": false,
+  "duplicateEmailsAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "failureFactor": 10,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["de", "en"],
+  "defaultLocale": "de",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      { "name": "arzt", "description": "Ärztin / Arzt: liest und dokumentiert alles" },
+      { "name": "pflege", "description": "Pflegefachkraft: liest alles, dokumentiert Vitalwerte, Allergien, Notizen und Stammdaten" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "medai-api",
+      "name": "MedAI Backend API",
+      "description": "Audience of the access tokens the backend accepts. No login flows of its own.",
+      "enabled": true,
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false
+    },
+    {
+      "clientId": "medai-web",
+      "name": "MedAI Frontend",
+      "description": "Next.js frontend. Authorization Code flow with PKCE; tokens stay on the server.",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KEYCLOAK_WEB_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": false,
+      "rootUrl": "http://localhost:${FRONTEND_PORT:3000}",
+      "redirectUris": ["http://localhost:${FRONTEND_PORT:3000}/auth/callback"],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:${FRONTEND_PORT:3000}/login"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience medai-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "medai-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "medai-e2e",
+      "name": "MedAI end-to-end tests",
+      "description": "Service account for CI and scripts (client credentials). Acts with the arzt role.",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KEYCLOAK_E2E_CLIENT_SECRET}",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "audience medai-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "medai-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "dr.demo",
+      "enabled": true,
+      "email": "dr.demo@example.org",
+      "emailVerified": true,
+      "firstName": "Mara",
+      "lastName": "Demo",
+      "attributes": { "title": ["Dr."] },
+      "credentials": [{ "type": "password", "value": "${DEMO_DOCTOR_PASSWORD}", "temporary": false }],
+      "realmRoles": ["default-roles-medai", "arzt"]
+    },
+    {
+      "username": "pflege.demo",
+      "enabled": true,
+      "email": "pflege.demo@example.org",
+      "emailVerified": true,
+      "firstName": "Jonas",
+      "lastName": "Beispiel",
+      "credentials": [{ "type": "password", "value": "${DEMO_NURSE_PASSWORD}", "temporary": false }],
+      "realmRoles": ["default-roles-medai", "pflege"]
+    },
+    {
+      "username": "service-account-medai-e2e",
+      "enabled": true,
+      "firstName": "CI",
+      "lastName": "Testlauf",
+      "serviceAccountClientId": "medai-e2e",
+      "realmRoles": ["default-roles-medai", "arzt"]
+    }
+  ]
+}
