@@ -81,7 +81,9 @@ class FakeModel:
     """Answers deterministically from the prompt; no model, no GPU.
 
     With a schema it returns the canned JSON given at construction (tests
-    choose it), otherwise a fixed sentence.
+    choose it) or, without one, one correct sentence per fact read from the
+    prompt's fact lines, so the whole pipeline runs in CI. Without a schema it
+    returns a fixed sentence.
     """
 
     def __init__(self, canned: dict | None = None):
@@ -94,5 +96,23 @@ class FakeModel:
     async def generate(self, system: str, prompt: str, schema: dict | None = None) -> str:
         self.calls.append((system, prompt, schema))
         if schema is not None:
-            return json.dumps(self.canned or {})
+            return json.dumps(self.canned if self.canned is not None else _sentences_from(prompt))
         return "Dies ist eine Test-Erklärung ohne Sprachmodell."
+
+
+def _sentences_from(prompt: str) -> dict:
+    """One sentence per fact line ("F1: Name | Wert ... | Bewertung: ...")."""
+    sentences = []
+    for line in prompt.splitlines():
+        head, _, rest = line.partition(":")
+        if not (head.startswith("F") and head[1:].isdigit() and "Bewertung:" in rest):
+            continue
+        name = rest.split("|")[0].strip()
+        rating = rest.split("Bewertung:")[1].split("|")[0].strip()
+        text = (
+            f"Für {name} gibt es hier keine Bewertung."
+            if rating.startswith("keine Bewertung")
+            else f"{name} liegt {rating}."
+        )
+        sentences.append({"text": text, "sources": [head]})
+    return {"sentences": sentences}

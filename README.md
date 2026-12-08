@@ -168,8 +168,12 @@ through the FHIR API. **Facts come from code, words from the model:** values,
 reference ranges and the flag (low / normal / high) are computed by the module;
 the model only phrases them as sentences that cite the values they are about,
 and every sentence is checked (no invented numbers, no wrong flags, no
-diagnosis, no advice). The stored result with provenance, the doctor's release
-and the UI follow (see the [roadmap](docs/ROADMAP.md) and the
+diagnosis, no advice). The result is stored in FHIR as a **preliminary**
+`DocumentReference` (text plus the sentences with their sources), with the
+model as a `Device` and a `Provenance` naming model, requesting doctor, report,
+results and the reference table. Only doctors may create, release or discard
+explanations; releasing records who checked it, again with a `Provenance`.
+The UI follows (see the [roadmap](docs/ROADMAP.md) and the
 [module README](modules/p1-report-explainer/README.md)).
 
 ```bash
@@ -285,6 +289,9 @@ Every endpoint except `/health` requires a Keycloak access token
 | `GET /worklist` | Start page: key figures and open visits across all patients |
 | `GET /patients/{id}/medications?status=` | Medication orders, newest first |
 | `GET /me` | Logged-in user, role and the documentation areas they may write |
+| `GET /patients/{id}/explanations` | P1 explanations for the patient (preliminary or released), with sentences and the values they rely on |
+| `POST /patients/{id}/reports/{report_id}/explanations` | Doctors only: ask the P1 module for a checked explanation (stored as preliminary; 422 with the problems if it fails the checks) |
+| `POST /patients/{id}/explanations/{doc_id}/release` / `.../discard` | Doctors only: release for the patient, or withdraw (entered-in-error); each with a `Provenance` |
 | `GET /health` | Backend status and FHIR reachability |
 
 Known limitation: FHIR name search and sorting cover *all* of a patient's names,
@@ -410,10 +417,10 @@ Set `BACKEND_URL` to point at a different backend.
 
 | Where | What | Command |
 | ----- | ---- | ------- |
-| Backend | ruff lint/format, 100 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
+| Backend | ruff lint/format, 110 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
 | Module P1 | ruff lint/format, pytest against mocked FHIR and Ollama, with the fake model (no GPU in CI) | `cd modules/p1-report-explainer && uv run pytest` |
 | Frontend | ESLint, TypeScript, 59 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
-| End-to-end | Full stack in Docker, 10 Synthea patients imported, Keycloak included; every endpoint and record view checked with a real login; then a patient is created and documented in every area, and doctor vs. nurse permissions and logout are checked ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
+| End-to-end | Full stack in Docker, 10 Synthea patients imported, Keycloak included; every endpoint and record view checked with a real login; then a patient is created and documented in every area, doctor vs. nurse permissions and logout are checked, and a laboratory report is explained by P1 and released ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
 
 [GitHub Actions](.github/workflows/ci.yml) runs all of them on every push and pull request.
 

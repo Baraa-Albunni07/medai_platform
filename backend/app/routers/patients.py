@@ -171,7 +171,9 @@ async def get_careplans(fhir: Fhir, patient_id: PatientId) -> list[CarePlan]:
 async def get_notes(fhir: Fhir, patient_id: PatientId) -> list[Note]:
     """Clinical notes and reports with their text, newest first."""
     resources = await _search_for_patient(fhir, patient_id, "DocumentReference", {"_sort": "-date"})
-    return mappers.sort_newest_first([mappers.to_note(d) for d in resources], "date")
+    # AI explanations for patients are listed separately (GET .../explanations).
+    notes = [mappers.to_note(d) for d in resources if not mappers.is_explanation(d)]
+    return mappers.sort_newest_first(notes, "date")
 
 
 @router.get("/{patient_id}/imaging", response_model=list[ImagingStudy])

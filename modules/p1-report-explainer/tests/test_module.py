@@ -28,6 +28,22 @@ GOOD = {
 }
 
 
+REQUEST = {
+    "patient_id": "p1",
+    "report_id": "r1",
+    "requested_by": {"reference": "Practitioner/medai-user-dr.demo", "display": "Mara Demo"},
+}
+TRANSACTION_RESPONSE = {
+    "resourceType": "Bundle",
+    "type": "transaction-response",
+    "entry": [
+        {"response": {"location": "Device/medai-p1-fake/_history/1"}},
+        {"response": {"location": "DocumentReference/d1/_history/1"}},
+        {"response": {"location": "Provenance/pv1/_history/1"}},
+    ],
+}
+
+
 def settings(provider: str = "fake") -> Settings:
     return Settings(fhir_base_url=FHIR, provider=provider, ollama_url=OLLAMA, model="medgemma:4b")
 
@@ -125,8 +141,9 @@ def test_invalid_json_twice_is_rejected():
 
 def test_explanation_endpoint(fhir_mock):
     fhir_mock.get("/DiagnosticReport").respond(json=bundle())
+    transaction = fhir_mock.post("/").respond(json=TRANSACTION_RESPONSE)
     with TestClient(create_app(settings(), model=Scripted(GOOD))) as client:
-        response = client.post("/v1/explanations", json={"patient_id": "p1", "report_id": "r1"})
+        response = client.post("/v1/explanations", json=REQUEST)
     assert response.status_code == 200
     body = response.json()
     assert body["report"] == "DiagnosticReport/r1"
@@ -139,13 +156,35 @@ def test_explanation_endpoint(fhir_mock):
     }  # fmt: skip
     assert body["sentences"][1]["facts"] == ["F2"]
     assert body["sentences"][1]["sources"] == ["Observation/o2"]
+    assert (body["document"], body["provenance"]) == ("DocumentReference/d1", "Provenance/pv1")
+    sent = json.loads(transaction.calls.last.request.content)
+    assert [e["request"]["method"] for e in sent["entry"]] == ["PUT", "POST", "POST"]
+
+
+def test_requester_must_be_a_practitioner(fhir_mock):
+    bad = {**REQUEST, "requested_by": {"reference": "Patient/p1", "display": "x"}}
+    with TestClient(create_app(settings(), model=Scripted(GOOD))) as client:
+        assert client.post("/v1/explanations", json=bad).status_code == 422
+
+
+def test_fake_model_produces_a_valid_explanation_from_the_facts():
+    """The CI runs the whole pipeline with the fake model: it must pass the checks."""
+    result = run(FakeModel())
+    texts = [s.text for s in result.sentences if s.origin == "model"]
+    assert texts == [
+        "Blutzucker (Glukose) liegt im Referenzbereich.",
+        "Kalium liegt oberhalb des Referenzbereichs.",
+        "Kreatinin liegt im Referenzbereich.",
+        "Für Nierenfiltrationsrate (eGFR) gibt es hier keine Bewertung.",
+    ]
+    assert result.removed == []
 
 
 def test_rejected_explanation_is_422_with_problems(fhir_mock):
     fhir_mock.get("/DiagnosticReport").respond(json=bundle())
     bad = {"sentences": [{"text": "Sie haben Diabetes.", "sources": ["F1"]}]}
     with TestClient(create_app(settings(), model=Scripted(bad, bad))) as client:
-        response = client.post("/v1/explanations", json={"patient_id": "p1", "report_id": "r1"})
+        response = client.post("/v1/explanations", json=REQUEST)
     assert response.status_code == 422
     assert response.json()["problems"]
 
@@ -153,13 +192,13 @@ def test_rejected_explanation_is_422_with_problems(fhir_mock):
 def test_report_of_another_patient_is_404(fhir_mock):
     fhir_mock.get("/DiagnosticReport").respond(json=bundle(pid="p2"))
     with TestClient(create_app(settings(), model=Scripted(GOOD))) as client:
-        response = client.post("/v1/explanations", json={"patient_id": "p1", "report_id": "r1"})
+        response = client.post("/v1/explanations", json=REQUEST)
     assert response.status_code == 404
 
 
 def test_ids_are_validated():
     with TestClient(create_app(settings(), model=FakeModel())) as client:
-        response = client.post("/v1/explanations", json={"patient_id": "../x", "report_id": "r1"})
+        response = client.post("/v1/explanations", json={**REQUEST, "patient_id": "../x"})
     assert response.status_code == 422
 
 
@@ -171,7 +210,7 @@ def test_unreachable_model_is_503(fhir_mock):
             raise ModelUnavailableError("down")
 
     with TestClient(create_app(settings(), model=Down())) as client:
-        response = client.post("/v1/explanations", json={"patient_id": "p1", "report_id": "r1"})
+        response = client.post("/v1/explanations", json=REQUEST)
     assert response.status_code == 503
 
 

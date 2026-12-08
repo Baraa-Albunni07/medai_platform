@@ -22,7 +22,16 @@ from app.fhir_client import (
     FhirUnavailableError,
 )
 from app.recorder import Recorder
-from app.routers import catalog, documentation, imaging, me, patients, reports, worklist
+from app.routers import (
+    catalog,
+    documentation,
+    explanations,
+    imaging,
+    me,
+    patients,
+    reports,
+    worklist,
+)
 from app.status import StatusNotAllowedError
 
 DISCLAIMER = "Research prototype with synthetic data. Not a medical device, not for diagnosis."
@@ -36,6 +45,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # One shared HTTP client for the app's lifetime: reuses connections.
         async with httpx.AsyncClient(timeout=settings.fhir_timeout_s) as http:
             app.state.fhir = FhirClient(settings.fhir_base_url, http)
+            app.state.settings = settings
+            app.state.p1_http = http  # calls to the P1 module set their own timeout
             app.state.recorder = Recorder()
             app.state.verifier = TokenVerifier(
                 settings.oidc_issuer, settings.oidc_audience, settings.jwks_url, http
@@ -57,7 +68,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Every API route requires a logged-in user with a clinical role (401/403
     # otherwise); write routes check the role's permissions on top.
     login_required = [Depends(current_user)]
-    for module in (me, patients, reports, documentation, catalog, imaging, worklist):
+    for module in (me, patients, reports, explanations, documentation, catalog, imaging, worklist):
         app.include_router(module.router, dependencies=login_required)
 
     @app.exception_handler(FhirNotFoundError)

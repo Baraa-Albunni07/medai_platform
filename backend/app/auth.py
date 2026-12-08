@@ -33,7 +33,7 @@ ROLE_LABELS: dict[str, str] = {"arzt": "Arzt", "pflege": "Pflege"}
 # Status changes (resolve, stop, entered in error) follow the same rules.
 Area = Literal[
     "patients", "encounters", "vitals", "allergies", "notes",
-    "labs", "conditions", "medications", "careplans",
+    "labs", "conditions", "medications", "careplans", "explanations",
 ]  # fmt: skip
 BOTH: frozenset[Role] = frozenset({"arzt", "pflege"})
 DOCTOR: frozenset[Role] = frozenset({"arzt"})
@@ -47,6 +47,8 @@ WRITE_ROLES: dict[Area, frozenset[Role]] = {
     "conditions": DOCTOR,
     "medications": DOCTOR,
     "careplans": DOCTOR,
+    # AI explanations of reports for patients (P1): created and released by doctors
+    "explanations": DOCTOR,
 }
 AREA_LABELS: dict[Area, str] = {
     "patients": "Stammdaten",
@@ -58,6 +60,7 @@ AREA_LABELS: dict[Area, str] = {
     "conditions": "Diagnosen",
     "medications": "Verordnungen",
     "careplans": "Behandlungspläne",
+    "explanations": "Patientenerklärungen",
 }
 
 ALGORITHMS = ["RS256"]

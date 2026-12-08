@@ -122,6 +122,27 @@ page=$(curl -fsS -b "$JARS/nurse" "$FRONTEND/patients/$pid/medications")
 ! grep -qF "href=\"/patients/$pid/document/medication\"" <<< "$page" || fail "nurse sees the prescription link"
 echo "ok: no prescription link for the nurse"
 
+step "P1: explain a laboratory report for the patient (doctor releases it)"
+# A Synthea patient with laboratory reports (the new test patient has none).
+report_pid="" report_id=""
+for candidate in $(get "/patients?page_size=20" | jq -r '.items[].id'); do
+  report_id=$(get "/patients/$candidate/reports" | jq -r '.[0].id // empty')
+  if [[ -n $report_id ]]; then report_pid=$candidate; break; fi
+done
+[[ -n $report_id ]] || fail "no patient with a laboratory report"
+explanation=$(send POST "/patients/$report_pid/reports/$report_id/explanations" '{}')
+eid=$(jq -r .id <<< "$explanation")
+[[ $(jq -r .status <<< "$explanation") == preliminary ]] || fail "new explanation is not preliminary"
+[[ $(jq '[.sentences[] | select(.origin == "model")] | length' <<< "$explanation") -gt 0 ]] || fail "explanation without model sentences"
+[[ $(jq -r '.sentences[-1].text' <<< "$explanation") == "Bitte besprechen Sie"* ]] || fail "closing sentence missing"
+echo "ok: explanation $eid ($(jq -r .model <<< "$explanation"), $(jq '.facts | length' <<< "$explanation") values)"
+released=$(send POST "/patients/$report_pid/explanations/$eid/release" '{}')
+[[ $(jq -r .status <<< "$released") == final ]] || fail "release did not make it final"
+[[ $(jq -r .released_by <<< "$released") == "CI Testlauf" ]] || fail "releasing doctor not recorded"
+expect_status 409 POST "/patients/$report_pid/explanations/$eid/release" '{}'
+[[ $(get "/patients/$report_pid/explanations" | jq --arg id "$eid" '[.[] | select(.id == $id)] | length') == 1 ]] || fail "explanation not listed"
+echo "ok: released by CI Testlauf, listed, second release refused"
+
 step "logout ends the session"
 status=$(curl -sS -b "$JARS/nurse" -c "$JARS/nurse" -o /dev/null -w '%{http_code}' -X POST "$FRONTEND/auth/logout")
 [[ $status == 303 ]] || fail "logout: expected 303, got $status"

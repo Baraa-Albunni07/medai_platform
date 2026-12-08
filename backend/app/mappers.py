@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import base64
 import binascii
+import json
 import re
 from collections import defaultdict
 from datetime import UTC, date, datetime
@@ -20,6 +21,9 @@ from app.models import (
     Coding,
     Condition,
     Encounter,
+    Explanation,
+    ExplanationFact,
+    ExplanationSentence,
     ImagingSeries,
     ImagingStudy,
     Medication,
@@ -446,4 +450,71 @@ def to_report(report: FhirResource, observations: dict[str, FhirResource]) -> Re
         issued=parse_datetime(report.get("issued")),
         performer=performer,
         results=results,
+    )
+
+
+# --- Patient explanations (P1, DocumentReference) ---------------------------
+
+EXPLANATION_CATEGORY = ("urn:medai:document-category", "patient-explanation")
+EXPLANATION_STRUCTURE = "application/vnd.medai.p1-explanation+json"
+RELEASED_AT = "urn:medai:fhir:extension:released-at"
+
+
+def is_explanation(document: FhirResource) -> bool:
+    return any(
+        (coding.get("system"), coding.get("code")) == EXPLANATION_CATEGORY
+        for category in document.get("category") or []
+        for coding in category.get("coding") or []
+    )
+
+
+def _explanation_structure(document: FhirResource) -> dict:
+    for content in document.get("content") or []:
+        attachment = content.get("attachment") or {}
+        if (attachment.get("contentType") or "").startswith(EXPLANATION_STRUCTURE):
+            try:
+                return json.loads(base64.b64decode(attachment.get("data") or ""))
+            except (binascii.Error, ValueError):
+                return {}
+    return {}
+
+
+def to_explanation(document: FhirResource) -> Explanation:
+    data = _explanation_structure(document)
+    related = ((document.get("context") or {}).get("related") or [{}])[0]
+    released_at = next(
+        (
+            e.get("valueDateTime")
+            for e in document.get("extension") or []
+            if e.get("url") == RELEASED_AT
+        ),
+        None,
+    )
+    model = data.get("model") or {}
+    return Explanation(
+        id=document["id"],
+        report_id=(related.get("reference") or "").removeprefix("DiagnosticReport/") or None,
+        title=(document.get("description") or "Erklärung").removeprefix(
+            "Erklärung für Patienten: "
+        ),
+        status=document.get("docStatus") or "preliminary",
+        created=parse_datetime(document.get("date")),
+        model=model.get("name"),
+        model_version=model.get("version"),
+        requested_by=(data.get("requested_by") or {}).get("display"),
+        released_by=((document.get("authenticator") or {}).get("display")),
+        released_at=parse_datetime(released_at),
+        language=data.get("language"),
+        reference_source=data.get("reference_source"),
+        facts=[
+            ExplanationFact(**{k: f.get(k) for k in ExplanationFact.model_fields})
+            for f in data.get("facts") or []
+        ],
+        sentences=[
+            ExplanationSentence(
+                text=s.get("text", ""), facts=s.get("facts") or [], origin=s.get("origin", "model")
+            )
+            for s in data.get("sentences") or []
+        ],
+        removed_sentences=len(data.get("removed") or []),
     )

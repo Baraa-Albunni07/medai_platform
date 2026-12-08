@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from typing import Annotated, Literal
 
 import httpx
@@ -21,18 +22,27 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
-from app.explain import ExplanationRejectedError, explain
+from app.explain import ExplanationRejectedError, explain, panel_title
 from app.facts import FLAG_TEXT, ReportFacts, Sex, reference_table, report_facts
 from app.fhir import FhirClient, FhirError, NotFoundError
 from app.llm import FakeModel, Model, ModelUnavailableError, OllamaModel
+from app.writeback import build_transaction
 
 FhirId = Annotated[str, Field(pattern=r"^[A-Za-z0-9\-.]{1,64}$")]
+
+
+class Requester(BaseModel):
+    """The logged-in doctor who asked for the explanation (from the backend)."""
+
+    reference: Annotated[str, Field(pattern=r"^Practitioner/[A-Za-z0-9\-.]{1,64}$")]
+    display: Annotated[str, Field(max_length=200)]
 
 
 class ExplanationRequest(BaseModel):
     patient_id: FhirId
     report_id: FhirId
     language: Literal["de"] = "de"
+    requested_by: Requester
 
 
 class FactOut(BaseModel):
@@ -61,6 +71,9 @@ class RemovedOut(BaseModel):
 
 
 class ExplanationResponse(BaseModel):
+    #: The stored DocumentReference (docStatus "preliminary")
+    document: str
+    provenance: str
     report: str
     patient: str
     language: str
@@ -133,12 +146,24 @@ def create_app(settings: Settings | None = None, model: Model | None = None) -> 
 
     @app.post("/v1/explanations", response_model=ExplanationResponse)
     async def create_explanation(request: Request, body: ExplanationRequest) -> ExplanationResponse:
-        """A checked plain-language explanation of one laboratory report
-        (not stored yet). 422 if it fails the checks, 503 without a model."""
-        facts, panel = await load_facts(request.app.state.fhir, body.patient_id, body.report_id)
+        """A checked plain-language explanation of one laboratory report,
+        stored in FHIR as a preliminary DocumentReference with Provenance.
+        422 if it fails the checks, 503 without a model."""
+        fhir: FhirClient = request.app.state.fhir
+        facts, panel = await load_facts(fhir, body.patient_id, body.report_id)
         result = await explain(request.app.state.model, facts, panel)
+        bundle = build_transaction(
+            result,
+            panel_title(facts, panel),
+            body.language,
+            body.requested_by.model_dump(),
+            datetime.now(UTC),
+        )
+        _, document, provenance = await fhir.transaction(bundle)
         by_id = facts.by_id()
         return ExplanationResponse(
+            document=document,
+            provenance=provenance,
             report=facts.report,
             patient=facts.patient,
             language=body.language,

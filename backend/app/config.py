@@ -16,6 +16,10 @@ class Settings:
     oidc_issuer: str = "http://localhost:8081/realms/medai"
     oidc_audience: str = "medai-api"
     oidc_jwks_url: str = ""
+    #: P1 report explainer module (internal API in the Docker network)
+    p1_url: str = "http://127.0.0.1:8010"
+    #: Generating with a local model can take minutes on the first request.
+    p1_timeout_s: float = 660.0
 
     @property
     def jwks_url(self) -> str:
@@ -38,4 +42,6 @@ def get_settings() -> Settings:
         # Inside docker compose the keys are fetched over the internal address
         # (http://keycloak:8080/...), while the issuer stays the browser address.
         oidc_jwks_url=os.environ.get("OIDC_JWKS_URL", ""),
+        p1_url=os.environ.get("P1_URL", "http://127.0.0.1:8010").rstrip("/"),
+        p1_timeout_s=float(os.environ.get("P1_TIMEOUT_S", "660")),
     )

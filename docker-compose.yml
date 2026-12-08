@@ -63,6 +63,8 @@ services:
       OIDC_ISSUER: http://localhost:${KEYCLOAK_PORT:-8081}/realms/medai
       OIDC_AUDIENCE: medai-api
       OIDC_JWKS_URL: http://keycloak:8080/realms/medai/protocol/openid-connect/certs
+      # P1 report explainer (internal API, see p1-explainer below)
+      P1_URL: http://p1-explainer:8000
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
     healthcheck:

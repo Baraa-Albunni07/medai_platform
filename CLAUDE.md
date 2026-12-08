@@ -60,7 +60,7 @@ Schritte:
        MedGemma, austauschbares Modell (Fake für Tests)
 3. [x] Fakten und Leitplanken: Referenzbereiche mit Quelle, Prompt, JSON-Antwort,
        Prüfregeln (Quellen, Zahlen, keine Diagnosen/Medikamente)
-4. [ ] Zurückschreiben: DocumentReference (vorläufig) + Provenance;
+4. [x] Zurückschreiben: DocumentReference (vorläufig) + Provenance;
        Freigeben/Verwerfen nur durch Arzt
 5. [ ] Oberfläche: "Für Patienten erklären", Satz ↔ Wert markieren,
        Sprachwahl, Patientenausdruck

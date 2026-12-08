@@ -101,6 +101,16 @@ class FhirClient:
         # "location" looks like "Observation/123/_history/1"
         return [e["response"]["location"].split("/")[1] for e in response.get("entry", [])]
 
+    async def transaction_entries(self, entries: list[FhirResource]) -> list[str]:
+        """A transaction of prepared entries (each with "resource" and "request",
+        e.g. a PUT with "ifMatch"). Returns "Type/id" of every entry, in order.
+        A version conflict fails the whole transaction (FhirConflictError)."""
+        bundle = {"resourceType": "Bundle", "type": "transaction", "entry": entries}
+        response = await self._send("POST", self._base_url, bundle)
+        return [
+            "/".join(e["response"]["location"].split("/")[:2]) for e in response.get("entry", [])
+        ]
+
     # --- transport ---------------------------------------------------------
 
     async def _get(self, url: str, params: dict[str, Any] | None = None) -> FhirResource:

@@ -1,10 +1,11 @@
 # P1 Report explainer
 
 Module of the MedAI platform that explains laboratory reports to patients in
-plain language. Work in progress (roadmap P1, step 3 of 6): the module reads a
-report through FHIR and returns a checked explanation, every sentence linked to
-the values it is about. The stored result (`DocumentReference` +
-`Provenance`), the doctor's release and the UI follow.
+plain language. Work in progress (roadmap P1, step 4 of 6): the module reads a
+report through FHIR, writes a checked explanation, every sentence linked to the
+values it is about, and stores it back in FHIR as a preliminary document with
+provenance. The platform backend lets doctors release or discard it; the UI
+follows.
 
 > Research prototype with synthetic data. Not a medical device, not for
 > diagnosis or treatment. Every explanation is a draft until a doctor
@@ -45,6 +46,18 @@ explanation is rejected (HTTP 422) if a value outside its range would go
 unexplained. The opening sentence and the closing *"Bitte besprechen Sie
 diesen Befund mit Ihrer Ärztin oder Ihrem Arzt …"* come from code, so they are
 always there.
+
+**Stored in FHIR** ([app/writeback.py](app/writeback.py)), in one transaction:
+
+| Resource | Content |
+| -------- | ------- |
+| `DocumentReference` | category `urn:medai:document-category\|patient-explanation`, `docStatus` **preliminary**, `context.related` → the report; attachments: plain text, and the sentences with facts and sources (`application/vnd.medai.p1-explanation+json`) |
+| `Device` | the model (`medgemma:4b`) with its exact build (Ollama digest), author of the document |
+| `Provenance` | model as author, requesting doctor as enterer; the report, every result and the reference table as sources |
+
+Releasing (`docStatus` final, the doctor as `authenticator`) and discarding
+(`entered-in-error`) are done by the platform backend, doctors only, each with
+another `Provenance` (the doctor as verifier).
 
 Example (MedGemma 4B, synthetic patient, basic metabolic panel):
 

@@ -197,7 +197,7 @@ Deferred in favour of P1; the imaging archive it needs is in place.
 | 1 | Reports in the record: `GET /patients/{id}/reports`, *Befunde* tab | ✅ |
 | 2 | Module skeleton `modules/p1-report-explainer` (FastAPI, Docker), Ollama + MedGemma, swappable model | ✅ |
 | 3 | Facts and guardrails: reference ranges with source, prompt, JSON output, validator | ✅ |
-| 4 | Write-back: `DocumentReference` (preliminary) + `Provenance`; release or discard by doctors only | ⏳ |
+| 4 | Write-back: `DocumentReference` (preliminary) + `Provenance`; release or discard by doctors only | ✅ |
 | 5 | UI: "explain for patient", sentence-to-value highlighting, language choice, patient printout | ⏳ |
 | 6 | More languages, evaluation on ~30 reports, tests and CI, README | ⏳ |
 

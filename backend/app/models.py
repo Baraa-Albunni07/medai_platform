@@ -221,3 +221,45 @@ class Report(BaseModel):
     issued: datetime | None
     performer: str | None
     results: list[ReportResult]
+
+
+class ExplanationFact(BaseModel):
+    """A value the explanation relies on, with the flag computed by the module."""
+
+    id: str
+    source: str
+    name: str
+    value: str
+    reference_range: str | None
+    flag: str
+    flag_text: str
+
+
+class ExplanationSentence(BaseModel):
+    text: str
+    #: Fact ids the sentence is about; empty for the fixed opening/closing sentences
+    facts: list[str]
+    origin: str  # "model" or "system"
+
+
+class Explanation(BaseModel):
+    """A plain-language explanation of a report for the patient (P1).
+
+    status "preliminary" until a doctor releases it ("final").
+    """
+
+    id: str
+    report_id: str | None
+    title: str
+    status: str
+    created: datetime | None
+    model: str | None
+    model_version: str | None
+    requested_by: str | None
+    released_by: str | None
+    released_at: datetime | None
+    language: str | None
+    reference_source: str | None
+    facts: list[ExplanationFact]
+    sentences: list[ExplanationSentence]
+    removed_sentences: int
