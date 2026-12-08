@@ -18,6 +18,8 @@ type NavItem = {
   label: string;
   href?: string; // no href: module planned, shown disabled
   code?: string; // roadmap code, e.g. "R1"
+  /** Module in use without a page of its own: where to find it. */
+  inUse?: string;
   icon: (p: { className?: string }) => React.ReactNode;
 };
 
@@ -30,7 +32,7 @@ const CLINIC: NavItem[] = [
 // The AI modules from the roadmap (docs/ROADMAP.md), in build order.
 const AI_MODULES: NavItem[] = [
   { label: "Hirntumor-Segmentierung", code: "R1", icon: BrainIcon },
-  { label: "Befund-Erklärer", code: "P1", icon: DocumentIcon },
+  { label: "Befund-Erklärer", code: "P1", icon: DocumentIcon, inUse: "In der Patientenakte im Reiter „Befunde“" },
   { label: "Leitlinien-Assistent", code: "A6", icon: BookIcon },
   { label: "EKG-Analyse", code: "K1", icon: HeartPulseIcon },
   { label: "Sepsis-Frühwarnung", code: "K2", icon: ActivityIcon },
@@ -92,8 +94,12 @@ function NavSection({ title, items }: { title: string; items: NavItem[] }) {
               <Icon className="size-4 shrink-0" />
               <span className="flex-1 truncate">{item.label}</span>
               {!item.href && (
-                <span className="text-sidebar-ink-2 rounded border border-white/10 px-1 text-[10px]">
-                  {item.code} · geplant
+                <span
+                  className={`rounded border px-1 text-[10px] ${
+                    item.inUse ? "border-emerald-400/40 text-emerald-300" : "text-sidebar-ink-2 border-white/10"
+                  }`}
+                >
+                  {item.code} · {item.inUse ? "aktiv" : "geplant"}
                 </span>
               )}
             </>
@@ -105,7 +111,10 @@ function NavSection({ title, items }: { title: string; items: NavItem[] }) {
                   <NavLink href={item.href}>{content}</NavLink>
                 </Suspense>
               ) : (
-                <span className={`${navLinkClass} text-sidebar-ink-2 cursor-default`} title="Modul in Planung">
+                <span
+                  className={`${navLinkClass} cursor-default ${item.inUse ? "" : "text-sidebar-ink-2"}`}
+                  title={item.inUse ?? "Modul in Planung"}
+                >
                   {content}
                 </span>
               )}

@@ -19,6 +19,7 @@ research) docking onto shared patient data via **FHIR R4**.
 ![Start page: key figures, open visits, recently opened records, latest imaging](docs/screenshots/start-page.png)
 ![Imaging archive: all examinations with patient and viewer link](docs/screenshots/imaging-archive.png)
 ![Print preview of the patient summary](docs/screenshots/print-preview.png)
+![P1: released explanation printed for the patient](docs/screenshots/p1-patient-handout.png)
 ![Imaging tab with a viewer link](docs/screenshots/patient-imaging.png)
 ![Brain MRI (FLAIR) in the OHIF viewer](docs/screenshots/viewer-mri.png)
 ![Documentation menu in the patient banner](docs/screenshots/document-menu.png)
@@ -173,8 +174,14 @@ diagnosis, no advice). The result is stored in FHIR as a **preliminary**
 model as a `Device` and a `Provenance` naming model, requesting doctor, report,
 results and the reference table. Only doctors may create, release or discard
 explanations; releasing records who checked it, again with a `Provenance`.
-The UI follows (see the [roadmap](docs/ROADMAP.md) and the
-[module README](modules/p1-report-explainer/README.md)).
+In the record's *Befunde* tab a doctor clicks *Für Patienten erklären*;
+every AI sentence shows the values it relies on, and hovering it highlights
+them in the results table. Only a released explanation can be printed for the
+patient, with a plain value table and a note that it was written with AI and
+checked by a named doctor. See the [roadmap](docs/ROADMAP.md) and the
+[module README](modules/p1-report-explainer/README.md).
+
+![P1 explanation in the record: preliminary, each sentence with its values](docs/screenshots/p1-explanation.png)
 
 ```bash
 docker compose --profile ai up -d                  # adds Ollama (needs an NVIDIA GPU)
@@ -370,8 +377,9 @@ licensed terminology mapping.
   - *Labor* – cumulative lab report grouped by section (electrolytes, kidney,
     blood count, ...), German short names for LOINC codes, trend chart per test
   - *Befunde* – the laboratory reports one by one, as the lab sent them (panel
-    name in German, results in the report's order); the input for the P1
-    report explainer
+    name in German, results in the report's order), with the P1 explanations
+    for patients (create, check, release, discard; doctors only) and the
+    patient handout
   - *Diagnosen*, *Medikation*, *Behandlungsplan*, *Notizen*, *Verlauf* – tables,
     plans and note texts with filters
 - **Documentation:** "Neuer Patient" in the patient list, "Stammdaten" to edit
@@ -419,7 +427,7 @@ Set `BACKEND_URL` to point at a different backend.
 | ----- | ---- | ------- |
 | Backend | ruff lint/format, 110 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
 | Module P1 | ruff lint/format, pytest against mocked FHIR and Ollama, with the fake model (no GPU in CI) | `cd modules/p1-report-explainer && uv run pytest` |
-| Frontend | ESLint, TypeScript, 59 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
+| Frontend | ESLint, TypeScript, 60 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
 | End-to-end | Full stack in Docker, 10 Synthea patients imported, Keycloak included; every endpoint and record view checked with a real login; then a patient is created and documented in every area, doctor vs. nurse permissions and logout are checked, and a laboratory report is explained by P1 and released ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
 
 [GitHub Actions](.github/workflows/ci.yml) runs all of them on every push and pull request.

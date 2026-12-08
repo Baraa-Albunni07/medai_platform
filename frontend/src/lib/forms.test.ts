@@ -93,6 +93,11 @@ describe("toFormState", () => {
     expect(state.values).toEqual({ heart_rate: "1200" }); // the form keeps the input
   });
 
+  it("shows the message of a P1 explanation that failed the checks", () => {
+    const state = toFormState({ status: 422, detail: { message: "Prüfung nicht bestanden", problems: ["F1 fehlt"] } }, {});
+    expect(state.formError).toBe("Prüfung nicht bestanden");
+  });
+
   it("explains conflicts and unreachable servers", () => {
     expect(toFormState({ status: 409, detail: "Bitte neu laden." }, {}).formError).toBe("Bitte neu laden.");
     expect(toFormState({ status: 502, detail: "FHIR server error" }, {}).formError).toMatch(/nicht erreichbar/);

@@ -60,3 +60,37 @@ export async function changeStatus(
   refresh();
   return {};
 }
+
+// --- P1: explanations of reports for patients ------------------------------------
+
+export type ExplainResult = { error?: string; problems?: string[] };
+
+function explainError(detail: unknown, status: number): ExplainResult {
+  if (detail && typeof detail === "object" && !Array.isArray(detail) && "problems" in detail) {
+    const { message, problems } = detail as { message: string; problems: string[] };
+    return { error: message, problems };
+  }
+  if (typeof detail === "string") return { error: detail };
+  return { error: status === 503 ? "Der Befund-Erklärer ist nicht verfügbar." : "Die Erklärung konnte nicht erstellt werden." };
+}
+
+/** Ask P1 for a checked explanation of a report (stored as preliminary). */
+export async function explainReport(patientId: string, reportId: string): Promise<ExplainResult> {
+  const result = await send("POST", `/patients/${assertId(patientId)}/reports/${assertId(reportId)}/explanations`, {});
+  if (!result.ok) return explainError(result.error.detail, result.error.status);
+  refresh();
+  return {};
+}
+
+/** Release (doctor checked it) or discard an explanation. */
+export async function decideExplanation(
+  patientId: string,
+  explanationId: string,
+  decision: "release" | "discard",
+): Promise<ExplainResult> {
+  const path = `/patients/${assertId(patientId)}/explanations/${assertId(explanationId)}/${decision}`;
+  const result = await send("POST", path, {});
+  if (!result.ok) return explainError(result.error.detail, result.error.status);
+  refresh();
+  return {};
+}

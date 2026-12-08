@@ -247,6 +247,45 @@ export type Report = {
 /** Laboratory reports with their results, newest first. */
 export const getReports = (patientId: string) => get<Report[]>(`/patients/${id(patientId)}/reports`);
 
+export type ExplanationFact = {
+  id: string;
+  source: string;
+  name: string;
+  value: string;
+  reference_range: string | null;
+  flag: "low" | "normal" | "high" | "none";
+  flag_text: string;
+};
+
+export type ExplanationSentence = {
+  text: string;
+  /** Fact ids (F1, ...) the sentence relies on; empty for the fixed sentences. */
+  facts: string[];
+  origin: "model" | "system";
+};
+
+/** P1: a plain-language explanation of a report for the patient. */
+export type Explanation = {
+  id: string;
+  report_id: string | null;
+  title: string;
+  status: "preliminary" | "final";
+  created: string | null;
+  model: string | null;
+  model_version: string | null;
+  requested_by: string | null;
+  released_by: string | null;
+  released_at: string | null;
+  language: string | null;
+  reference_source: string | null;
+  facts: ExplanationFact[];
+  sentences: ExplanationSentence[];
+  removed_sentences: number;
+};
+
+export const getExplanations = (patientId: string) =>
+  get<Explanation[]>(`/patients/${id(patientId)}/explanations`);
+
 export const getImaging = (patientId: string) =>
   get<ImagingStudy[]>(`/patients/${id(patientId)}/imaging`);
 
@@ -278,7 +317,11 @@ export function searchCatalog(name: string, q: string, limit = 15) {
 /** Validation problem from the backend: FastAPI/Pydantic error list or a message. */
 export type BackendError = {
   status: number;
-  detail: string | { loc: (string | number)[]; msg: string; type: string; ctx?: Record<string, unknown> }[];
+  detail:
+    | string
+    | { loc: (string | number)[]; msg: string; type: string; ctx?: Record<string, unknown> }[]
+    /** P1: an explanation that failed the module's checks. */
+    | { message: string; problems: string[] };
 };
 
 export type WriteResult<T> = { ok: true; data: T } | { ok: false; error: BackendError };

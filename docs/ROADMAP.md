@@ -198,7 +198,7 @@ Deferred in favour of P1; the imaging archive it needs is in place.
 | 2 | Module skeleton `modules/p1-report-explainer` (FastAPI, Docker), Ollama + MedGemma, swappable model | ✅ |
 | 3 | Facts and guardrails: reference ranges with source, prompt, JSON output, validator | ✅ |
 | 4 | Write-back: `DocumentReference` (preliminary) + `Provenance`; release or discard by doctors only | ✅ |
-| 5 | UI: "explain for patient", sentence-to-value highlighting, language choice, patient printout | ⏳ |
+| 5 | UI: "explain for patient", sentence-to-value highlighting, release/discard, patient printout (language choice moves to step 6) | ✅ |
 | 6 | More languages, evaluation on ~30 reports, tests and CI, README | ⏳ |
 
 ### A6 Guideline assistant (Clinical workflow) ⏳

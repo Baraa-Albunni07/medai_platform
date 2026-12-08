@@ -142,6 +142,9 @@ released=$(send POST "/patients/$report_pid/explanations/$eid/release" '{}')
 expect_status 409 POST "/patients/$report_pid/explanations/$eid/release" '{}'
 [[ $(get "/patients/$report_pid/explanations" | jq --arg id "$eid" '[.[] | select(.id == $id)] | length') == 1 ]] || fail "explanation not listed"
 echo "ok: released by CI Testlauf, listed, second release refused"
+check_page "/patients/$report_pid/reports" "Erklärung für Patienten"
+check_page "/patients/$report_pid/reports" "geprüft von CI Testlauf"
+check_page "/patients/$report_pid/explanations/$eid/print" "Ihr Laborbefund, einfach erklärt"
 
 step "logout ends the session"
 status=$(curl -sS -b "$JARS/nurse" -c "$JARS/nurse" -o /dev/null -w '%{http_code}' -X POST "$FRONTEND/auth/logout")

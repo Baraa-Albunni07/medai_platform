@@ -2,20 +2,32 @@
 
 import { useState } from "react";
 
-import { Empty, Panel } from "@/components/ui";
-import type { Report } from "@/lib/api";
+import { ExplanationPanel } from "@/components/patient/ExplanationPanel";
+import { Badge, Empty, Panel } from "@/components/ui";
+import type { Explanation, Report } from "@/lib/api";
 import { labName, reportName } from "@/lib/clinical";
 import { formatDateTime, formatValue } from "@/lib/format";
 import { unitLabel } from "@/lib/labels";
 
 /**
  * Laboratory reports: the list on the left, the selected report's results on
- * the right, as the lab sent them (one panel per order). The cumulative view
- * across all dates is the Labor tab.
+ * the right, as the lab sent them (one panel per order), and below them the
+ * P1 explanations for patients. The cumulative view across all dates is the
+ * Labor tab.
  */
-export function ReportsView({ reports }: { reports: Report[] }) {
+export function ReportsView({
+  patientId,
+  reports,
+  explanations,
+}: {
+  patientId: string;
+  reports: Report[];
+  explanations: Explanation[];
+}) {
   const [selectedId, setSelectedId] = useState(reports[0]?.id ?? null);
+  const [highlighted, setHighlighted] = useState<string[]>([]);
   const selected = reports.find((r) => r.id === selectedId) ?? reports[0];
+  const byReport = (id: string) => explanations.filter((e) => e.report_id === id);
 
   return (
     <div className="space-y-3">
@@ -34,19 +46,24 @@ export function ReportsView({ reports }: { reports: Report[] }) {
                 <li key={report.id}>
                   <button
                     type="button"
-                    onClick={() => setSelectedId(report.id)}
+                    onClick={() => {
+                      setSelectedId(report.id);
+                      setHighlighted([]);
+                    }}
                     aria-pressed={report.id === selected.id}
                     className={`w-full px-3 py-2 text-left ${report.id === selected.id ? "bg-accent-soft shadow-[inset_3px_0_0_var(--accent)]" : "hover:bg-surface-2"}`}
                   >
                     <div className="truncate font-medium">{reportName(report)}</div>
-                    <div className="text-ink-3 tabular text-[12px]">
+                    <div className="text-ink-3 tabular flex items-center gap-1.5 text-[12px]">
                       {formatDateTime(report.effective)} · {report.results.length} Werte
+                      <ExplanationBadge explanations={byReport(report.id)} />
                     </div>
                   </button>
                 </li>
               ))}
             </ul>
           </Panel>
+          <div className="space-y-3">
           <Panel
             title={reportName(selected)}
             meta={`${formatDateTime(selected.effective)}${selected.performer ? ` · ${selected.performer}` : ""}`}
@@ -66,7 +83,14 @@ export function ReportsView({ reports }: { reports: Report[] }) {
                 </thead>
                 <tbody>
                   {selected.results.map((result) => (
-                    <tr key={result.observation_id}>
+                    <tr
+                      key={result.observation_id}
+                      className={
+                        highlighted.includes(`Observation/${result.observation_id}`)
+                          ? "[&>td]:bg-accent-soft [&>td:first-child]:shadow-[inset_3px_0_0_var(--accent)]"
+                          : undefined
+                      }
+                    >
                       <td>{labName(result)}</td>
                       <td className="tabular text-right font-medium">
                         {result.value !== null ? formatValue(result.value) : (result.value_text ?? "—")}
@@ -79,8 +103,24 @@ export function ReportsView({ reports }: { reports: Report[] }) {
               </table>
             )}
           </Panel>
+          <ExplanationPanel
+            patientId={patientId}
+            reportId={selected.id}
+            explanations={byReport(selected.id)}
+            onHighlight={setHighlighted}
+          />
+          </div>
         </div>
       )}
     </div>
+  );
+}
+
+function ExplanationBadge({ explanations }: { explanations: Explanation[] }) {
+  if (explanations.length === 0) return null;
+  return explanations.some((e) => e.status === "final") ? (
+    <Badge tone="ok">Erklärung</Badge>
+  ) : (
+    <Badge tone="warning">Entwurf</Badge>
   );
 }

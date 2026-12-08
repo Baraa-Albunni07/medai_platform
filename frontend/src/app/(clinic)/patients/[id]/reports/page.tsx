@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 import { ReportsView } from "@/components/patient/ReportsView";
 import { RecordSkeleton } from "@/components/patient/RecordSkeleton";
-import { getReports } from "@/lib/api";
+import { getExplanations, getReports } from "@/lib/api";
 import { orNotFound } from "@/lib/load";
 
 export const metadata: Metadata = { title: "Befunde" };
@@ -18,6 +18,6 @@ export default function ReportsPage({ params }: PageProps<"/patients/[id]/report
 
 async function Reports({ params }: Pick<PageProps<"/patients/[id]/reports">, "params">) {
   const { id } = await params;
-  const reports = await orNotFound(getReports(id));
-  return <ReportsView reports={reports} />;
+  const [reports, explanations] = await orNotFound(Promise.all([getReports(id), getExplanations(id)]));
+  return <ReportsView patientId={id} reports={reports} explanations={explanations} />;
 }

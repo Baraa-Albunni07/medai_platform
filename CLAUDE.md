@@ -62,7 +62,7 @@ Schritte:
        Prüfregeln (Quellen, Zahlen, keine Diagnosen/Medikamente)
 4. [x] Zurückschreiben: DocumentReference (vorläufig) + Provenance;
        Freigeben/Verwerfen nur durch Arzt
-5. [ ] Oberfläche: "Für Patienten erklären", Satz ↔ Wert markieren,
+5. [x] Oberfläche: "Für Patienten erklären", Satz ↔ Wert markieren,
        Sprachwahl, Patientenausdruck
 6. [ ] Weitere Sprachen, Evaluation (ca. 30 Befunde), Tests/CI, README
 

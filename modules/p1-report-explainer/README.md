@@ -1,11 +1,12 @@
 # P1 Report explainer
 
 Module of the MedAI platform that explains laboratory reports to patients in
-plain language. Work in progress (roadmap P1, step 4 of 6): the module reads a
-report through FHIR, writes a checked explanation, every sentence linked to the
-values it is about, and stores it back in FHIR as a preliminary document with
-provenance. The platform backend lets doctors release or discard it; the UI
-follows.
+plain language (roadmap P1, step 5 of 6; more languages and the evaluation
+follow). The module reads a report through FHIR, writes a checked explanation,
+every sentence linked to the values it is about, and stores it back in FHIR as
+a preliminary document with provenance. In the platform, doctors create,
+check, release or discard explanations in the record's *Befunde* tab and print
+released ones for the patient.
 
 > Research prototype with synthetic data. Not a medical device, not for
 > diagnosis or treatment. Every explanation is a draft until a doctor

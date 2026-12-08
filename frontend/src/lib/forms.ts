@@ -48,7 +48,7 @@ export function values(form: FormData): Record<string, string> {
   return result;
 }
 
-type PydanticError = Exclude<BackendError["detail"], string>[number];
+type PydanticError = Extract<BackendError["detail"], unknown[]>[number];
 
 function translate(error: PydanticError): string {
   const ctx = error.ctx ?? {};
@@ -90,6 +90,9 @@ function translate(error: PydanticError): string {
 
 /** Map a failed write to messages: field errors where possible, else one form error. */
 export function toFormState(error: BackendError, submitted: Record<string, string>): FormState {
+  if (typeof error.detail === "object" && !Array.isArray(error.detail)) {
+    return { fieldErrors: {}, formError: error.detail.message, values: submitted };
+  }
   if (typeof error.detail !== "string") {
     const fieldErrors: Record<string, string> = {};
     const general: string[] = [];
