@@ -1,9 +1,11 @@
 import { SearchIcon } from "@/components/icons";
+import { SidebarToggle } from "@/components/shell/SidebarDrawer";
 
 /** Global header: quick patient search (plain GET form, works without JS). */
 export function Topbar() {
   return (
-    <header id="app-topbar" className="border-line bg-surface flex h-12 shrink-0 items-center gap-4 border-b px-4">
+    <header id="app-topbar" className="border-line bg-surface flex h-12 shrink-0 items-center gap-3 border-b px-4">
+      <SidebarToggle />
       <form action="/patients" role="search" className="relative w-full max-w-sm">
         <label htmlFor="global-search" className="sr-only">
           Patient suchen
@@ -17,7 +19,7 @@ export function Topbar() {
         />
       </form>
       <div className="ml-auto flex items-center gap-3 text-[12px]">
-        <span className="border-warning/30 bg-warning-soft text-warning rounded-full border px-2.5 py-0.5 font-medium">
+        <span className="border-warning/30 bg-warning-soft text-warning whitespace-nowrap rounded-full border px-2.5 py-0.5 font-medium">
           Demo · synthetische Daten
         </span>
       </div>

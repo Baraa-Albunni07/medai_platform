@@ -16,7 +16,9 @@ export function Panel({
   meta?: React.ReactNode;
   action?: React.ReactNode;
   children: React.ReactNode;
-  /** No inner padding, e.g. for tables that run edge to edge. */
+  /** No inner padding, e.g. for tables that run edge to edge. Below xl the
+      body scrolls sideways so wide tables stay reachable on tablets (sticky
+      table headers then stick to the panel instead of the page). */
   flush?: boolean;
   className?: string;
 }) {
@@ -27,7 +29,7 @@ export function Panel({
         {meta && <span className="text-ink-3 text-[12px]">{meta}</span>}
         {action && <div className="ml-auto">{action}</div>}
       </header>
-      <div className={flush ? "min-h-0 flex-1" : "flex-1 p-3"}>{children}</div>
+      <div className={flush ? "min-h-0 flex-1 max-xl:overflow-x-auto" : "flex-1 p-3"}>{children}</div>
     </section>
   );
 }

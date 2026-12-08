@@ -14,7 +14,7 @@ research) docking onto shared patient data via **FHIR R4**.
 ![Patient record overview: banner with allergies, vital signs, diagnoses, medication, visits and labs](docs/screenshots/patient-overview.png)
 
 <details>
-<summary>More screenshots: start page, imaging and viewer, documentation, lab report, vital signs, care plans, notes, patient list, dark mode</summary>
+<summary>More screenshots: start page, imaging and viewer, documentation, lab report, vital signs, care plans, notes, patient list, tablet, dark mode</summary>
 
 ![Start page: key figures, open visits, recently opened records, latest imaging](docs/screenshots/start-page.png)
 ![Imaging archive: all examinations with patient and viewer link](docs/screenshots/imaging-archive.png)
@@ -28,6 +28,8 @@ research) docking onto shared patient data via **FHIR R4**.
 ![Treatment plans](docs/screenshots/patient-careplans.png)
 ![Clinical notes](docs/screenshots/patient-notes.png)
 ![Patient list](docs/screenshots/patient-list.png)
+![Tablet, portrait: medication table scrolls sideways inside its panel](docs/screenshots/tablet-portrait.png)
+![Tablet: navigation drawer opened from the menu button](docs/screenshots/tablet-navigation.png)
 ![Patient record overview in dark mode](docs/screenshots/patient-overview-dark.png)
 
 </details>
@@ -264,6 +266,11 @@ licensed terminology mapping.
   carries the patient's name, date of birth and PID plus "Seite X von Y"
   (CSS page margin boxes). "Save as PDF" in the browser's print dialog
   produces the PDF.
+- **Tablet-ready:** below 1280 px (iPad portrait and landscape) the sidebar
+  becomes a drawer behind a menu button (closes on Escape, backdrop tap or
+  navigation; focus moves into it and back). Wide tables scroll sideways inside
+  their panel, and the record tabs scroll with the active tab kept in view.
+  Checked at 820×1180 and 1180×820.
 - **Status actions** in the tables: resolve a diagnosis, stop a drug, discharge
   a visit, complete a plan, or mark any entry as entered in error (with
   confirmation). Nothing is deleted.

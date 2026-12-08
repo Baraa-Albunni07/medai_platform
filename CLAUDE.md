@@ -54,7 +54,7 @@ Schritte:
 2. [x] Startseite / Arbeitsplatz: Kennzahlen, offene Besuche, zuletzt
        geöffnete Patienten, neue Bilder, Schnellaktionen
 3. [x] Druckansicht / PDF: Übersicht mit Medikationsplan
-4. [ ] Tablet-tauglich: einklappbare Seitenleiste, getestet im iPad-Format
+4. [x] Tablet-tauglich: einklappbare Seitenleiste, getestet im iPad-Format
 5. [ ] Anmeldung (X1): Keycloak, Demo-Benutzer mit Rollen, Benutzer als Erfasser
 
 ## Abgeschlossen: F2 Bildarchiv
