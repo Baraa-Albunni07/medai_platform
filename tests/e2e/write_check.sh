@@ -5,10 +5,13 @@
 #
 # Usage: tests/e2e/write_check.sh [BACKEND_URL] [FRONTEND_URL]
 # Requires curl and jq. Writes fictional test data into the FHIR server.
+# Backend calls use the medai-e2e service account (role arzt), see token.sh.
 set -euo pipefail
 
 BACKEND="${1:-http://127.0.0.1:8000}"
 FRONTEND="${2:-http://127.0.0.1:3000}"
+TOKEN="${TOKEN:-$(bash "$(dirname "$0")/token.sh")}"
+AUTH="Authorization: Bearer $TOKEN"
 
 step() { echo "--- $*"; }
 fail() { echo "FAIL: $*" >&2; exit 1; }
@@ -16,7 +19,7 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 # POST/PUT/PATCH JSON, fail on any non-2xx status, print the response body.
 send() {
   local method=$1 path=$2 body=$3 response status
-  response=$(curl -sS -X "$method" "$BACKEND$path" -H "Content-Type: application/json" -d "$body" -w '\n%{http_code}')
+  response=$(curl -sS -X "$method" "$BACKEND$path" -H "$AUTH" -H "Content-Type: application/json" -d "$body" -w '\n%{http_code}')
   status=${response##*$'\n'}
   [[ $status == 2* ]] || fail "$method $path -> $status: ${response%$'\n'*}"
   echo "${response%$'\n'*}"
@@ -25,12 +28,22 @@ send() {
 # Expect a specific error status (validation, foreign patient).
 expect_status() {
   local expected=$1 method=$2 path=$3 body=$4 status
-  status=$(curl -sS -o /dev/null -w '%{http_code}' -X "$method" "$BACKEND$path" -H "Content-Type: application/json" -d "$body")
+  status=$(curl -sS -o /dev/null -w '%{http_code}' -X "$method" "$BACKEND$path" -H "$AUTH" -H "Content-Type: application/json" -d "$body")
   [[ $status == "$expected" ]] || fail "$method $path: expected $expected, got $status"
   echo "ok: $method $path -> $status"
 }
 
-get() { curl -fsS "$BACKEND$1"; }
+get() { curl -fsS -H "$AUTH" "$BACKEND$1"; }
+
+step "login required"
+for path in /patients /me; do
+  status=$(curl -sS -o /dev/null -w '%{http_code}' "$BACKEND$path")
+  [[ $status == 401 ]] || fail "GET $path without token: expected 401, got $status"
+done
+status=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$BACKEND/patients" -H "Content-Type: application/json" -d '{}')
+[[ $status == 401 ]] || fail "POST /patients without token: expected 401, got $status"
+[[ $(get /me | jq -r .role_label) == "Arzt" ]] || fail "service account is not a doctor"
+echo "ok: 401 without token, service account acts as Arzt"
 
 step "create patient"
 patient=$(send POST /patients '{"family":"Pruefung","given":"Erika","gender":"female","birth_date":"1970-01-15","city":"Berlin","language":"de"}')
@@ -66,6 +79,7 @@ step "backend reads show the documentation immediately"
 [[ $(get "/patients/$pid/allergies" | jq -r '.[0].criticality') == "high" ]] || fail "allergy missing"
 [[ $(get "/patients/$pid/encounters" | jq -r '.[0].status') == "finished" ]] || fail "encounter not finished"
 [[ $(get "/patients/$pid/careplans" | jq -r '.[0].title') == "Blutdruckeinstellung" ]] || fail "care plan missing"
+[[ $(get "/patients/$pid/medications" | jq -r '.[0].requester') == "CI Testlauf" ]] || fail "prescriber is not the logged-in user"
 [[ $(get "/patients/$pid/notes" | jq 'length') == "0" ]] || fail "note in error still visible"
 echo "ok: all entries readable, statuses applied, entry in error hidden"
 

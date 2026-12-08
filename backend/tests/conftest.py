@@ -1,18 +1,87 @@
-"""Shared fixtures: the app runs against a mocked FHIR server (respx),
-so tests need neither Docker nor network access."""
+"""Shared fixtures: the app runs against a mocked FHIR server (respx) and
+accepts tokens signed with a key generated for the test session, so tests
+need neither Docker, Keycloak nor network access."""
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+import json
+import time
+from collections.abc import Callable, Iterator
 
+import httpx
+import jwt
 import pytest
 import respx
+from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi.testclient import TestClient
 
+from app.auth import TokenVerifier
 from app.config import Settings
 from app.main import create_app
 
 FHIR = "http://fhir.test/fhir"
+ISSUER = "http://keycloak.test/realms/medai"
+AUDIENCE = "medai-api"
+KID = "test-key"
+
+TokenFactory = Callable[..., str]
+
+
+@pytest.fixture(scope="session")
+def signing_key() -> rsa.RSAPrivateKey:
+    return rsa.generate_private_key(public_exponent=65537, key_size=2048)
+
+
+def jwks_of(private_key: rsa.RSAPrivateKey, kid: str = KID) -> dict:
+    """The public half as a JWKS document, as Keycloak publishes it."""
+    jwk = json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(private_key.public_key()))
+    jwk.update(kid=kid, use="sig", alg="RS256")
+    return {"keys": [jwk]}
+
+
+def jwks_http(jwks: dict) -> httpx.AsyncClient:
+    """HTTP client whose every request returns the JWKS (no network, no respx)."""
+    return httpx.AsyncClient(
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, json=jwks))
+    )
+
+
+@pytest.fixture
+def make_token(signing_key: rsa.RSAPrivateKey) -> TokenFactory:
+    """Build a Keycloak-like access token; keyword arguments override claims
+    (None removes a claim)."""
+
+    def factory(
+        roles: tuple[str, ...] = ("arzt",),
+        username: str = "dr.test",
+        name: str = "Dr. Test",
+        key: rsa.RSAPrivateKey | None = None,
+        kid: str = KID,
+        **overrides,
+    ) -> str:
+        now = int(time.time())
+        claims = {
+            "iss": ISSUER,
+            "aud": [AUDIENCE, "account"],
+            "sub": f"uuid-{username}",
+            "typ": "Bearer",
+            "iat": now,
+            "exp": now + 300,
+            "preferred_username": username,
+            "name": name,
+            "given_name": name.split()[-2] if len(name.split()) > 1 else None,
+            "family_name": name.split()[-1],
+            "realm_access": {"roles": ["default-roles-medai", *roles]},
+        }
+        claims.update(overrides)
+        claims = {k: v for k, v in claims.items() if v is not None}
+        return jwt.encode(claims, key or signing_key, algorithm="RS256", headers={"kid": kid})
+
+    return factory
+
+
+def bearer(token: str) -> dict:
+    return {"Authorization": f"Bearer {token}"}
 
 
 @pytest.fixture
@@ -22,10 +91,30 @@ def fhir_mock() -> Iterator[respx.MockRouter]:
 
 
 @pytest.fixture
-def client(fhir_mock: respx.MockRouter) -> Iterator[TestClient]:
-    settings = Settings(fhir_base_url=FHIR, fhir_timeout_s=5, cors_origins=[])
-    with TestClient(create_app(settings)) as test_client:
+def anonymous_client(
+    fhir_mock: respx.MockRouter, signing_key: rsa.RSAPrivateKey
+) -> Iterator[TestClient]:
+    """The app without a logged-in user."""
+    settings = Settings(
+        fhir_base_url=FHIR,
+        fhir_timeout_s=5,
+        cors_origins=[],
+        oidc_issuer=ISSUER,
+        oidc_audience=AUDIENCE,
+    )
+    app = create_app(settings)
+    with TestClient(app) as test_client:
+        app.state.verifier = TokenVerifier(
+            ISSUER, AUDIENCE, settings.jwks_url, jwks_http(jwks_of(signing_key))
+        )
         yield test_client
+
+
+@pytest.fixture
+def client(anonymous_client: TestClient, make_token: TokenFactory) -> TestClient:
+    """The app with a logged-in doctor (role arzt, username dr.test)."""
+    anonymous_client.headers.update(bearer(make_token()))
+    return anonymous_client
 
 
 # --- FHIR resource builders ------------------------------------------------

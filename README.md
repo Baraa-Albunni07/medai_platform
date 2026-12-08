@@ -159,8 +159,8 @@ browser ──> viewer (OHIF + nginx, :3001) ──read-only DICOMweb──> Ort
 
 ## Login and roles (Keycloak)
 
-> Work in progress (roadmap X1): Keycloak runs and issues tokens; the backend
-> and frontend start requiring them in the next steps.
+> Work in progress (roadmap X1): Keycloak and the backend checks are in place;
+> the frontend login follows.
 
 **Keycloak** is the identity provider. Its realm `medai` lives in
 [infra/keycloak/medai-realm.json](infra/keycloak/medai-realm.json) and is
@@ -170,7 +170,7 @@ is German.
 
 | Demo user | Role | Name | May document |
 | --------- | ---- | ---- | ------------ |
-| `dr.demo` | `arzt` | Dr. Mara Demo | everything |
+| `dr.demo` | `arzt` | Mara Demo | everything |
 | `pflege.demo` | `pflege` | Jonas Beispiel | demographics, vital signs, allergies, notes |
 
 Passwords come from `.env` (`DEMO_DOCTOR_PASSWORD`, `DEMO_NURSE_PASSWORD`).
@@ -189,6 +189,19 @@ The users are fictional; their e-mail addresses use the reserved domain
   and signing keys over the internal address.
 - Sessions end after 30 minutes without activity (10 hours at most); access
   tokens live 5 minutes. Brute-force protection is on.
+- **The backend is the guard.** Every route except `/health` needs a valid
+  access token (`401` otherwise): signature checked against Keycloak's keys
+  (cached, refreshed on key rotation), issuer, audience `medai-api`, expiry and
+  token type. A token without one of the roles gets `403`, and so does a write
+  outside the role's areas (e.g. a nurse prescribing). Status changes follow
+  the same table ([backend/app/auth.py](backend/app/auth.py)). `GET /me`
+  returns the user and what they may document.
+- **Every entry names its author:** each user becomes a FHIR `Practitioner`
+  (`Practitioner/medai-user-<username>`, role as qualification), referenced as
+  recorder, requester, performer or author. Entries from before the login
+  keep "Dr. Demo".
+- Scripts and CI call the API as the `medai-e2e` service account:
+  `curl -H "Authorization: Bearer $(tests/e2e/token.sh)" http://127.0.0.1:8000/me`
 - Dev mode serves plain HTTP on localhost only. A real deployment needs HTTPS,
   a database and a production start (`kc.sh start`).
 
@@ -196,6 +209,8 @@ The users are fictional; their e-mail addresses use the reserved domain
 
 FastAPI service in [backend/](backend/) that turns FHIR resources into flat,
 typed JSON for the frontend. It reads only through the FHIR API.
+Every endpoint except `/health` requires a Keycloak access token
+(`Authorization: Bearer …`, see [Login and roles](#login-and-roles-keycloak)).
 
 | Endpoint | Returns |
 | -------- | ------- |
@@ -210,6 +225,7 @@ typed JSON for the frontend. It reads only through the FHIR API.
 | `GET /imaging/studies` | All studies with images in the archive, each with its patient |
 | `GET /worklist` | Start page: key figures and open visits across all patients |
 | `GET /patients/{id}/medications?status=` | Medication orders, newest first |
+| `GET /me` | Logged-in user, role and the documentation areas they may write |
 | `GET /health` | Backend status and FHIR reachability |
 
 Known limitation: FHIR name search and sorting cover *all* of a patient's names,

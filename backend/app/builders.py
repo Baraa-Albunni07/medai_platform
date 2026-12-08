@@ -13,7 +13,6 @@ from datetime import UTC, date, datetime, time
 
 from app import catalog
 from app.catalog import CatalogName
-from app.recorder import recorder_reference
 from app.write_models import (
     AllergyInput,
     CarePlanInput,
@@ -190,7 +189,7 @@ def apply_patient_update(existing: dict, data: PatientInput) -> dict:
 ENCOUNTER_CLASS_DISPLAY = {"AMB": "ambulatory", "IMP": "inpatient encounter", "EMER": "emergency"}
 
 
-def build_encounter(data: EncounterInput, patient_id: str, now: datetime) -> dict:
+def build_encounter(data: EncounterInput, patient_id: str, now: datetime, *, by: dict) -> dict:
     start = data.start or now
     return _without_none(
         {
@@ -203,7 +202,7 @@ def build_encounter(data: EncounterInput, patient_id: str, now: datetime) -> dic
             },
             "type": [coded(data.type, "encounter_types")] if data.type else None,
             "subject": ref("Patient", patient_id),
-            "participant": [{"individual": recorder_reference()}],
+            "participant": [{"individual": by}],
             "period": {"start": iso(start)},
             "reasonCode": [coded(data.reason, "conditions")] if data.reason else None,
         }
@@ -234,7 +233,12 @@ def _concept(code: str, display: str) -> dict:
 
 
 def _observation(
-    patient_id: str, category: str, effective: datetime, now: datetime, encounter_id: str | None
+    patient_id: str,
+    category: str,
+    effective: datetime,
+    now: datetime,
+    encounter_id: str | None,
+    by: dict,
 ) -> dict:
     return _without_none(
         {
@@ -245,7 +249,7 @@ def _observation(
             "encounter": ref("Encounter", encounter_id),
             "effectiveDateTime": iso(effective),
             "issued": iso(now),
-            "performer": [recorder_reference()],
+            "performer": [by],
         }
     )
 
@@ -255,7 +259,12 @@ def bmi(weight_kg: float, height_cm: float) -> float:
 
 
 def build_vitals(
-    data: VitalsInput, patient_id: str, now: datetime, latest_height_cm: float | None = None
+    data: VitalsInput,
+    patient_id: str,
+    now: datetime,
+    latest_height_cm: float | None = None,
+    *,
+    by: dict,
 ) -> list[dict]:
     """One Observation per measured value; blood pressure as one panel with two
     components (as Synthea and US Core do). BMI is derived when weight and a
@@ -266,6 +275,7 @@ def build_vitals(
         "effective": effective,
         "now": now,
         "encounter_id": data.encounter_id,
+        "by": by,
     }
     observations = []
     if data.systolic is not None:
@@ -298,11 +308,11 @@ def build_vitals(
     return observations
 
 
-def build_lab(data: LabInput, patient_id: str, now: datetime) -> dict:
+def build_lab(data: LabInput, patient_id: str, now: datetime, *, by: dict) -> dict:
     item = catalog.lookup("labs", data.code)
     if item is None:
         raise UnknownCodeError(f"LOINC {data.code} ist nicht im Laborkatalog")
-    obs = _observation(patient_id, "laboratory", data.effective or now, now, data.encounter_id)
+    obs = _observation(patient_id, "laboratory", data.effective or now, now, data.encounter_id, by)
     obs["code"] = _concept(item.code, item.display)
     obs["valueQuantity"] = _quantity(data.value, item.unit or "1")
     return obs
@@ -318,7 +328,7 @@ def _status(system: str, code: str) -> dict:
     return {"coding": [{"system": system, "code": code}]}
 
 
-def build_condition(data: ConditionInput, patient_id: str, now: datetime) -> dict:
+def build_condition(data: ConditionInput, patient_id: str, now: datetime, *, by: dict) -> dict:
     return _without_none(
         {
             "resourceType": "Condition",
@@ -341,13 +351,13 @@ def build_condition(data: ConditionInput, patient_id: str, now: datetime) -> dic
             "onsetDateTime": day_start(data.onset) if data.onset else iso(now),
             "abatementDateTime": day_start(data.abatement) if data.abatement else None,
             "recordedDate": iso(now),
-            "recorder": recorder_reference(),
+            "recorder": by,
             "note": [{"text": data.note}] if data.note else None,
         }
     )
 
 
-def build_allergy(data: AllergyInput, patient_id: str, now: datetime) -> dict:
+def build_allergy(data: AllergyInput, patient_id: str, now: datetime, *, by: dict) -> dict:
     reaction = None
     if data.reaction:
         reaction = [
@@ -368,14 +378,19 @@ def build_allergy(data: AllergyInput, patient_id: str, now: datetime) -> dict:
             "code": coded(data.substance, "allergies"),
             "patient": ref("Patient", patient_id),
             "recordedDate": iso(now),
-            "recorder": recorder_reference(),
+            "recorder": by,
             "reaction": reaction,
         }
     )
 
 
 def build_medication(
-    data: MedicationInput, patient_id: str, now: datetime, reason_display: str | None = None
+    data: MedicationInput,
+    patient_id: str,
+    now: datetime,
+    reason_display: str | None = None,
+    *,
+    by: dict,
 ) -> dict:
     """reason_display: name of the linked diagnosis, stored with the reference
     so readers can show the indication without an extra lookup."""
@@ -391,7 +406,7 @@ def build_medication(
             "subject": ref("Patient", patient_id),
             "encounter": ref("Encounter", data.encounter_id),
             "authoredOn": day_start(data.start) if data.start else iso(now),
-            "requester": recorder_reference(),
+            "requester": by,
             "reasonReference": [reason] if reason else None,
             "reasonCode": [{"text": data.reason_text}]
             if data.reason_text and not data.reason_condition_id
@@ -404,7 +419,7 @@ def build_medication(
 # --- Care plan, note ---------------------------------------------------------
 
 
-def build_careplan(data: CarePlanInput, patient_id: str, now: datetime) -> dict:
+def build_careplan(data: CarePlanInput, patient_id: str, now: datetime, *, by: dict) -> dict:
     period = _without_none(
         {
             "start": day_start(data.start) if data.start else iso(now),
@@ -421,7 +436,7 @@ def build_careplan(data: CarePlanInput, patient_id: str, now: datetime) -> dict:
             "subject": ref("Patient", patient_id),
             "period": period,
             "created": iso(now),
-            "author": recorder_reference(),
+            "author": by,
             "addresses": [ref("Condition", cid) for cid in data.condition_ids] or None,
             "activity": [
                 {
@@ -446,7 +461,7 @@ NOTE_TYPES = {
 }
 
 
-def build_note(data: NoteInput, patient_id: str, now: datetime) -> dict:
+def build_note(data: NoteInput, patient_id: str, now: datetime, *, by: dict) -> dict:
     code, display = NOTE_TYPES[data.kind]
     return _without_none(
         {
@@ -466,7 +481,7 @@ def build_note(data: NoteInput, patient_id: str, now: datetime) -> dict:
             ],
             "subject": ref("Patient", patient_id),
             "date": iso(now),
-            "author": [recorder_reference()],
+            "author": [by],
             "description": data.title,
             "content": [
                 {

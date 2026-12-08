@@ -151,7 +151,7 @@ built from the Synthea data, with free text as fallback.
 | # | Step | Status |
 | - | ---- | ------ |
 | 1 | Keycloak in docker compose: realm `medai`, roles `arzt` and `pflege`, demo users, clients for frontend, API audience and CI | ✅ |
-| 2 | Backend: verify tokens (signature, issuer, audience, expiry), role-based write permissions, logged-in user as recorder | ⏳ |
+| 2 | Backend: verify tokens (signature, issuer, audience, expiry), role-based write permissions, logged-in user as recorder | ✅ |
 | 3 | Frontend: login (Authorization Code + PKCE, server-side session), user and logout in the header, actions per role | ⏳ |
 | 4 | Tests, CI with Keycloak, README | ⏳ |
 

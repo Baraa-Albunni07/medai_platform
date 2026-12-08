@@ -184,3 +184,14 @@ class ImagingStudy(BaseModel):
     # the viewer. Synthea's own ImagingStudy entries are metadata only.
     viewable: bool
     series: list[ImagingSeries]
+
+
+class Me(BaseModel):
+    """The logged-in user and the documentation areas their role may write."""
+
+    username: str
+    name: str
+    roles: list[str]
+    role_label: str
+    practitioner_id: str
+    may_write: dict[str, bool]

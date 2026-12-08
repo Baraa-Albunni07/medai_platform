@@ -58,6 +58,11 @@ services:
     environment:
       FHIR_BASE_URL: http://fhir:8080/fhir
       CORS_ORIGINS: http://localhost:${FRONTEND_PORT:-3000}
+      # Tokens must be issued by this realm (browser address, see keycloak)
+      # for the medai-api audience; signing keys come over the internal address.
+      OIDC_ISSUER: http://localhost:${KEYCLOAK_PORT:-8081}/realms/medai
+      OIDC_AUDIENCE: medai-api
+      OIDC_JWKS_URL: http://keycloak:8080/realms/medai/protocol/openid-connect/certs
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
     healthcheck:

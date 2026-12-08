@@ -97,17 +97,18 @@
   ],
   "users": [
     {
+      "id": "6d3c1a52-0b7e-4c1e-9a43-2f4b8d1e0a01",
       "username": "dr.demo",
       "enabled": true,
       "email": "dr.demo@example.org",
       "emailVerified": true,
       "firstName": "Mara",
       "lastName": "Demo",
-      "attributes": { "title": ["Dr."] },
       "credentials": [{ "type": "password", "value": "${DEMO_DOCTOR_PASSWORD}", "temporary": false }],
       "realmRoles": ["default-roles-medai", "arzt"]
     },
     {
+      "id": "6d3c1a52-0b7e-4c1e-9a43-2f4b8d1e0a02",
       "username": "pflege.demo",
       "enabled": true,
       "email": "pflege.demo@example.org",
@@ -118,6 +119,7 @@
       "realmRoles": ["default-roles-medai", "pflege"]
     },
     {
+      "id": "6d3c1a52-0b7e-4c1e-9a43-2f4b8d1e0a03",
       "username": "service-account-medai-e2e",
       "enabled": true,
       "firstName": "CI",

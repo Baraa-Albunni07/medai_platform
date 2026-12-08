@@ -10,14 +10,13 @@ NEW_PATIENT = {
 }
 
 
-def mock_recorder(fhir_mock):
-    return fhir_mock.put("/Practitioner/medai-demo-doctor").respond(
-        json={"resourceType": "Practitioner", "id": "medai-demo-doctor"}
+def mock_recorder(fhir_mock, user="dr.test"):
+    return fhir_mock.put(f"/Practitioner/medai-user-{user}").respond(
+        json={"resourceType": "Practitioner", "id": f"medai-user-{user}"}
     )
 
 
-def test_create_patient_registers_recorder_and_posts_patient(client, fhir_mock):
-    recorder = mock_recorder(fhir_mock)
+def test_create_patient_posts_patient(client, fhir_mock):
     route = fhir_mock.post("/Patient").respond(
         201, json={**patient("new1", family="Muster", given=("Erika",)), "meta": {"versionId": "1"}}
     )
@@ -26,7 +25,6 @@ def test_create_patient_registers_recorder_and_posts_patient(client, fhir_mock):
 
     assert response.status_code == 201
     assert response.json()["id"] == "new1"
-    assert recorder.called
     sent = json.loads(route.calls.last.request.content)
     assert sent["name"][0]["family"] == "Muster"
     assert sent["identifier"][0]["value"].startswith("MEDAI-")

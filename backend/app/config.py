@@ -11,6 +11,15 @@ class Settings:
     fhir_base_url: str
     fhir_timeout_s: float
     cors_origins: list[str]
+    # Login (Keycloak): tokens must come from this issuer, be meant for this
+    # audience and be signed with a key from the JWKS URL.
+    oidc_issuer: str = "http://localhost:8081/realms/medai"
+    oidc_audience: str = "medai-api"
+    oidc_jwks_url: str = ""
+
+    @property
+    def jwks_url(self) -> str:
+        return self.oidc_jwks_url or f"{self.oidc_issuer}/protocol/openid-connect/certs"
 
 
 def get_settings() -> Settings:
@@ -24,4 +33,9 @@ def get_settings() -> Settings:
             for origin in os.environ.get("CORS_ORIGINS", "http://localhost:3000").split(",")
             if origin.strip()
         ],
+        oidc_issuer=os.environ.get("OIDC_ISSUER", "http://localhost:8081/realms/medai").rstrip("/"),
+        oidc_audience=os.environ.get("OIDC_AUDIENCE", "medai-api"),
+        # Inside docker compose the keys are fetched over the internal address
+        # (http://keycloak:8080/...), while the issuer stays the browser address.
+        oidc_jwks_url=os.environ.get("OIDC_JWKS_URL", ""),
     )

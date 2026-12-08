@@ -17,6 +17,7 @@ from app.write_models import (
 )
 
 NOW = datetime(2026, 12, 7, 10, 30, tzinfo=UTC)
+BY = {"reference": "Practitioner/medai-user-dr.test", "display": "Dr. Test"}
 
 
 def patient_input(**overrides) -> PatientInput:
@@ -75,7 +76,7 @@ def test_patient_update_keeps_unmanaged_elements():
 
 def test_vitals_build_bp_panel_and_derive_bmi_from_latest_height():
     data = VitalsInput(systolic=128, diastolic=82, heart_rate=72, weight=80)
-    observations = builders.build_vitals(data, "p1", NOW, latest_height_cm=180)
+    observations = builders.build_vitals(data, "p1", NOW, latest_height_cm=180, by=BY)
 
     codes = [o["code"]["coding"][0]["code"] for o in observations]
     assert codes == ["85354-9", "8867-4", "29463-7", "39156-5"]
@@ -87,7 +88,7 @@ def test_vitals_build_bp_panel_and_derive_bmi_from_latest_height():
         "system": "http://unitsofmeasure.org",
         "code": "kg/m2",
     }
-    assert all(o["performer"][0]["display"] == "Dr. Demo" for o in observations)
+    assert all(o["performer"][0]["display"] == "Dr. Test" for o in observations)
     assert all(o["category"][0]["coding"][0]["code"] == "vital-signs" for o in observations)
 
 
@@ -106,12 +107,12 @@ def test_vitals_validation(values):
 
 
 def test_lab_takes_display_and_unit_from_catalog_and_rejects_unknown_code():
-    obs = builders.build_lab(LabInput(code="4548-4", value=6.1), "p1", NOW)
+    obs = builders.build_lab(LabInput(code="4548-4", value=6.1), "p1", NOW, by=BY)
     assert obs["valueQuantity"]["unit"] == "%"
     assert obs["category"][0]["coding"][0]["code"] == "laboratory"
 
     with pytest.raises(builders.UnknownCodeError):
-        builders.build_lab(LabInput(code="00000-0", value=1), "p1", NOW)
+        builders.build_lab(LabInput(code="00000-0", value=1), "p1", NOW, by=BY)
 
 
 def test_condition_with_catalog_code_and_with_free_text():
@@ -119,13 +120,14 @@ def test_condition_with_catalog_code_and_with_free_text():
         ConditionInput(condition=CodedText(code="44054006", text="x"), onset=date(2026, 1, 2)),
         "p1",
         NOW,
+        by=BY,
     )
     assert coded["code"]["coding"][0]["system"] == "http://snomed.info/sct"
     assert coded["onsetDateTime"] == "2026-01-02T00:00:00+00:00"
-    assert coded["recorder"]["display"] == "Dr. Demo"
+    assert coded["recorder"]["display"] == "Dr. Test"
 
     free = builders.build_condition(
-        ConditionInput(condition=CodedText(text="Verdacht auf Borreliose")), "p1", NOW
+        ConditionInput(condition=CodedText(text="Verdacht auf Borreliose")), "p1", NOW, by=BY
     )
     assert free["code"] == {"text": "Verdacht auf Borreliose"}
     assert free["onsetDateTime"] == "2026-12-07T10:30:00+00:00"
@@ -134,7 +136,7 @@ def test_condition_with_catalog_code_and_with_free_text():
 def test_unknown_catalog_code_is_rejected():
     with pytest.raises(builders.UnknownCodeError):
         builders.build_condition(
-            ConditionInput(condition=CodedText(code="999999999", text="x")), "p1", NOW
+            ConditionInput(condition=CodedText(code="999999999", text="x")), "p1", NOW, by=BY
         )
 
 
@@ -148,11 +150,12 @@ def test_medication_links_reason_condition_with_its_name():
         "p1",
         NOW,
         reason_display="Arthrose",
+        by=BY,
     )
     assert med["status"] == "active"
     assert med["reasonReference"] == [{"reference": "Condition/c1", "display": "Arthrose"}]
     assert med["dosageInstruction"] == [{"text": "1-0-1"}]
-    assert med["requester"]["display"] == "Dr. Demo"
+    assert med["requester"]["display"] == "Dr. Test"
 
 
 def test_careplan_with_activities_and_period():
@@ -166,6 +169,7 @@ def test_careplan_with_activities_and_period():
         ),
         "p1",
         NOW,
+        by=BY,
     )
     assert plan["title"] == "Diabetes-Einstellung"
     assert [a["detail"]["code"]["text"] for a in plan["activity"]] == [
@@ -184,6 +188,7 @@ def test_note_text_is_stored_as_utf8_attachment():
         NoteInput(title="Visite", text="Patientin beschwerdefrei. Weiter wie bisher – Ä Ö Ü"),
         "p1",
         NOW,
+        by=BY,
     )
     data = note["content"][0]["attachment"]["data"]
     assert base64.b64decode(data).decode("utf-8").endswith("Ä Ö Ü")

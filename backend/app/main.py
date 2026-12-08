@@ -6,10 +6,11 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 import httpx
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.auth import TokenVerifier, current_user
 from app.builders import UnknownCodeError
 from app.config import Settings, get_settings
 from app.fhir_client import (
@@ -21,7 +22,7 @@ from app.fhir_client import (
     FhirUnavailableError,
 )
 from app.recorder import Recorder
-from app.routers import catalog, documentation, imaging, patients, worklist
+from app.routers import catalog, documentation, imaging, me, patients, worklist
 from app.status import StatusNotAllowedError
 
 DISCLAIMER = "Research prototype with synthetic data. Not a medical device, not for diagnosis."
@@ -36,6 +37,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         async with httpx.AsyncClient(timeout=settings.fhir_timeout_s) as http:
             app.state.fhir = FhirClient(settings.fhir_base_url, http)
             app.state.recorder = Recorder()
+            app.state.verifier = TokenVerifier(
+                settings.oidc_issuer, settings.oidc_audience, settings.jwks_url, http
+            )
             yield
 
     app = FastAPI(
@@ -50,11 +54,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_methods=["GET"],
         allow_headers=["*"],
     )
-    app.include_router(patients.router)
-    app.include_router(documentation.router)
-    app.include_router(catalog.router)
-    app.include_router(imaging.router)
-    app.include_router(worklist.router)
+    # Every API route requires a logged-in user with a clinical role (401/403
+    # otherwise); write routes check the role's permissions on top.
+    login_required = [Depends(current_user)]
+    for module in (me, patients, documentation, catalog, imaging, worklist):
+        app.include_router(module.router, dependencies=login_required)
 
     @app.exception_handler(FhirNotFoundError)
     async def not_found(_: Request, __: FhirNotFoundError) -> JSONResponse:

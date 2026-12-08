@@ -74,20 +74,24 @@ jobs:
           docker compose run --rm synthea
           docker compose run --rm fhir-import
 
+      - name: Get an access token (service account medai-e2e, role arzt)
+        run: echo "AUTH=Authorization: Bearer $(bash tests/e2e/token.sh)" >> "$GITHUB_ENV"
+
       - name: Backend serves the imported patients
         run: |
-          total=$(curl -fsS "http://127.0.0.1:8000/patients?page_size=1" | jq .total)
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/patients)" = 401
+          total=$(curl -fsS -H "$AUTH" "http://127.0.0.1:8000/patients?page_size=1" | jq .total)
           echo "patients: $total"
           test "$total" -eq 10
-          id=$(curl -fsS "http://127.0.0.1:8000/patients?page_size=1" | jq -r '.items[0].id')
+          id=$(curl -fsS -H "$AUTH" "http://127.0.0.1:8000/patients?page_size=1" | jq -r '.items[0].id')
           for path in "" /conditions /labs /vitals /medications /allergies /encounters; do
-            curl -fsS -o /dev/null "http://127.0.0.1:8000/patients/$id$path"
+            curl -fsS -H "$AUTH" -o /dev/null "http://127.0.0.1:8000/patients/$id$path"
             echo "ok /patients/{id}$path"
           done
 
       - name: Frontend renders patient list and every record view
         run: |
-          patient=$(curl -fsS "http://127.0.0.1:8000/patients?page_size=1")
+          patient=$(curl -fsS -H "$AUTH" "http://127.0.0.1:8000/patients?page_size=1")
           id=$(echo "$patient" | jq -r '.items[0].id')
           # Given name only: full names may contain characters React HTML-escapes (e.g. O'Keefe).
           given=$(echo "$patient" | jq -r '.items[0].given[0]')
@@ -120,8 +124,8 @@ jobs:
           # Writes through the viewer proxy are refused
           test "$(curl -s -o /dev/null -w '%{http_code}' -X DELETE http://127.0.0.1:3001/dicom-web/studies/1.2.3)" = 403
           # Some patient now has viewable studies, and the record links to the viewer
-          for id in $(curl -fsS "http://127.0.0.1:8000/patients?page_size=50" | jq -r '.items[].id'); do
-            viewable=$(curl -fsS "http://127.0.0.1:8000/patients/$id/imaging" | jq '[.[] | select(.viewable)] | length')
+          for id in $(curl -fsS -H "$AUTH" "http://127.0.0.1:8000/patients?page_size=50" | jq -r '.items[].id'); do
+            viewable=$(curl -fsS -H "$AUTH" "http://127.0.0.1:8000/patients/$id/imaging" | jq '[.[] | select(.viewable)] | length')
             if [ "$viewable" -gt 0 ]; then
               page=$(curl -fsS "http://127.0.0.1:3000/patients/$id/imaging")
               grep -q "Im Viewer öffnen" <<< "$page"

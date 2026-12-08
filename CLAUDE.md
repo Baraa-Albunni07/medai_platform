@@ -57,7 +57,7 @@ Schritte:
 4. [x] Tablet-tauglich: einklappbare Seitenleiste, getestet im iPad-Format
 5. [ ] Anmeldung (X1): Keycloak, Demo-Benutzer mit Rollen, Benutzer als Erfasser
    - [x] 5a Keycloak im docker compose (Realm, Rollen arzt/pflege, Demo-Benutzer)
-   - [ ] 5b Backend prüft Token und Rolle, Benutzer als Erfasser
+   - [x] 5b Backend prüft Token und Rolle, Benutzer als Erfasser
    - [ ] 5c Frontend: Anmeldung, Name/Rolle/Abmelden, Knöpfe je Rolle
    - [ ] 5d Tests, CI mit Keycloak, README
 
