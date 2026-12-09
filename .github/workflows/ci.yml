@@ -158,6 +158,18 @@ jobs:
         # logout (see the script for details).
         run: bash tests/e2e/write_check.sh http://127.0.0.1:8000 http://localhost:3000
 
+      - name: ECG record and K1 analysis (PTB-XL from PhysioNet, fake model)
+        # Two recordings of the manifest (~0.5 MB), linked to the first two
+        # patients (10 random patients may lack a match by sex and age); then
+        # analysis through the backend, ECG tab for doctor and nurse, release
+        # and discard.
+        env:
+          ECG_LIMIT: "2"
+        run: |
+          export ECG_PATIENTS=$(curl -fsS -H "$AUTH" "http://127.0.0.1:8000/patients?page_size=2" | jq -r '[.items[].id] | join(",")')
+          docker compose run --rm ecg-import
+          bash tests/e2e/ecg_check.sh http://127.0.0.1:8000 http://localhost:3000
+
       - name: Imaging archive (public MRI from TCIA into Orthanc, viewer, record)
         run: |
           docker compose run --rm imaging-import

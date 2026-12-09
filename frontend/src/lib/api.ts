@@ -438,3 +438,42 @@ export type EcgAnalysis = {
 
 export const getEcgAnalyses = (patientId: string, ecgId: string) =>
   get<EcgAnalysis[]>(`/patients/${id(patientId)}/ecgs/${id(ecgId)}/analyses`);
+
+/** The 50 newest AI ECG analyses of all patients, each with its patient. */
+export const getRecentEcgAnalyses = () =>
+  get<(EcgAnalysis & { patient: PatientSummary | null })[]>("/ecg-analysis/analyses");
+
+/** A rate with its 95 % bootstrap interval (null if undefined). */
+export type ValidationMetric = { value: number | null; low: number | null; high: number | null };
+
+export type EcgValidationFinding = {
+  code: string;
+  label: string;
+  threshold: number;
+  positives: number;
+  sensitivity: ValidationMetric;
+  specificity: ValidationMetric;
+  ppv: ValidationMetric;
+  f1: ValidationMetric;
+  auroc: ValidationMetric;
+  f1_paper: number | null; // the model authors' own test set
+};
+
+/** External validation of the K1 model (module EVALUATION.md). */
+export type EcgValidation = {
+  date: string;
+  dataset: string;
+  folds: number[];
+  analysed: number;
+  findings: EcgValidationFinding[];
+};
+
+export type EcgModuleStatus = {
+  status: "ready" | "model-unavailable" | "unreachable";
+  model: string | null;
+  model_version: string | null;
+  detail: string | null;
+  validation: EcgValidation | null;
+};
+
+export const getEcgModuleStatus = () => get<EcgModuleStatus>("/ecg-analysis/status");

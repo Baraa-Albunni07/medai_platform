@@ -16,6 +16,8 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
 COPY app ./app
+# Results of the external validation (EVALUATION.md), served at /v1/validation
+COPY eval/results/summary.json ./eval/results/summary.json
 
 # Run as an unprivileged user.
 RUN useradd --system --uid 10001 app

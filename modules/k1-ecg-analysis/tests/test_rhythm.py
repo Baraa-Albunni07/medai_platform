@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from app.rhythm import Rhythm, cross_check, measure_rhythm
+from app.rhythm import Rhythm, cross_check, hint_kinds, measure_rhythm
 from app.signal import Ecg
 
 RATE = 500
@@ -75,7 +75,7 @@ def test_disagreements_are_pointed_out():
     [hint] = cross_check(rhythm_at(72), {**NONE, "SB": True})
     assert "Sinusbradykardie" in hint and "72/min" in hint
     [hint] = cross_check(rhythm_at(48), NONE)
-    assert "unter 60/min" in hint
+    assert "unter 50/min" in hint
     [hint] = cross_check(rhythm_at(90), {**NONE, "ST": True})
     assert "Sinustachykardie" in hint
     [hint] = cross_check(rhythm_at(120), NONE)
@@ -99,3 +99,18 @@ def test_atrial_fibrillation_with_regular_rr_is_pointed_out():
 def test_unmeasured_rate_says_so():
     [hint] = cross_check(Rhythm([], [], None, None), NONE)
     assert "nicht messbar" in hint
+
+
+def test_hint_kinds_name_each_disagreement():
+    assert hint_kinds(rhythm_at(72), {**NONE, "SB": True}) == ["sb_but_rate"]
+    assert hint_kinds(rhythm_at(48), NONE) == ["slow_not_sb"]
+    assert hint_kinds(rhythm_at(90), {**NONE, "ST": True}) == ["st_but_rate"]
+    assert hint_kinds(rhythm_at(120), NONE) == ["fast_not_st"]
+    assert hint_kinds(rhythm_at(80), {**NONE, "AF": True}) == ["af_but_regular"]
+    assert hint_kinds(Rhythm([], [], None, None), NONE) == ["unmeasured"]
+
+
+def test_mild_slow_rate_without_bradycardia_finding_gives_no_hint():
+    # 50-59/min: shown as measured rate, not as a hint (see MARKED_BRADYCARDIA_BELOW)
+    assert cross_check(rhythm_at(56), NONE) == []
+    assert cross_check(rhythm_at(50), NONE) == []

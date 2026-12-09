@@ -13,9 +13,11 @@ backend checks who may ask); it is not published to the outside.
 from __future__ import annotations
 
 import asyncio
+import json
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Annotated
 
 import httpx
@@ -38,6 +40,8 @@ from app.signal import Ecg, EcgDataError, read_ecg
 from app.writeback import build_transaction
 
 FhirId = Annotated[str, Field(pattern=r"^[A-Za-z0-9\-.]{1,64}$")]
+# written by eval/summarize.py, bundled into the image (see Dockerfile)
+VALIDATION_SUMMARY = Path(__file__).resolve().parent.parent / "eval" / "results" / "summary.json"
 
 
 class AnalysisRequest(BaseModel):
@@ -202,6 +206,14 @@ def create_app(settings: Settings | None = None, model: Model | None = None) -> 
         if subject != f"Patient/{patient_id}" or observation.get("status") == "entered-in-error":
             raise HTTPException(404, "EKG nicht gefunden")
         return observation
+
+    @app.get("/v1/validation")
+    async def validation() -> JSONResponse:
+        """Summary of the external validation on PTB-XL (EVALUATION.md),
+        bundled with the module; 404 if it is missing."""
+        if not VALIDATION_SUMMARY.exists():
+            raise HTTPException(404, "Keine Validierung vorhanden")
+        return JSONResponse(json.loads(VALIDATION_SUMMARY.read_text(encoding="utf-8")))
 
     @app.post("/v1/analyses", response_model=AnalysisResponse)
     async def analyse(request: Request, body: AnalysisRequest) -> AnalysisResponse:

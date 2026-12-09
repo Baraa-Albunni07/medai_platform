@@ -14,7 +14,7 @@ import {
   rPeakMarks,
   WIDTH_MM,
 } from "@/lib/ecg";
-import { defaultFinding, formatPercent, formatPoints, isReleased, topLeads } from "@/lib/ecgAnalysis";
+import { bradycardiaNote, defaultFinding, formatPercent, formatPoints, isReleased, topLeads } from "@/lib/ecgAnalysis";
 import { formatDateTime } from "@/lib/format";
 
 // K1 on the ECG page. The chart itself is rendered on the server (it carries
@@ -173,6 +173,7 @@ function AnalysisCard({ patientId, analysis }: { patientId: string; analysis: Ec
   const selectedFinding = analysis.findings.find((f) => f.code === selectedCode);
   const evidence = analysis.evidence.find((e) => e.code === selectedCode);
   const rhythm = analysis.rhythm;
+  const slowNote = bradycardiaNote(analysis);
 
   function decide(decision: "release" | "discard") {
     if (decision === "discard" && !window.confirm("KI-Analyse verwerfen? Sie wird ausgeblendet, bleibt aber in der Historie.")) return;
@@ -257,6 +258,7 @@ function AnalysisCard({ patientId, analysis }: { patientId: string; analysis: Ec
             ) : (
               <p className="text-ink-3 mt-0.5 text-[13px]">Herzfrequenz nicht messbar.</p>
             )}
+            {slowNote && <p className="text-ink-3 mt-1 text-[11.5px]">{slowNote}</p>}
           </section>
 
           {analysis.hints.length > 0 && (

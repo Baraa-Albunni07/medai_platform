@@ -1,7 +1,7 @@
 # K1 ECG analysis
 
 Module of the MedAI platform that assesses 12-lead ECGs with a pretrained
-neural network (roadmap K1, step 5 of 6). It reads an ECG through FHIR and
+neural network (roadmap K1, done). It reads an ECG through FHIR and
 returns the probabilities of six findings, the heart rate measured by code,
 hints where model and measurement disagree, and which leads and seconds each
 result depended on. It stores the result in FHIR as a preliminary report
@@ -18,7 +18,8 @@ that only a doctor can release or discard (in the platform backend).
 
 - A residual network (6.4 million parameters), trained on over two million
   ECGs of the CODE study (Telehealth Network of Minas Gerais, Brazil).
-  It never saw PTB-XL, so PTB-XL can serve as external validation (step 6).
+  It never saw PTB-XL, so PTB-XL serves as external validation: see
+  [EVALUATION.md](EVALUATION.md) (4,381 ECGs).
 - Weights: [doi:10.5281/zenodo.3765717](https://doi.org/10.5281/zenodo.3765717),
   **CC BY 4.0**. Code of the authors: MIT. This project converts the weights
   to ONNX and changes nothing else; it does not redistribute them (each user
@@ -98,18 +99,19 @@ returns a hint (German, for the doctor) when they disagree:
 | Model | Measurement | Hint |
 | ----- | ----------- | ---- |
 | sinus bradycardia positive | rate >= 60/min | yes |
-| no bradycardia (and no AF) | rate < 60/min | yes |
+| no bradycardia (and no AF) | rate < 50/min | yes |
 | sinus tachycardia positive | rate <= 100/min | yes |
 | no tachycardia (and no AF) | rate > 100/min | yes |
 | atrial fibrillation positive | RR variation < 5 % | yes |
 
-The 5 % limit is a heuristic from the 50 demo ECGs (atrial fibrillation
-0.11-0.30, regular sinus rhythm mostly below 0.04), not a validated cut-off.
-The hints point out a disagreement; they decide nothing. On the demo ECGs
-the measured rates matched the cardiologists' labels (bradycardia 40-59/min,
-tachycardia 106-128/min). Some normal ECGs lie at 55-59/min and get a
-bradycardia hint; that is correct by definition, but many such hints could
-make users ignore them, which step 6 will look at.
+The hints point out a disagreement; they decide nothing. The 5 % limit
+came from the 50 demo ECGs; on 4,381 PTB-XL ECGs, 98.7 % of atrial
+fibrillation had a variation of at least 5 %, and the AF hint was right 25
+of 27 times. The missed-bradycardia hint first fired below 60/min, the
+definition; on PTB-XL that meant 15 hints per 100 ECGs, 92 % of them
+against the cardiologists' labels, so it now fires below 50/min (chosen on
+fold 9, checked on fold 10). For 50-59/min the record shows a neutral note
+instead of a warning. All numbers: [EVALUATION.md](EVALUATION.md).
 
 ## What the result depended on (occlusion)
 
@@ -168,6 +170,7 @@ release or discard them.
 | `POST /v1/analyses` `{patient_id, ecg_id, explain}` | Probabilities, thresholds and positive findings for one ECG, with model name, version (SHA-256 prefix of the ONNX file), citation and license; `rhythm` (heart rate, RR variation, R-peak times, RR intervals), `hints`, and with `explain` (default true) `evidence` per finding (drop per lead in the order I, II, III, aVR, aVL, aVF, V1-V6, and per lead and second). 404 for another patient's ECG, 422 for an unreadable ECG, 503 without model files |
 | `POST /v1/reports` `{patient_id, ecg_id, requested_by}` | The same analysis (with occlusion), stored as above; returns the analysis plus the ids of report, Observations and Provenance (201). `requested_by` must be a `Practitioner` |
 | `GET /health` | FHIR reachable (else 503) and model status (`ready` or `unavailable` with the reason) |
+| `GET /v1/validation` | The external validation (`eval/results/summary.json`, bundled into the image; see [EVALUATION.md](EVALUATION.md)); 404 if missing |
 
 On a laptop CPU one analysis takes about 0.13 s without and about 2 s with
 the occlusion analysis (133 model runs); the response is about 10 KB. The

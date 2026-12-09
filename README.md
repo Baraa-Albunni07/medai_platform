@@ -197,7 +197,7 @@ written report and its coded statements.
 - **De-identified data only:** PTB-XL contains no names; only age, sex, height
   and weight remain. Do not attempt to re-identify people.
 
-## AI module K1: ECG analysis (in progress)
+## AI module K1: ECG analysis
 
 [modules/k1-ecg-analysis](modules/k1-ecg-analysis) assesses 12-lead ECGs
 with the **pretrained network of Ribeiro et al.** (Nat Commun 2020; weights
@@ -217,7 +217,19 @@ a doctor can release or discard it. In the *EKG* tab, "EKG analysieren"
 shows the probabilities against the authors' thresholds, the measured rate,
 the hints, and lays the occlusion analysis over the 12-lead chart as a
 heatmap (with the detected R peaks marked), next to the cardiologist's
-original report. Details in the
+original report. The page *EKG-Analyse* shows the model status, the newest
+analyses of all patients and the external validation.
+
+**External validation** on 4,381 PTB-XL ECGs the model never saw
+([EVALUATION.md](modules/k1-ecg-analysis/EVALUATION.md)): the ranking
+carries over (AUROC 95.8–99.6 % for all six findings), the authors'
+thresholds less so (PPV 50–83 %; F1 53–82 % against 87–100 % on the
+authors' own test set). Many disagreements are neighbouring labels
+(incomplete RBBB, prolonged PR, pacemaker ECGs as LBBB); the model reports
+sinus bradycardia only below about 50/min. The AF cross-check caught half
+of the model's false AF reports and was right 25 of 27 times; the
+bradycardia hint was moved from below 60 to below 50/min after it fired for
+15 of 100 ECGs, mostly against the labels. Details in the
 [module README](modules/k1-ecg-analysis/README.md).
 
 ![K1 in the EKG tab: heatmap of what the model reacted to for left bundle branch block (V1, I, V6), the probabilities with thresholds, the measured rate, and a hint where model and measurement disagree](docs/screenshots/k1-ecg-analysis.png)
@@ -376,6 +388,7 @@ Every endpoint except `/health` requires a Keycloak access token
 | `GET /patients/{id}/ecgs/{ecg_id}/analyses` | K1 AI analyses of this ECG (preliminary or released), with probabilities, measured rhythm, hints and occlusion evidence |
 | `POST /patients/{id}/ecgs/{ecg_id}/analyses` | Doctors only: ask the K1 module to analyse the ECG (stored as a preliminary `DiagnosticReport` with one `Observation` per finding) |
 | `POST /patients/{id}/ecg-analyses/{report_id}/release` / `.../discard` | Doctors only: release (report and findings `final`) or withdraw (`entered-in-error`); each with a `Provenance` |
+| `GET /ecg-analysis/analyses` / `GET /ecg-analysis/status` | K1 page: the 50 newest analyses of all patients; module and model status with the external validation |
 | `GET /worklist` | Start page: key figures and open visits across all patients |
 | `GET /patients/{id}/medications?status=` | Medication orders, newest first |
 | `GET /me` | Logged-in user, role and the documentation areas they may write |
@@ -510,11 +523,11 @@ Set `BACKEND_URL` to point at a different backend.
 
 | Where | What | Command |
 | ----- | ---- | ------- |
-| Backend | ruff lint/format, 130 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
+| Backend | ruff lint/format, 135 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
 | Module P1 | ruff lint/format, 83 pytest tests against mocked FHIR and Ollama, with the fake model (no GPU in CI): facts, validator rules per language, translation checks, write-back | `cd modules/p1-report-explainer && uv run pytest` |
-| Module K1 | ruff lint/format, 42 pytest tests against a mocked FHIR server with the fake model: reading the ECG, resampling, padding, lead order, errors, R-peak detection on synthetic ECGs (rate, timing, irregular RR), cross-check hints, occlusion, the FHIR write-back transaction | `cd modules/k1-ecg-analysis && uv run pytest` |
-| Frontend | ESLint, TypeScript, 80 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
-| End-to-end | Full stack in Docker, 10 Synthea patients imported, Keycloak included; every endpoint and record view checked with a real login; then a patient is created and documented in every area, doctor vs. nurse permissions and logout are checked, and a laboratory report is explained by P1 and released ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
+| Module K1 | ruff lint/format, 51 pytest tests against a mocked FHIR server with the fake model: reading the ECG, resampling, padding, lead order, errors, R-peak detection on synthetic ECGs (rate, timing, irregular RR), cross-check hints, occlusion, the FHIR write-back transaction, the validation metrics and the PTB-XL reader | `cd modules/k1-ecg-analysis && uv run pytest` |
+| Frontend | ESLint, TypeScript, 83 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
+| End-to-end | Full stack in Docker, 10 Synthea patients imported, Keycloak included; every endpoint and record view checked with a real login; then a patient is created and documented in every area, doctor vs. nurse permissions and logout are checked, and a laboratory report is explained by P1 and released ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)); two PTB-XL ECGs are imported, analysed by K1 (fake model), shown to doctor and nurse, released and discarded ([tests/e2e/ecg_check.sh](tests/e2e/ecg_check.sh)) | runs in CI |
 
 [GitHub Actions](.github/workflows/ci.yml) runs all of them on every push and pull request.
 
@@ -525,7 +538,7 @@ Set `BACKEND_URL` to point at a different backend.
 | Synthetic patients | [Synthea](https://github.com/synthetichealth/synthea) | Apache License 2.0 |
 | Code catalogs (SNOMED CT, LOINC, RxNorm codes as used by Synthea) | [backend/app/catalogs/](backend/app/catalogs/) | Terminology licenses apply, see below |
 | Brain MRI, 10 examinations (UPENN-GBM collection, [The Cancer Imaging Archive](https://www.cancerimagingarchive.net/)) | [doi:10.7937/TCIA.709X-DN49](https://doi.org/10.7937/TCIA.709X-DN49) | Creative Commons Attribution 4.0 (CC BY 4.0) |
-| 12-lead ECGs, 50 recordings (PTB-XL 1.0.3, [PhysioNet](https://physionet.org/content/ptb-xl/1.0.3/)); Wagner P, Strodthoff N, Bousseljot R-D, et al. *PTB-XL, a large publicly available electrocardiography dataset.* Sci Data 7, 154 (2020) | [doi:10.13026/kfzx-aw45](https://doi.org/10.13026/kfzx-aw45) | Creative Commons Attribution 4.0 (CC BY 4.0) |
+| 12-lead ECGs, 50 recordings in the record; folds 9 and 10 (4,381 recordings, downloaded locally, only per-recording results in the repository) for the K1 validation (PTB-XL 1.0.3, [PhysioNet](https://physionet.org/content/ptb-xl/1.0.3/)); Wagner P, Strodthoff N, Bousseljot R-D, et al. *PTB-XL, a large publicly available electrocardiography dataset.* Sci Data 7, 154 (2020) | [doi:10.13026/kfzx-aw45](https://doi.org/10.13026/kfzx-aw45) | Creative Commons Attribution 4.0 (CC BY 4.0) |
 | Laboratory reference ranges used by P1 (adult, conventional units; chosen within the ranges listed there; demo values, not for clinical use) | Wikipedia, [Reference ranges for blood tests](https://en.wikipedia.org/w/index.php?title=Reference_ranges_for_blood_tests&oldid=1374126566) (fixed revision), in [modules/p1-report-explainer/app/data/reference_ranges.json](modules/p1-report-explainer/app/data/reference_ranges.json) | CC BY-SA 4.0 |
 | ECG model of Ribeiro et al., *Automatic diagnosis of the 12-lead ECG using a deep neural network*, Nat Commun 11, 1760 (2020); converted to ONNX, otherwise unchanged (downloaded by each user, not part of this repository) | [doi:10.5281/zenodo.3765717](https://doi.org/10.5281/zenodo.3765717) | Creative Commons Attribution 4.0 (CC BY 4.0) |
 | Language model MedGemma 4B (downloaded by each user, not part of this repository) | [Google Health AI Developer Foundations](https://developers.google.com/health-ai-developer-foundations/medgemma) | [HAI-DEF Terms of Use](https://developers.google.com/health-ai-developer-foundations/terms) |
@@ -548,5 +561,5 @@ module is in [docs/ROADMAP.md](docs/ROADMAP.md).
 - [ ] **R1** Brain tumor segmentation
 - [x] **P1** Report explainer for patients
 - [ ] **A6** Guideline assistant
-- [ ] **K1** ECG analysis
+- [x] **K1** ECG analysis
 - [ ] **K2** Sepsis early warning

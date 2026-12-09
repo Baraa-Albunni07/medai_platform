@@ -46,7 +46,7 @@ medai_platform/
   docs/           # Architektur, Screenshots
 ```
 
-## Aktuelles Projekt: K1 EKG-Analyse (A6 zurückgestellt)
+## Abgeschlossen: K1 EKG-Analyse (A6 zurückgestellt)
 Ziel: 12-Kanal-EKGs in der Akte anzeigen und von einem vortrainierten Modell
 einordnen lassen; die Akte zeigt, welche Ableitungen und Abschnitte
 entscheidend waren. Ergebnis vorläufig, bis ein Arzt es freigibt.
@@ -67,7 +67,8 @@ Schritte:
 4. [x] Zurückschreiben: DiagnosticReport (vorläufig) + Observations +
        Device + Provenance; Freigeben/Verwerfen nur durch Arzt
 5. [x] Oberfläche: "EKG analysieren", Wahrscheinlichkeiten, Heatmap
-6. [ ] Externe Validierung auf PTB-XL, Tests/CI, README
+6. [x] Externe Validierung auf PTB-XL (4.381 EKGs, EVALUATION.md),
+       Brady-Hinweis auf unter 50/min, K1-Seite, E2E-Test, README
 
 ## Abgeschlossen: P1 Befund-Erklärer (R1 zurückgestellt)
 Ziel: Laborbefunde für Patienten verständlich erklären, in mehreren Sprachen.

@@ -211,7 +211,7 @@ Deferred in favour of K1.
 - **Model:** Claude Sonnet as agent, local embeddings for retrieval.
 - **Data:** only guidelines whose license permits this use; listed in the README.
 
-### K1 ECG analysis (Cardiology) 🔄
+### K1 ECG analysis (Cardiology) ✅
 
 Started before A6.
 
@@ -244,7 +244,7 @@ Started before A6.
 | 3 | Facts and evidence: heart rate and RR variation from R peaks (cross-check of SB/ST/AF), occlusion per lead and per second | ✅ |
 | 4 | Write-back: `DiagnosticReport` (preliminary) + `Observation`s (six findings in SNOMED CT, measured heart rate) + `Device` + `Provenance` in one transaction; release or discard by doctors only (backend) | ✅ |
 | 5 | UI: "EKG analysieren" in the *EKG* tab, probabilities against thresholds, measured rate and hints, occlusion heatmap on the 12-lead chart with R-peak marks; release or discard for doctors | ✅ |
-| 6 | External validation on PTB-XL, tests and CI, README | ⏳ |
+| 6 | External validation on PTB-XL folds 9 and 10 (4,381 ECGs, [EVALUATION.md](../modules/k1-ecg-analysis/EVALUATION.md)); bradycardia hint moved to below 50/min after it; module page with status, validation and recent analyses; end-to-end test in CI; README | ✅ |
 
 ### K2 Sepsis early warning (Intensive care) ⏳
 

@@ -188,3 +188,15 @@ def test_real_model_files_missing_gives_unavailable():
     model = build_model(Settings(fhir_base_url=FHIR, provider="onnx", model_dir="/nowhere"))
     assert isinstance(model, Unavailable)
     assert "k1-model" in model.reason
+
+
+def test_validation_summary_is_served(fhir_mock, tmp_path, monkeypatch):
+    import app.main
+
+    summary = tmp_path / "summary.json"
+    monkeypatch.setattr(app.main, "VALIDATION_SUMMARY", summary)
+    assert client().get("/v1/validation").status_code == 404
+    summary.write_text(json.dumps({"analysed": 3, "findings": {}}), encoding="utf-8")
+    response = client().get("/v1/validation")
+    assert response.status_code == 200
+    assert response.json()["analysed"] == 3
