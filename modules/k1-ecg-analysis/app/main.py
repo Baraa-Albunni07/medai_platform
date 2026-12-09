@@ -20,17 +20,11 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from app.analysis import Analysis, analyse_ecg
 from app.config import Settings, get_settings
 from app.fhir import FhirClient, FhirError, NotFoundError
-from app.model import (
-    LABEL_TEXT,
-    FakeModel,
-    Model,
-    ModelUnavailableError,
-    OnnxModel,
-    Unavailable,
-)
-from app.signal import EcgDataError, model_input, read_ecg
+from app.model import FakeModel, Model, ModelUnavailableError, OnnxModel, Unavailable
+from app.signal import EcgDataError, read_ecg
 
 FhirId = Annotated[str, Field(pattern=r"^[A-Za-z0-9\-.]{1,64}$")]
 
@@ -38,6 +32,8 @@ FhirId = Annotated[str, Field(pattern=r"^[A-Za-z0-9\-.]{1,64}$")]
 class AnalysisRequest(BaseModel):
     patient_id: FhirId
     ecg_id: FhirId  # the ECG Observation
+    #: occlusion analysis (about 130 extra model runs, ~2 s on a laptop CPU)
+    explain: bool = True
 
 
 class FindingOut(BaseModel):
@@ -56,12 +52,62 @@ class ModelOut(BaseModel):
     license: str
 
 
+class RhythmOut(BaseModel):
+    """Measured by code (QRS detection), not by the model."""
+
+    heart_rate: float | None  # beats per minute, None if not measurable
+    rr_variation: float | None  # SD / mean of the RR intervals
+    beats: int
+    r_peaks: list[float]  # seconds from the start of the recording
+    rr_ms: list[float]
+
+
+class LeadDrop(BaseModel):
+    lead: str
+    drop: float  # probability drop when the lead is hidden (positive: supported)
+
+
+class EvidenceOut(BaseModel):
+    """Occlusion analysis for one finding: what the model reacted to."""
+
+    code: str
+    leads: list[LeadDrop]  # in the order I, II, III, aVR, aVL, aVF, V1-V6
+    segment_seconds: float
+    segments: list[list[float]]  # per lead (same order), one value per segment
+
+
 class AnalysisResponse(BaseModel):
     ecg_id: str
     seconds: float
     sampling_rate: float
     model: ModelOut
     findings: list[FindingOut]
+    rhythm: RhythmOut
+    hints: list[str]  # where model and measured rate disagree
+    evidence: list[EvidenceOut]  # empty without explain
+
+
+# Display order of the leads (the model's input order differs: aVL, aVF, aVR)
+DISPLAY_LEADS = ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"]
+
+
+def evidence(result: Analysis) -> list[EvidenceOut]:
+    occ = result.occlusion
+    if occ is None:
+        return []
+    index = [result.leads.index(name) for name in DISPLAY_LEADS]
+    return [
+        EvidenceOut(
+            code=finding.code,
+            leads=[
+                LeadDrop(lead=name, drop=round(float(occ.leads[i, k]), 4))
+                for name, i in zip(DISPLAY_LEADS, index, strict=True)
+            ],
+            segment_seconds=occ.segment_seconds,
+            segments=[[round(float(v), 4) for v in occ.segments[i, :, k]] for i in index],
+        )
+        for k, finding in enumerate(result.findings)
+    ]
 
 
 def build_model(settings: Settings) -> Model | Unavailable:
@@ -121,8 +167,9 @@ def create_app(settings: Settings | None = None, model: Model | None = None) -> 
 
     @app.post("/v1/analyses", response_model=AnalysisResponse)
     async def analyse(request: Request, body: AnalysisRequest) -> AnalysisResponse:
-        """Probabilities of the six findings for one ECG (nothing stored yet).
-        404 if the ECG does not exist or belongs to another patient."""
+        """The six findings for one ECG with the measured rhythm, hints where
+        model and measurement disagree, and the occlusion analysis (nothing
+        stored yet). 404 if the ECG does not exist or belongs to another patient."""
         fhir: FhirClient = request.app.state.fhir
         model: Model = request.app.state.model
         info = model.info  # 503 early if the model is missing
@@ -137,8 +184,7 @@ def create_app(settings: Settings | None = None, model: Model | None = None) -> 
         ):
             raise HTTPException(404, "EKG nicht gefunden")
         ecg = read_ecg(observation)
-        x = model_input(ecg, info.leads, info.sampling_rate, info.length)
-        probabilities = model.predict(x[None])[0]
+        result = analyse_ecg(model, ecg, explain=body.explain)
         return AnalysisResponse(
             ecg_id=body.ecg_id,
             seconds=round(ecg.seconds, 2),
@@ -150,18 +196,16 @@ def create_app(settings: Settings | None = None, model: Model | None = None) -> 
                 weights=info.weights,
                 license=info.license,
             ),
-            findings=[
-                FindingOut(
-                    code=code,
-                    label=LABEL_TEXT[code],
-                    probability=round(float(p), 4),
-                    threshold=threshold,
-                    positive=bool(p > threshold),
-                )
-                for code, p, threshold in zip(
-                    info.labels, probabilities, info.thresholds, strict=True
-                )
-            ],
+            findings=[FindingOut(**vars(f)) for f in result.findings],
+            rhythm=RhythmOut(
+                heart_rate=result.rhythm.heart_rate,
+                rr_variation=result.rhythm.rr_variation,
+                beats=len(result.rhythm.r_peaks),
+                r_peaks=result.rhythm.r_peaks,
+                rr_ms=result.rhythm.rr_ms,
+            ),
+            hints=result.hints,
+            evidence=evidence(result),
         )
 
     return app

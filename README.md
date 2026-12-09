@@ -207,7 +207,11 @@ atrial fibrillation and sinus tachycardia, with the authors' thresholds. The
 model was trained on Brazilian ECGs and never saw PTB-XL. The conversion is
 checked by reproducing the authors' published predictions on their test set
 (largest difference 2e-7); this also showed that the lead order in the
-model's README is wrong. Details in the
+model's README is wrong. **Facts from code next to the model:** the module
+measures heart rate and RR intervals from detected R peaks and points out
+where the model disagrees (e.g. "sinus bradycardia" at a measured 72/min, or
+atrial fibrillation with regular RR intervals). An occlusion analysis shows
+which leads and seconds each result depended on. Details in the
 [module README](modules/k1-ecg-analysis/README.md).
 
 ```bash
@@ -497,7 +501,7 @@ Set `BACKEND_URL` to point at a different backend.
 | ----- | ---- | ------- |
 | Backend | ruff lint/format, 120 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
 | Module P1 | ruff lint/format, 83 pytest tests against mocked FHIR and Ollama, with the fake model (no GPU in CI): facts, validator rules per language, translation checks, write-back | `cd modules/p1-report-explainer && uv run pytest` |
-| Module K1 | ruff lint/format, 16 pytest tests against a mocked FHIR server with the fake model: reading the ECG, resampling, padding, lead order, errors | `cd modules/k1-ecg-analysis && uv run pytest` |
+| Module K1 | ruff lint/format, 32 pytest tests against a mocked FHIR server with the fake model: reading the ECG, resampling, padding, lead order, errors, R-peak detection on synthetic ECGs (rate, timing, irregular RR), cross-check hints, occlusion | `cd modules/k1-ecg-analysis && uv run pytest` |
 | Frontend | ESLint, TypeScript, 72 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
 | End-to-end | Full stack in Docker, 10 Synthea patients imported, Keycloak included; every endpoint and record view checked with a real login; then a patient is created and documented in every area, doctor vs. nurse permissions and logout are checked, and a laboratory report is explained by P1 and released ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
 

@@ -62,7 +62,7 @@ Schritte:
 2. [x] Modul-Gerüst: modules/k1-ecg-analysis (FastAPI, Docker), Gewichte
        laden (MD5), Keras → ONNX, ONNX Runtime (CPU), Vorverarbeitung
        500 → 400 Hz, Fake-Modell für Tests
-3. [ ] Fakten aus Code und Begründung: Herzfrequenz aus R-Zacken
+3. [x] Fakten aus Code und Begründung: Herzfrequenz aus R-Zacken
        (Gegenprüfung SB/ST), Occlusion je Ableitung und Abschnitt
 4. [ ] Zurückschreiben: DiagnosticReport (vorläufig) + Observations +
        Device + Provenance; Freigeben/Verwerfen nur durch Arzt

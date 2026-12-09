@@ -41,6 +41,39 @@ def test_analysis_returns_six_findings_with_thresholds(fhir_mock):
     assert body["model"]["name"] == "fake"
 
 
+def test_analysis_reports_rhythm_hints_and_evidence(fhir_mock):
+    fhir_mock.get("/Observation/e1").respond(json=ecg_observation())
+    with client() as c:
+        body = c.post("/v1/analyses", json={"patient_id": "p1", "ecg_id": "e1"}).json()
+
+    # the synthetic ECG has a spike every 0.8 s: 75/min, perfectly regular
+    assert body["rhythm"]["heart_rate"] == pytest.approx(75, abs=1)
+    assert body["rhythm"]["beats"] == 12 == len(body["rhythm"]["r_peaks"])
+    assert body["rhythm"]["rr_variation"] < 0.01
+    # 75/min and no rate finding from the (fake) model: nothing to point out
+    assert not any(f["positive"] for f in body["findings"])
+    assert body["hints"] == []
+
+    assert [e["code"] for e in body["evidence"]] == ["1dAVb", "RBBB", "LBBB", "SB", "AF", "ST"]
+    sb = body["evidence"][3]
+    assert [d["lead"] for d in sb["leads"]][:6] == ["I", "II", "III", "aVR", "aVL", "aVF"]
+    # fake class SB reads the model's 4th channel, which is aVL
+    strongest = max(sb["leads"], key=lambda d: d["drop"])
+    assert strongest["lead"] == "aVL" and strongest["drop"] > 0
+    assert sb["segment_seconds"] == 1.0
+    assert len(sb["segments"]) == 12 and all(len(row) == 10 for row in sb["segments"])
+
+
+def test_explain_false_skips_the_occlusion(fhir_mock):
+    fhir_mock.get("/Observation/e1").respond(json=ecg_observation())
+    with client() as c:
+        body = c.post(
+            "/v1/analyses", json={"patient_id": "p1", "ecg_id": "e1", "explain": False}
+        ).json()
+    assert body["evidence"] == []
+    assert len(body["findings"]) == 6 and body["rhythm"]["heart_rate"] is not None
+
+
 def test_ecg_of_another_patient_is_not_found(fhir_mock):
     fhir_mock.get("/Observation/e1").respond(json=ecg_observation(pid="other"))
     with client() as c:

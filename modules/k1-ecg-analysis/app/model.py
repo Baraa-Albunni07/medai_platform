@@ -63,6 +63,8 @@ class OnnxModel:
             )
         import onnxruntime as ort  # imported here: tests with the fake need no runtime
 
+        # opt out of usage events (ORT may still log that it keeps no device ID)
+        ort.disable_telemetry_events()
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         if meta["labels"] != LABELS:
             raise ModelUnavailableError(f"unerwartete Klassen {meta['labels']}")

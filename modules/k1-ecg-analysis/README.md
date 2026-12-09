@@ -1,9 +1,11 @@
 # K1 ECG analysis
 
 Module of the MedAI platform that assesses 12-lead ECGs with a pretrained
-neural network (roadmap K1, step 2 of 6). It reads an ECG through FHIR and
-returns the probabilities of six findings. From step 4 on it stores the
-result as a preliminary report that a doctor releases or discards.
+neural network (roadmap K1, step 3 of 6). It reads an ECG through FHIR and
+returns the probabilities of six findings, the heart rate measured by code,
+hints where model and measurement disagree, and which leads and seconds each
+result depended on. From step 4 on it stores the result as a preliminary
+report that a doctor releases or discards.
 
 > Research prototype with public data. Not a medical device, not for
 > diagnosis or treatment.
@@ -77,15 +79,62 @@ as the authors did: values in mV, resampled from 500 to 400 Hz
 the order above. No filtering: the training tracings also have baseline
 offsets and wander.
 
+## Measured rhythm and cross-check
+
+The network gives probabilities, not measurements. [app/rhythm.py](app/rhythm.py)
+measures the rhythm with plain signal processing, in the spirit of Pan and
+Tompkins (1985): band-pass 5-15 Hz, derivative, squaring, summed over all
+12 leads (each scaled to its own amplitude), integration over 120 ms, peaks
+at least 0.27 s apart; each peak is then placed on the largest band-passed
+deflection, because the integrated signal has a flat top and would make the
+beat times jitter by about 20 ms. Result: R-peak times, RR intervals, heart
+rate (from the median RR interval) and RR variation (SD / mean). With fewer
+than four beats or a rate outside 25-250/min the rate counts as not
+measurable, and the response says so.
+
+Three findings have a definition the measurement can check, so the module
+returns a hint (German, for the doctor) when they disagree:
+
+| Model | Measurement | Hint |
+| ----- | ----------- | ---- |
+| sinus bradycardia positive | rate >= 60/min | yes |
+| no bradycardia (and no AF) | rate < 60/min | yes |
+| sinus tachycardia positive | rate <= 100/min | yes |
+| no tachycardia (and no AF) | rate > 100/min | yes |
+| atrial fibrillation positive | RR variation < 5 % | yes |
+
+The 5 % limit is a heuristic from the 50 demo ECGs (atrial fibrillation
+0.11-0.30, regular sinus rhythm mostly below 0.04), not a validated cut-off.
+The hints point out a disagreement; they decide nothing. On the demo ECGs
+the measured rates matched the cardiologists' labels (bradycardia 40-59/min,
+tachycardia 106-128/min). Some normal ECGs lie at 55-59/min and get a
+bradycardia hint; that is correct by definition, but many such hints could
+make users ignore them, which step 6 will look at.
+
+## What the result depended on (occlusion)
+
+[app/occlusion.py](app/occlusion.py) hides one part of the input at a time
+(sets it to zero, the value the model saw as padding) and runs the model
+again: each whole lead (12 runs) and each lead in one-second segments
+(12 x 10 runs), all in batches. The drop of a probability says how much the
+model relied on that part; a negative value means the part spoke against
+the finding. On the demo ECGs the leads match the textbook ones: V1 for right
+bundle branch block, I (and V1, V6) for left bundle branch block, mostly I or II
+for AV block. Segment values are small, because a normal ECG repeats the
+same beat in every second, so hiding one second loses little; the lead
+values say more. This shows what the model reacts to, not why a finding is
+medically present.
+
 ## API (internal)
 
 | Endpoint | Purpose |
 | -------- | ------- |
-| `POST /v1/analyses` `{patient_id, ecg_id}` | Probabilities, thresholds and positive findings for one ECG, with model name, version (SHA-256 prefix of the ONNX file), citation and license; 404 for another patient's ECG, 422 for an unreadable ECG, 503 without model files |
+| `POST /v1/analyses` `{patient_id, ecg_id, explain}` | Probabilities, thresholds and positive findings for one ECG, with model name, version (SHA-256 prefix of the ONNX file), citation and license; `rhythm` (heart rate, RR variation, R-peak times, RR intervals), `hints`, and with `explain` (default true) `evidence` per finding (drop per lead in the order I, II, III, aVR, aVL, aVF, V1-V6, and per lead and second). 404 for another patient's ECG, 422 for an unreadable ECG, 503 without model files |
 | `GET /health` | FHIR reachable (else 503) and model status (`ready` or `unavailable` with the reason) |
 
-On a laptop CPU one analysis takes about 0.13 s; the container needs about
-190 MB of memory.
+On a laptop CPU one analysis takes about 0.13 s without and about 2 s with
+the occlusion analysis (133 model runs); the response is about 10 KB. The
+container needs about 190 MB of memory.
 
 ## Development
 
