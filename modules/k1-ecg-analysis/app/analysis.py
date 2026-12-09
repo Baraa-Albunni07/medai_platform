@@ -51,3 +51,37 @@ def analyse_ecg(model: Model, ecg: Ecg, explain: bool = True) -> Analysis:
     rhythm = measure_rhythm(ecg)
     hints = cross_check(rhythm, {f.code: f.positive for f in findings})
     return Analysis(findings, rhythm, hints, occlusion, list(info.leads))
+
+
+# Display order of the leads (the model's input order differs: aVL, aVF, aVR)
+DISPLAY_LEADS = ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"]
+
+
+def rhythm_dict(rhythm: Rhythm) -> dict:
+    return {
+        "heart_rate": rhythm.heart_rate,
+        "rr_variation": rhythm.rr_variation,
+        "beats": len(rhythm.r_peaks),
+        "r_peaks": rhythm.r_peaks,
+        "rr_ms": rhythm.rr_ms,
+    }
+
+
+def evidence_dicts(result: Analysis) -> list[dict]:
+    """Per finding: drop per lead and per lead and segment, in display order."""
+    occ = result.occlusion
+    if occ is None:
+        return []
+    index = [result.leads.index(name) for name in DISPLAY_LEADS]
+    return [
+        {
+            "code": finding.code,
+            "leads": [
+                {"lead": name, "drop": round(float(occ.leads[i, k]), 4)}
+                for name, i in zip(DISPLAY_LEADS, index, strict=True)
+            ],
+            "segment_seconds": occ.segment_seconds,
+            "segments": [[round(float(v), 4) for v in occ.segments[i, :, k]] for i in index],
+        }
+        for k, finding in enumerate(result.findings)
+    ]

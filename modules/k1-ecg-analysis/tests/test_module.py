@@ -1,5 +1,7 @@
 """The module's API with a mocked FHIR server and the fake model."""
 
+import json
+
 import httpx
 import pytest
 import respx
@@ -72,6 +74,67 @@ def test_explain_false_skips_the_occlusion(fhir_mock):
         ).json()
     assert body["evidence"] == []
     assert len(body["findings"]) == 6 and body["rhythm"]["heart_rate"] is not None
+
+
+DOCTOR = {"reference": "Practitioner/d1", "display": "Dr. Demo"}
+
+
+def stored(request: httpx.Request) -> httpx.Response:
+    """Answers a transaction as HAPI does: one location per entry."""
+    bundle = json.loads(request.content)
+    locations = [
+        f"{e['resource']['resourceType']}/{i}/_history/1" for i, e in enumerate(bundle["entry"])
+    ]
+    return httpx.Response(
+        200,
+        json={
+            "resourceType": "Bundle",
+            "type": "transaction-response",
+            "entry": [{"response": {"location": loc, "status": "201"}} for loc in locations],
+        },
+    )
+
+
+def test_report_is_stored_in_one_transaction(fhir_mock):
+    fhir_mock.get("/Observation/e1").respond(json=ecg_observation())
+    route = fhir_mock.route(method="POST").mock(side_effect=stored)
+    with client() as c:
+        response = c.post(
+            "/v1/reports", json={"patient_id": "p1", "ecg_id": "e1", "requested_by": DOCTOR}
+        )
+
+    assert response.status_code == 201
+    body = response.json()
+    assert body["report"] == "DiagnosticReport/8"
+    assert body["observations"] == [f"Observation/{i}" for i in range(1, 8)]
+    assert body["provenance"] == "Provenance/9"
+    assert len(body["findings"]) == 6 and len(body["evidence"]) == 6
+    assert route.call_count == 1
+    sent = json.loads(route.calls[0].request.content)
+    assert sent["entry"][8]["resource"]["status"] == "preliminary"
+
+
+def test_report_needs_a_practitioner_as_requester(fhir_mock):
+    with client() as c:
+        response = c.post(
+            "/v1/reports",
+            json={
+                "patient_id": "p1",
+                "ecg_id": "e1",
+                "requested_by": {"reference": "Patient/p1", "display": "x"},
+            },
+        )
+    assert response.status_code == 422
+
+
+def test_failed_transaction_is_a_bad_gateway(fhir_mock):
+    fhir_mock.get("/Observation/e1").respond(json=ecg_observation())
+    fhir_mock.route(method="POST").respond(500)
+    with client() as c:
+        response = c.post(
+            "/v1/reports", json={"patient_id": "p1", "ecg_id": "e1", "requested_by": DOCTOR}
+        )
+    assert response.status_code == 502
 
 
 def test_ecg_of_another_patient_is_not_found(fhir_mock):

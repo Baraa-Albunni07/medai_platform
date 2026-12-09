@@ -64,7 +64,7 @@ Schritte:
        500 → 400 Hz, Fake-Modell für Tests
 3. [x] Fakten aus Code und Begründung: Herzfrequenz aus R-Zacken
        (Gegenprüfung SB/ST), Occlusion je Ableitung und Abschnitt
-4. [ ] Zurückschreiben: DiagnosticReport (vorläufig) + Observations +
+4. [x] Zurückschreiben: DiagnosticReport (vorläufig) + Observations +
        Device + Provenance; Freigeben/Verwerfen nur durch Arzt
 5. [ ] Oberfläche: "EKG analysieren", Wahrscheinlichkeiten, Heatmap
 6. [ ] Externe Validierung auf PTB-XL, Tests/CI, README

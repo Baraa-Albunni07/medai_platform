@@ -1,9 +1,10 @@
 """K1 ECG analysis: a pretrained network assesses a 12-lead ECG.
 
 A module of the MedAI platform. It reads the ECG from the FHIR server, runs
-the model of Ribeiro et al. (2020) on it and (from step 4 on) writes the
-result back to FHIR as a preliminary report. It has no database and no
-access to any other component's internals.
+the model of Ribeiro et al. (2020) on it and writes the result back to FHIR
+as a preliminary report, which only a doctor can release (in the platform
+backend). It has no database and no access to any other component's
+internals.
 
 The API is meant for the platform backend inside the Docker network (the
 backend checks who may ask); it is not published to the outside.
@@ -11,8 +12,10 @@ backend checks who may ask); it is not published to the outside.
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from typing import Annotated
 
 import httpx
@@ -20,11 +23,19 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from app.analysis import Analysis, analyse_ecg
+from app.analysis import Analysis, analyse_ecg, evidence_dicts, rhythm_dict
 from app.config import Settings, get_settings
 from app.fhir import FhirClient, FhirError, NotFoundError
-from app.model import FakeModel, Model, ModelUnavailableError, OnnxModel, Unavailable
-from app.signal import EcgDataError, read_ecg
+from app.model import (
+    FakeModel,
+    Model,
+    ModelInfo,
+    ModelUnavailableError,
+    OnnxModel,
+    Unavailable,
+)
+from app.signal import Ecg, EcgDataError, read_ecg
+from app.writeback import build_transaction
 
 FhirId = Annotated[str, Field(pattern=r"^[A-Za-z0-9\-.]{1,64}$")]
 
@@ -34,6 +45,19 @@ class AnalysisRequest(BaseModel):
     ecg_id: FhirId  # the ECG Observation
     #: occlusion analysis (about 130 extra model runs, ~2 s on a laptop CPU)
     explain: bool = True
+
+
+class Requester(BaseModel):
+    """The logged-in doctor who asked for the analysis (from the backend)."""
+
+    reference: Annotated[str, Field(pattern=r"^Practitioner/[A-Za-z0-9\-.]{1,64}$")]
+    display: Annotated[str, Field(max_length=200)]
+
+
+class ReportRequest(BaseModel):
+    patient_id: FhirId
+    ecg_id: FhirId
+    requested_by: Requester
 
 
 class FindingOut(BaseModel):
@@ -87,27 +111,29 @@ class AnalysisResponse(BaseModel):
     evidence: list[EvidenceOut]  # empty without explain
 
 
-# Display order of the leads (the model's input order differs: aVL, aVF, aVR)
-DISPLAY_LEADS = ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"]
+class ReportResponse(AnalysisResponse):
+    report: str  # "DiagnosticReport/<id>", status preliminary
+    observations: list[str]  # six findings (model order), then the heart rate
+    provenance: str
 
 
-def evidence(result: Analysis) -> list[EvidenceOut]:
-    occ = result.occlusion
-    if occ is None:
-        return []
-    index = [result.leads.index(name) for name in DISPLAY_LEADS]
-    return [
-        EvidenceOut(
-            code=finding.code,
-            leads=[
-                LeadDrop(lead=name, drop=round(float(occ.leads[i, k]), 4))
-                for name, i in zip(DISPLAY_LEADS, index, strict=True)
-            ],
-            segment_seconds=occ.segment_seconds,
-            segments=[[round(float(v), 4) for v in occ.segments[i, :, k]] for i in index],
-        )
-        for k, finding in enumerate(result.findings)
-    ]
+def response_fields(ecg_id: str, ecg: Ecg, info: ModelInfo, result: Analysis) -> dict:
+    return {
+        "ecg_id": ecg_id,
+        "seconds": round(ecg.seconds, 2),
+        "sampling_rate": ecg.rate,
+        "model": ModelOut(
+            name=info.name,
+            version=info.version,
+            citation=info.citation,
+            weights=info.weights,
+            license=info.license,
+        ),
+        "findings": [FindingOut(**vars(f)) for f in result.findings],
+        "rhythm": RhythmOut(**rhythm_dict(result.rhythm)),
+        "hints": result.hints,
+        "evidence": [EvidenceOut(**e) for e in evidence_dicts(result)],
+    }
 
 
 def build_model(settings: Settings) -> Model | Unavailable:
@@ -165,47 +191,59 @@ def create_app(settings: Settings | None = None, model: Model | None = None) -> 
             content={"fhir": "up" if fhir_up else "down", "model": model_status},
         )
 
-    @app.post("/v1/analyses", response_model=AnalysisResponse)
-    async def analyse(request: Request, body: AnalysisRequest) -> AnalysisResponse:
-        """The six findings for one ECG with the measured rhythm, hints where
-        model and measurement disagree, and the occlusion analysis (nothing
-        stored yet). 404 if the ECG does not exist or belongs to another patient."""
+    async def load_ecg(request: Request, patient_id: str, ecg_id: str) -> dict:
+        """The ECG Observation; 404 if missing, withdrawn or another patient's."""
         fhir: FhirClient = request.app.state.fhir
-        model: Model = request.app.state.model
-        info = model.info  # 503 early if the model is missing
         try:
-            observation = await fhir.read("Observation", body.ecg_id)
+            observation = await fhir.read("Observation", ecg_id)
         except NotFoundError as err:
             raise HTTPException(404, "EKG nicht gefunden") from err
         subject = (observation.get("subject") or {}).get("reference")
-        if (
-            subject != f"Patient/{body.patient_id}"
-            or observation.get("status") == "entered-in-error"
-        ):
+        if subject != f"Patient/{patient_id}" or observation.get("status") == "entered-in-error":
             raise HTTPException(404, "EKG nicht gefunden")
+        return observation
+
+    @app.post("/v1/analyses", response_model=AnalysisResponse)
+    async def analyse(request: Request, body: AnalysisRequest) -> AnalysisResponse:
+        """The six findings for one ECG with the measured rhythm, hints where
+        model and measurement disagree, and the occlusion analysis. Nothing is
+        stored (preview, validation). 404 if the ECG does not exist or belongs
+        to another patient."""
+        model: Model = request.app.state.model
+        info = model.info  # 503 early if the model is missing
+        ecg = read_ecg(await load_ecg(request, body.patient_id, body.ecg_id))
+        # CPU-bound (about 2 s with occlusion): off the event loop
+        result = await asyncio.to_thread(analyse_ecg, model, ecg, body.explain)
+        return AnalysisResponse(**response_fields(body.ecg_id, ecg, info, result))
+
+    @app.post("/v1/reports", response_model=ReportResponse, status_code=201)
+    async def create_report(request: Request, body: ReportRequest) -> ReportResponse:
+        """Analyse one ECG (with occlusion) and store the result in FHIR as a
+        preliminary DiagnosticReport with one Observation per finding, the
+        measured heart rate, the model as Device and a Provenance, all in one
+        transaction."""
+        fhir: FhirClient = request.app.state.fhir
+        model: Model = request.app.state.model
+        info = model.info
+        observation = await load_ecg(request, body.patient_id, body.ecg_id)
         ecg = read_ecg(observation)
-        result = analyse_ecg(model, ecg, explain=body.explain)
-        return AnalysisResponse(
-            ecg_id=body.ecg_id,
-            seconds=round(ecg.seconds, 2),
-            sampling_rate=ecg.rate,
-            model=ModelOut(
-                name=info.name,
-                version=info.version,
-                citation=info.citation,
-                weights=info.weights,
-                license=info.license,
-            ),
-            findings=[FindingOut(**vars(f)) for f in result.findings],
-            rhythm=RhythmOut(
-                heart_rate=result.rhythm.heart_rate,
-                rr_variation=result.rhythm.rr_variation,
-                beats=len(result.rhythm.r_peaks),
-                r_peaks=result.rhythm.r_peaks,
-                rr_ms=result.rhythm.rr_ms,
-            ),
-            hints=result.hints,
-            evidence=evidence(result),
+        result = await asyncio.to_thread(analyse_ecg, model, ecg, True)
+        bundle = build_transaction(
+            result,
+            info,
+            observation,
+            ecg.seconds,
+            ecg.rate,
+            body.requested_by.model_dump(),
+            datetime.now(UTC),
+        )
+        refs = await fhir.transaction(bundle)
+        # Device, 7 Observations, DiagnosticReport, Provenance (see build_transaction)
+        return ReportResponse(
+            **response_fields(body.ecg_id, ecg, info, result),
+            report=refs[-2],
+            observations=refs[1:-2],
+            provenance=refs[-1],
         )
 
     return app

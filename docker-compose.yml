@@ -65,6 +65,8 @@ services:
       OIDC_JWKS_URL: http://keycloak:8080/realms/medai/protocol/openid-connect/certs
       # P1 report explainer (internal API, see p1-explainer below)
       P1_URL: http://p1-explainer:8000
+      # K1 ECG analysis (internal API, see k1-ecg below)
+      K1_URL: http://k1-ecg:8000
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
     healthcheck:

@@ -27,7 +27,8 @@ SUMMARY_ELEMENTS = "identifier,status,code,subject,effective,note"
 def _report_for(observation_id: str, reports: list[dict]) -> dict | None:
     ref = f"Observation/{observation_id}"
     for report in reports:
-        if is_entered_in_error(report):
+        # the AI analyses (K1) are reports of category EC too, but not the original
+        if is_entered_in_error(report) or mappers.is_ecg_analysis(report):
             continue
         if any((r.get("reference") or "") == ref for r in report.get("result") or []):
             return report

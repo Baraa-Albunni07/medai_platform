@@ -20,6 +20,10 @@ class Settings:
     p1_url: str = "http://127.0.0.1:8010"
     #: Generating with a local model can take minutes on the first request.
     p1_timeout_s: float = 660.0
+    #: K1 ECG analysis module (internal API in the Docker network)
+    k1_url: str = "http://127.0.0.1:8020"
+    #: One analysis with occlusion takes a few seconds on a CPU.
+    k1_timeout_s: float = 120.0
 
     @property
     def jwks_url(self) -> str:
@@ -44,4 +48,6 @@ def get_settings() -> Settings:
         oidc_jwks_url=os.environ.get("OIDC_JWKS_URL", ""),
         p1_url=os.environ.get("P1_URL", "http://127.0.0.1:8010").rstrip("/"),
         p1_timeout_s=float(os.environ.get("P1_TIMEOUT_S", "660")),
+        k1_url=os.environ.get("K1_URL", "http://127.0.0.1:8020").rstrip("/"),
+        k1_timeout_s=float(os.environ.get("K1_TIMEOUT_S", "120")),
     )

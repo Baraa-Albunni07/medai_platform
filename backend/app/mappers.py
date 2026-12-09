@@ -21,9 +21,13 @@ from app.models import (
     Coding,
     Condition,
     Ecg,
+    EcgAnalysis,
+    EcgAnalysisFinding,
     EcgDetail,
+    EcgEvidence,
     EcgFinding,
     EcgLead,
+    EcgRhythm,
     Encounter,
     Explanation,
     ExplanationFact,
@@ -585,4 +589,62 @@ def to_ecg_detail(observation: FhirResource, report: FhirResource | None) -> Ecg
         origin=origin,
         factor=factor,
         leads=leads,
+    )
+
+
+# --- AI ECG analyses (K1, DiagnosticReport) ---------------------------------
+
+ECG_ANALYSIS_CATEGORY = ("urn:medai:report-category", "ai-ecg-analysis")
+ECG_ANALYSIS_STRUCTURE = "application/vnd.medai.k1-analysis+json"
+
+
+def is_ecg_analysis(report: FhirResource) -> bool:
+    return any(
+        (coding.get("system"), coding.get("code")) == ECG_ANALYSIS_CATEGORY
+        for category in report.get("category") or []
+        for coding in category.get("coding") or []
+    )
+
+
+def ecg_analysis_structure(report: FhirResource) -> dict:
+    """The JSON attachment the K1 module stores (empty if missing or broken)."""
+    for form in report.get("presentedForm") or []:
+        if (form.get("contentType") or "").startswith(ECG_ANALYSIS_STRUCTURE):
+            try:
+                data = json.loads(base64.b64decode(form.get("data") or ""))
+            except (binascii.Error, ValueError):
+                return {}
+            return data if isinstance(data, dict) else {}
+    return {}
+
+
+def to_ecg_analysis(report: FhirResource) -> EcgAnalysis:
+    data = ecg_analysis_structure(report)
+    model = data.get("model") or {}
+    released_at = next(
+        (
+            e.get("valueDateTime")
+            for e in report.get("extension") or []
+            if e.get("url") == RELEASED_AT
+        ),
+        None,
+    )
+    rhythm = data.get("rhythm")
+    return EcgAnalysis(
+        id=report["id"],
+        ecg_id=(data.get("ecg") or "").removeprefix("Observation/") or None,
+        status=report.get("status") or "preliminary",
+        created=parse_datetime(report.get("issued")),
+        conclusion=report.get("conclusion"),
+        model=model.get("name"),
+        model_version=model.get("version"),
+        model_citation=model.get("citation"),
+        model_weights=model.get("weights"),
+        requested_by=(data.get("requested_by") or {}).get("display"),
+        released_by=((report.get("resultsInterpreter") or [{}])[0].get("display")),
+        released_at=parse_datetime(released_at),
+        findings=[EcgAnalysisFinding(**f) for f in data.get("findings") or []],
+        rhythm=EcgRhythm(**rhythm) if isinstance(rhythm, dict) else None,
+        hints=list(data.get("hints") or []),
+        evidence=[EcgEvidence(**e) for e in data.get("evidence") or []],
     )

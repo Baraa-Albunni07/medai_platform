@@ -25,6 +25,7 @@ from app.recorder import Recorder
 from app.routers import (
     catalog,
     documentation,
+    ecg_analyses,
     ecgs,
     explainer,
     explanations,
@@ -49,6 +50,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.fhir = FhirClient(settings.fhir_base_url, http)
             app.state.settings = settings
             app.state.p1_http = http  # calls to the P1 module set their own timeout
+            app.state.k1_http = http  # likewise for K1
             app.state.recorder = Recorder()
             app.state.verifier = TokenVerifier(
                 settings.oidc_issuer, settings.oidc_audience, settings.jwks_url, http
@@ -75,6 +77,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         patients,
         reports,
         ecgs,
+        ecg_analyses,
         explanations,
         explainer,
         documentation,

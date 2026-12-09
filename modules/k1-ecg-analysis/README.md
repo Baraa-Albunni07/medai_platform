@@ -1,11 +1,11 @@
 # K1 ECG analysis
 
 Module of the MedAI platform that assesses 12-lead ECGs with a pretrained
-neural network (roadmap K1, step 3 of 6). It reads an ECG through FHIR and
+neural network (roadmap K1, step 4 of 6). It reads an ECG through FHIR and
 returns the probabilities of six findings, the heart rate measured by code,
 hints where model and measurement disagree, and which leads and seconds each
-result depended on. From step 4 on it stores the result as a preliminary
-report that a doctor releases or discards.
+result depended on. It stores the result in FHIR as a preliminary report
+that only a doctor can release or discard (in the platform backend).
 
 > Research prototype with public data. Not a medical device, not for
 > diagnosis or treatment.
@@ -125,11 +125,36 @@ same beat in every second, so hiding one second loses little; the lead
 values say more. This shows what the model reacts to, not why a finding is
 medically present.
 
+## Stored in FHIR
+
+`POST /v1/reports` writes one transaction ([app/writeback.py](app/writeback.py));
+everything is stored or nothing:
+
+| Resource | Content |
+| -------- | ------- |
+| `Device` | the model build: name, version (SHA-256 prefix of the ONNX file), link to the weights |
+| 6 x `Observation` | one per finding, status `preliminary`: SNOMED CT code and the model's label, probability (`valueQuantity`), the authors' threshold (component), `interpretation` POS or NEG, `device`, `derivedFrom` the ECG |
+| `Observation` heart rate | LOINC 8867-4, method "R-peak detection (signal processing, not an AI model)", RR variation as a component; `dataAbsentReason` if not measurable |
+| `DiagnosticReport` | status `preliminary`, categories EC and `urn:medai:report-category\|ai-ecg-analysis`, `result` = the 7 Observations, a German `conclusion` (positive findings with probability and threshold, measured rate, hints), `conclusionCode` = the positive findings, and a JSON attachment with everything the UI shows (probabilities, rhythm, hints, occlusion evidence) |
+| `Provenance` | targets: report and Observations; agents: the model (author) and the doctor who asked (enterer); sources: the ECG and the weights (DOI) |
+
+The SNOMED CT codes follow the mapping of the PhysioNet/CinC Challenge 2021
+([dx_mapping_scored.csv](https://github.com/physionetchallenges/evaluation-2021/blob/main/dx_mapping_scored.csv)),
+a public table used for exactly these ECG diagnoses.
+
+The report's `result` lists only these Observations, never the ECG: the
+cardiologist's original report (PTB-XL) is the one that points at the
+recording, so the record keeps telling the two apart. Releasing (status
+`final`, `resultsInterpreter` = the doctor) and discarding
+(`entered-in-error`) change the report and all seven Observations together,
+with a Provenance of their own; the platform backend does that, doctors only.
+
 ## API (internal)
 
 | Endpoint | Purpose |
 | -------- | ------- |
 | `POST /v1/analyses` `{patient_id, ecg_id, explain}` | Probabilities, thresholds and positive findings for one ECG, with model name, version (SHA-256 prefix of the ONNX file), citation and license; `rhythm` (heart rate, RR variation, R-peak times, RR intervals), `hints`, and with `explain` (default true) `evidence` per finding (drop per lead in the order I, II, III, aVR, aVL, aVF, V1-V6, and per lead and second). 404 for another patient's ECG, 422 for an unreadable ECG, 503 without model files |
+| `POST /v1/reports` `{patient_id, ecg_id, requested_by}` | The same analysis (with occlusion), stored as above; returns the analysis plus the ids of report, Observations and Provenance (201). `requested_by` must be a `Practitioner` |
 | `GET /health` | FHIR reachable (else 503) and model status (`ready` or `unavailable` with the reason) |
 
 On a laptop CPU one analysis takes about 0.13 s without and about 2 s with

@@ -242,7 +242,7 @@ Started before A6.
 | 1 | ECG in the record: PTB-XL selection, `Observation` with `SampledData` (12 leads), original report as `DiagnosticReport`, import, `GET /patients/{id}/ecgs`, *EKG* tab with a 12-lead view | ✅ |
 | 2 | Module skeleton `modules/k1-ecg-analysis` (FastAPI, Docker): weights download (MD5), Keras to ONNX, ONNX Runtime, resampling 500 to 400 Hz, fake model for tests; conversion checked against the authors' published predictions | ✅ |
 | 3 | Facts and evidence: heart rate and RR variation from R peaks (cross-check of SB/ST/AF), occlusion per lead and per second | ✅ |
-| 4 | Write-back: `DiagnosticReport` (preliminary) + `Observation`s + `Device` + `Provenance`; release or discard by doctors only | ⏳ |
+| 4 | Write-back: `DiagnosticReport` (preliminary) + `Observation`s (six findings in SNOMED CT, measured heart rate) + `Device` + `Provenance` in one transaction; release or discard by doctors only (backend) | ✅ |
 | 5 | UI: "analyse ECG", probabilities, heatmap on the leads | ⏳ |
 | 6 | External validation on PTB-XL, tests and CI, README | ⏳ |
 

@@ -255,6 +255,63 @@ class EcgDetail(Ecg):
     leads: list[EcgLead]
 
 
+class EcgAnalysisFinding(BaseModel):
+    """One of the six findings of the K1 model."""
+
+    code: str  # model label, e.g. "AF"
+    label: str  # German name
+    snomed: str | None
+    probability: float
+    threshold: float  # chosen by the model's authors
+    positive: bool  # probability > threshold
+
+
+class EcgRhythm(BaseModel):
+    """Measured by code from the R peaks, not by the model."""
+
+    heart_rate: float | None
+    rr_variation: float | None
+    beats: int
+    r_peaks: list[float]  # seconds
+    rr_ms: list[float]
+
+
+class EcgLeadDrop(BaseModel):
+    lead: str
+    drop: float
+
+
+class EcgEvidence(BaseModel):
+    """Occlusion analysis for one finding (positive drop: the part supported it)."""
+
+    code: str
+    leads: list[EcgLeadDrop]  # I, II, III, aVR, aVL, aVF, V1-V6
+    segment_seconds: float
+    segments: list[list[float]]  # per lead (same order), one value per segment
+
+
+class EcgAnalysis(BaseModel):
+    """An AI analysis of an ECG (K1), stored as a DiagnosticReport; status
+    "preliminary" until a doctor releases it ("final")."""
+
+    id: str  # DiagnosticReport id
+    ecg_id: str | None
+    status: str
+    created: datetime | None
+    conclusion: str | None
+    model: str | None
+    model_version: str | None
+    model_citation: str | None
+    model_weights: str | None
+    requested_by: str | None
+    released_by: str | None
+    released_at: datetime | None
+    findings: list[EcgAnalysisFinding]
+    rhythm: EcgRhythm | None
+    hints: list[str]
+    evidence: list[EcgEvidence]
+
+
 class ExplanationFact(BaseModel):
     """A value the explanation relies on, with the flag computed by the module."""
 

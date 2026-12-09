@@ -211,7 +211,9 @@ model's README is wrong. **Facts from code next to the model:** the module
 measures heart rate and RR intervals from detected R peaks and points out
 where the model disagrees (e.g. "sinus bradycardia" at a measured 72/min, or
 atrial fibrillation with regular RR intervals). An occlusion analysis shows
-which leads and seconds each result depended on. Details in the
+which leads and seconds each result depended on. The result is stored as a
+preliminary FHIR `DiagnosticReport` with one `Observation` per finding; only
+a doctor can release or discard it. Details in the
 [module README](modules/k1-ecg-analysis/README.md).
 
 ```bash
@@ -365,6 +367,9 @@ Every endpoint except `/health` requires a Keycloak access token
 | `GET /imaging/studies` | All studies with images in the archive, each with its patient |
 | `GET /patients/{id}/ecgs` | 12-lead ECGs with their written reports, newest first (without samples) |
 | `GET /patients/{id}/ecgs/{ecg_id}` | One ECG with the samples of all leads, sampling rate and scale (404 for another patient's ECG) |
+| `GET /patients/{id}/ecgs/{ecg_id}/analyses` | K1 AI analyses of this ECG (preliminary or released), with probabilities, measured rhythm, hints and occlusion evidence |
+| `POST /patients/{id}/ecgs/{ecg_id}/analyses` | Doctors only: ask the K1 module to analyse the ECG (stored as a preliminary `DiagnosticReport` with one `Observation` per finding) |
+| `POST /patients/{id}/ecg-analyses/{report_id}/release` / `.../discard` | Doctors only: release (report and findings `final`) or withdraw (`entered-in-error`); each with a `Provenance` |
 | `GET /worklist` | Start page: key figures and open visits across all patients |
 | `GET /patients/{id}/medications?status=` | Medication orders, newest first |
 | `GET /me` | Logged-in user, role and the documentation areas they may write |
@@ -499,9 +504,9 @@ Set `BACKEND_URL` to point at a different backend.
 
 | Where | What | Command |
 | ----- | ---- | ------- |
-| Backend | ruff lint/format, 120 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
+| Backend | ruff lint/format, 130 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
 | Module P1 | ruff lint/format, 83 pytest tests against mocked FHIR and Ollama, with the fake model (no GPU in CI): facts, validator rules per language, translation checks, write-back | `cd modules/p1-report-explainer && uv run pytest` |
-| Module K1 | ruff lint/format, 32 pytest tests against a mocked FHIR server with the fake model: reading the ECG, resampling, padding, lead order, errors, R-peak detection on synthetic ECGs (rate, timing, irregular RR), cross-check hints, occlusion | `cd modules/k1-ecg-analysis && uv run pytest` |
+| Module K1 | ruff lint/format, 42 pytest tests against a mocked FHIR server with the fake model: reading the ECG, resampling, padding, lead order, errors, R-peak detection on synthetic ECGs (rate, timing, irregular RR), cross-check hints, occlusion, the FHIR write-back transaction | `cd modules/k1-ecg-analysis && uv run pytest` |
 | Frontend | ESLint, TypeScript, 72 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
 | End-to-end | Full stack in Docker, 10 Synthea patients imported, Keycloak included; every endpoint and record view checked with a real login; then a patient is created and documented in every area, doctor vs. nurse permissions and logout are checked, and a laboratory report is explained by P1 and released ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
 
