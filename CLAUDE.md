@@ -46,7 +46,7 @@ medai_platform/
   docs/           # Architektur, Screenshots
 ```
 
-## Aktuelles Projekt: P1 Befund-Erklärer (R1 zurückgestellt)
+## Abgeschlossen: P1 Befund-Erklärer (R1 zurückgestellt)
 Ziel: Laborbefunde für Patienten verständlich erklären, in mehreren Sprachen.
 Jeder Satz verweist auf die Werte, auf die er sich stützt; Zahlen und
 Bewertungen (hoch/normal/niedrig) berechnet der Code, das Modell formuliert nur.
@@ -64,9 +64,9 @@ Schritte:
        Freigeben/Verwerfen nur durch Arzt
 5. [x] Oberfläche: "Für Patienten erklären", Satz ↔ Wert markieren,
        Sprachwahl, Patientenausdruck
-6. [ ] Weitere Sprachen, Evaluation (ca. 30 Befunde), Tests/CI, README
+6. [x] Weitere Sprachen, Evaluation (30 Befunde), Tests/CI, README
    - [x] 6a Sprachen: Englisch, Türkisch, Arabisch (RTL), Ukrainisch; Übersetzung Satz für Satz, erneut geprüft
-   - [ ] 6b Evaluation und abschließende Doku
+   - [x] 6b Evaluation (modules/p1-report-explainer/EVALUATION.md), Übersichtsseite, abschließende Doku
 
 ## Abgeschlossen: Demo-Qualität
 Ziel: Die Plattform so abrunden, dass sie Ärzten gezeigt werden kann.

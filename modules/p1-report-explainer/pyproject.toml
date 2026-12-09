@@ -24,6 +24,7 @@ select = ["E", "F", "I", "UP", "B"]
 "app/prompt.py" = ["E501"]
 "app/languages.py" = ["E501"]
 "tests/*" = ["E501"]
+"eval/*" = ["E501"]
 
 [dependency-groups]
 dev = [

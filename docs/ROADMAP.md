@@ -175,7 +175,7 @@ Deferred in favour of P1; the imaging archive it needs is in place.
 - **Data:** BraTS challenge data. License to be confirmed before use.
 - **Evidence shown:** model version, input series, Dice score on the validation set.
 
-### P1 Report explainer (Patient communication) 🔄
+### P1 Report explainer (Patient communication) ✅
 
 - **Input:** a laboratory `DiagnosticReport` with its results (Synthea panels:
   electrolytes and kidney, blood count, lipids, ...); imaging reports once R1
@@ -199,7 +199,7 @@ Deferred in favour of P1; the imaging archive it needs is in place.
 | 3 | Facts and guardrails: reference ranges with source, prompt, JSON output, validator | ✅ |
 | 4 | Write-back: `DocumentReference` (preliminary) + `Provenance`; release or discard by doctors only | ✅ |
 | 5 | UI: "explain for patient", sentence-to-value highlighting, release/discard, patient printout (language choice moves to step 6) | ✅ |
-| 6 | More languages, evaluation on ~30 reports, tests and CI, README | ⏳ |
+| 6 | Languages (English, Turkish, Arabic, Ukrainian), evaluation on 30 reports ([EVALUATION.md](../modules/p1-report-explainer/EVALUATION.md)), overview page, tests and CI, README | ✅ |
 
 ### A6 Guideline assistant (Clinical workflow) ⏳
 

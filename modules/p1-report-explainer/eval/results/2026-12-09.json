@@ -1,0 +1,1943 @@
+{
+ "started": "2026-12-08T23:56:08+00:00",
+ "german": [
+  {
+   "report": "075c319c-5d10-4b7a-13a9-ab197db9151c",
+   "patient": "075c319c-5d10-4b7a-df6f-ff3eec95feea",
+   "panel": "51990-0",
+   "values": 8,
+   "abnormal": 1,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 8,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.2,
+   "flesch_amstad": 81.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 21.08.2026 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 70,54 mg/dL im Referenzbereich von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 13,5 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 1,02 mg/dL im Referenzbereich von 0,7 bis 1,3 mg/dL.",
+    "Ihr Calcium liegt mit 9,82 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 137,23 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 3,95 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 107,32 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 25,32 mmol/L im Referenzbereich von 23 bis 30 mmol/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 52.0
+  },
+  {
+   "report": "080b069b-5108-46b6-330b-c3e8dc25c61e",
+   "patient": "080b069b-5108-46b6-ecef-6aacd3b9ef3f",
+   "panel": "51990-0",
+   "values": 8,
+   "abnormal": 3,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 8,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.5,
+   "flesch_amstad": 79.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 04.12.2026 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 95,2 mg/dL im Referenzbereich von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 11,35 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 1,43 mg/dL oberhalb des Referenzbereichs von 0,7 bis 1,3 mg/dL.",
+    "Ihr Calcium liegt mit 8,94 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 142,54 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 4,05 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 110,82 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 21,11 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 8.2
+  },
+  {
+   "report": "0a7ebdbd-4c3a-07d2-0897-9481b06a2e7a",
+   "patient": "0a7ebdbd-4c3a-07d2-20f6-232c74396637",
+   "panel": "51990-0",
+   "values": 8,
+   "abnormal": 1,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 8,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.2,
+   "flesch_amstad": 81.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 15.03.2026 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 83,91 mg/dL im Referenzbereich von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 10,14 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 0,73 mg/dL im Referenzbereich von 0,6 bis 1,1 mg/dL.",
+    "Ihr Calcium liegt mit 9,15 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 143,62 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 5,1 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 103,52 mmol/L im Referenzbereich von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 21,78 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 8.1
+  },
+  {
+   "report": "0d6a874a-279a-257b-03c2-ebfe5a2d665b",
+   "patient": "0d6a874a-279a-257b-e1be-561449de44f0",
+   "panel": "51990-0",
+   "values": 8,
+   "abnormal": 2,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 8,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.4,
+   "flesch_amstad": 80.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 23.09.2024 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 95,65 mg/dL im Referenzbereich von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 11,84 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 1,25 mg/dL oberhalb des Referenzbereichs von 0,6 bis 1,1 mg/dL.",
+    "Ihr Calcium liegt mit 9,65 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 140,22 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 4,07 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 107,96 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 27,41 mmol/L im Referenzbereich von 23 bis 30 mmol/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 7.7
+  },
+  {
+   "report": "541c815b-f845-f154-f506-c09b63a79e63",
+   "patient": "541c815b-f845-f154-e834-5305410bdf96",
+   "panel": "51990-0",
+   "values": 8,
+   "abnormal": 2,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 8,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.4,
+   "flesch_amstad": 80.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 03.04.2025 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 80,53 mg/dL im Referenzbereich von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 19,48 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 1,2 mg/dL im Referenzbereich von 0,7 bis 1,3 mg/dL.",
+    "Ihr Calcium liegt mit 8,86 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 138,07 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 5,16 mmol/L oberhalb des Referenzbereichs von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 101,96 mmol/L im Referenzbereich von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 20,44 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 6.0
+  },
+  {
+   "report": "55c9d2c6-65bc-db2b-1007-58bc655128f3",
+   "patient": "55c9d2c6-65bc-db2b-53ed-0a49e8144d57",
+   "panel": "51990-0",
+   "values": 8,
+   "abnormal": 1,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 4,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 8.0,
+   "flesch_amstad": 53.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 29.07.2026 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 69,74 mg/dL unterhalb des Referenzbereichs von 70 bis 100 mg/dL.",
+    "Harnstoff-Stickstoff und Kreatinin liegen im Referenzbereich.",
+    "Calcium, Natrium, Kalium und Chlorid liegen im Referenzbereich.",
+    "Bikarbonat liegt im Referenzbereich.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 4.2
+  },
+  {
+   "report": "62f60bdb-cc5c-8305-ab11-611bc65f8130",
+   "patient": "62f60bdb-cc5c-8305-b98b-f2b229a55eca",
+   "panel": "51990-0",
+   "values": 8,
+   "abnormal": 0,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 8,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.1,
+   "flesch_amstad": 82.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 23.05.2026 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 85,31 mg/dL im Referenzbereich von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 11,74 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 0,7 mg/dL im Referenzbereich von 0,6 bis 1,1 mg/dL.",
+    "Ihr Calcium liegt mit 8,73 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 143,16 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 3,98 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 103,24 mmol/L im Referenzbereich von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 27,27 mmol/L im Referenzbereich von 23 bis 30 mmol/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 6.6
+  },
+  {
+   "report": "68a222fe-cbbd-5497-d2eb-be604b7da4fe",
+   "patient": "68a222fe-cbbd-5497-945d-132f8b8ed6a1",
+   "panel": "51990-0",
+   "values": 8,
+   "abnormal": 1,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 8,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.2,
+   "flesch_amstad": 81.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 17.04.2026 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 81,84 mg/dL im Referenzbereich von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 14,45 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 0,93 mg/dL im Referenzbereich von 0,6 bis 1,1 mg/dL.",
+    "Ihr Calcium liegt mit 9,19 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 137,07 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 5,2 mmol/L oberhalb des Referenzbereichs von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 101,74 mmol/L im Referenzbereich von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 25,32 mmol/L im Referenzbereich von 23 bis 30 mmol/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 6.9
+  },
+  {
+   "report": "6fcbcdf1-adda-4d9a-d608-cc8ba2db3596",
+   "patient": "6fcbcdf1-adda-4d9a-31d3-99a1f14da91a",
+   "panel": "51990-0",
+   "values": 8,
+   "abnormal": 2,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 8,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.4,
+   "flesch_amstad": 80.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 17.10.2026 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 88,06 mg/dL im Referenzbereich von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 13,17 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 0,67 mg/dL unterhalb des Referenzbereichs von 0,7 bis 1,3 mg/dL.",
+    "Ihr Calcium liegt mit 10,11 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 139,36 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 5,01 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 102,57 mmol/L im Referenzbereich von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 20,86 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 12.2
+  },
+  {
+   "report": "746511b0-1fb6-c8bd-bf4e-494da9fd6eff",
+   "patient": "746511b0-1fb6-c8bd-da65-dd97c26a8fae",
+   "panel": "51990-0",
+   "values": 8,
+   "abnormal": 3,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 8,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.5,
+   "flesch_amstad": 79.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 16.05.2026 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 68,66 mg/dL unterhalb des Referenzbereichs von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 15,55 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 0,66 mg/dL im Referenzbereich von 0,6 bis 1,1 mg/dL.",
+    "Ihr Calcium liegt mit 9,59 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 139,42 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 4,13 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 107,7 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 20,75 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 6.2
+  },
+  {
+   "report": "019cda32-2557-7f65-9e18-79a670ac0eef",
+   "patient": "019cda32-2557-7f65-2cc7-785839725ee1",
+   "panel": "58410-2",
+   "values": 11,
+   "abnormal": 0,
+   "no_range": 2,
+   "accepted": true,
+   "attempts": 2,
+   "sentences": 11,
+   "removed": [
+    {
+     "text": "Ihre Verteilung der Blutplättchen ist im Referenzbereich.",
+     "problems": [
+      "nennt einen Wert normal, der laut Befund nicht im Referenzbereich liegt"
+     ],
+     "categories": [
+      "flag"
+     ]
+    }
+   ],
+   "abnormal_explained": true,
+   "words_per_sentence": 10.8,
+   "flesch_amstad": 70.9,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Kleines Blutbild“ vom 24.01.2024 in einfacher Sprache.",
+    "Ihre weißen Blutkörperchen liegen mit 5,11 Tsd./µl im Referenzbereich von 4,5 bis 11 Tsd./µl.",
+    "Ihre roten Blutkörperchen liegen mit 5,02 Mio./µl im Referenzbereich von 4,3 bis 5,9 Mio./µl.",
+    "Ihr Hämoglobin liegt mit 15,8 g/dL im Referenzbereich von 13,5 bis 17,5 g/dL.",
+    "Ihr Hämatokrit liegt mit 43,86 % im Referenzbereich von 41 bis 53 %.",
+    "Ihr MCV liegt mit 85,63 fL im Referenzbereich von 80 bis 100 fL.",
+    "Ihr MCH liegt mit 28,6 pg im Referenzbereich von 27 bis 33 pg.",
+    "Ihr MCHC liegt mit 33,78 g/dL im Referenzbereich von 32 bis 36 g/dL.",
+    "Ihre roten Blutkörperchen haben eine Größe, die im Referenzbereich liegt.",
+    "Ihre Blutplättchen liegen mit 382,56 Tsd./µl im Referenzbereich von 150 bis 450 Tsd./µl.",
+    "Ihre Blutplättchen haben eine Größe, die im Referenzbereich liegt.",
+    "Ihre MPV liegt mit 9,42 fL im Referenzbereich von 7,5 bis 11,5 fL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 16.2
+  },
+  {
+   "report": "021142be-3a32-af72-5c62-68f0ccea2a36",
+   "patient": "021142be-3a32-af72-8a9c-06958b3dba9f",
+   "panel": "58410-2",
+   "values": 11,
+   "abnormal": 1,
+   "no_range": 2,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 6,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 10.7,
+   "flesch_amstad": 72.4,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Kleines Blutbild“ vom 17.07.2023 in einfacher Sprache.",
+    "Ihr Weißblutzellen liegen mit 4,29 Tsd./µl unterhalb des Referenzbereichs von 4,5 bis 11 Tsd./µl.",
+    "Ihr Hämoglobin liegt mit 16,21 g/dL im Referenzbereich von 13,5 bis 17,5 g/dL.",
+    "Ihr Hämatokrit liegt mit 43,4 % im Referenzbereich von 41 bis 53 %.",
+    "Ihr MCV, MCH, MCHC und RDW liegen im Referenzbereich.",
+    "Ihre Blutplättchen liegen mit 295,23 Tsd./µl im Referenzbereich von 150 bis 450 Tsd./µl.",
+    "Ihre MPV liegt mit 11,35 fL im Referenzbereich von 7,5 bis 11,5 fL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 5.8
+  },
+  {
+   "report": "02cca109-7737-4ad8-2e1b-ba309d898cd0",
+   "patient": "02cca109-7737-4ad8-52ed-578e135fe8d9",
+   "panel": "58410-2",
+   "values": 11,
+   "abnormal": 2,
+   "no_range": 2,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 5,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 11.0,
+   "flesch_amstad": 69.0,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Kleines Blutbild“ vom 22.09.2025 in einfacher Sprache.",
+    "Ihr Weißblutzellen liegen mit 3,79 Tsd./µl unterhalb des Referenzbereichs von 4,5 bis 11 Tsd./µl.",
+    "Ihr Hämoglobin liegt mit 16,82 g/dL oberhalb des Referenzbereichs von 12 bis 16 g/dL.",
+    "Ihr Hämatokrit liegt mit 43,42 % im Referenzbereich von 36 bis 46 %.",
+    "Ihr MCV, MCH, MCHC und MPV liegen im Referenzbereich.",
+    "Ihre Blutplättchen liegen mit 431,76 Tsd./µl im Referenzbereich von 150 bis 450 Tsd./µl.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 7.4
+  },
+  {
+   "report": "0399299d-024a-c139-379d-8b1e6ba2f8a3",
+   "patient": "0399299d-024a-c139-e8b4-6ae7c67bc004",
+   "panel": "58410-2",
+   "values": 11,
+   "abnormal": 3,
+   "no_range": 2,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 9,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 13.2,
+   "flesch_amstad": 69.4,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Kleines Blutbild“ vom 06.04.2023 in einfacher Sprache.",
+    "Die Anzahl der weißen Blutkörperchen liegt mit 4,95 Tsd./µl im Referenzbereich von 4,5 bis 11 Tsd./µl.",
+    "Die Anzahl der roten Blutkörperchen liegt mit 4,91 Mio./µl im Referenzbereich von 4,3 bis 5,9 Mio./µl.",
+    "Das Hämoglobin liegt mit 12,73 g/dL unterhalb des Referenzbereichs von 13,5 bis 17,5 g/dL.",
+    "Der Hämatokrit liegt mit 35,64 % unterhalb des Referenzbereichs von 41 bis 53 %.",
+    "Der MCV (Größe der roten Blutkörperchen) liegt mit 87,67 fL im Referenzbereich von 80 bis 100 fL.",
+    "Der MCH (Farbstoff je rotem Blutkörperchen) liegt mit 30,12 pg im Referenzbereich von 27 bis 33 pg.",
+    "Der MCHC (Farbstoffkonzentration) liegt mit 34,29 g/dL im Referenzbereich von 32 bis 36 g/dL.",
+    "Die Blutplättchen liegen mit 359,83 Tsd./µl im Referenzbereich von 150 bis 450 Tsd./µl.",
+    "Die Größe der Blutplättchen (MPV) liegt mit 11,81 fL oberhalb des Referenzbereichs von 7,5 bis 11,5 fL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 8.8
+  },
+  {
+   "report": "060aa7a8-9653-5ae4-3f6f-939af4bfc676",
+   "patient": "060aa7a8-9653-5ae4-1b0a-29e4d7c175bd",
+   "panel": "58410-2",
+   "values": 11,
+   "abnormal": 1,
+   "no_range": 2,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 11,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.1,
+   "flesch_amstad": 72.9,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Kleines Blutbild“ vom 10.02.2022 in einfacher Sprache.",
+    "Die Anzahl der weißen Blutkörperchen liegt mit 7,22 Tsd./µl im Referenzbereich von 4,5 bis 11 Tsd./µl.",
+    "Die Anzahl der roten Blutkörperchen liegt mit 4,74 Mio./µl im Referenzbereich von 3,9 bis 5,5 Mio./µl.",
+    "Ihr Hämoglobin liegt mit 17,41 g/dL oberhalb des Referenzbereichs von 12 bis 16 g/dL.",
+    "Ihr Hämatokrit liegt mit 41,13 % im Referenzbereich von 36 bis 46 %.",
+    "Ihr MCV liegt mit 91,77 fL im Referenzbereich von 80 bis 100 fL.",
+    "Ihr MCH liegt mit 29,43 pg im Referenzbereich von 27 bis 33 pg.",
+    "Ihr MCHC liegt mit 33,24 g/dL im Referenzbereich von 32 bis 36 g/dL.",
+    "Die RDW liegt mit 39,86 fL ohne Bewertung, da kein Referenzbereich angegeben ist.",
+    "Die Anzahl der Blutplättchen liegt mit 350,26 Tsd./µl im Referenzbereich von 150 bis 450 Tsd./µl.",
+    "Die Verteilungsbreite der Blutplättchen liegt mit 254,85 fL ohne Bewertung, da kein Referenzbereich angegeben ist.",
+    "Ihr MPV liegt mit 9,76 fL im Referenzbereich von 7,5 bis 11,5 fL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 11.0
+  },
+  {
+   "report": "06fe0fa1-aba9-b4f6-6532-3b226c622d56",
+   "patient": "06fe0fa1-aba9-b4f6-6231-5f41bd42492d",
+   "panel": "58410-2",
+   "values": 11,
+   "abnormal": 1,
+   "no_range": 2,
+   "accepted": true,
+   "attempts": 2,
+   "sentences": 5,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 11.4,
+   "flesch_amstad": 43.4,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Kleines Blutbild“ vom 20.01.2025 in einfacher Sprache.",
+    "Die Anzahl der weißen Blutkörperchen liegt im Referenzbereich.",
+    "Die Anzahl der roten Blutkörperchen liegt unterhalb des Referenzbereichs.",
+    "Hämoglobin, Hämatokrit, MCV, MCH, MCHC und Blutplättchen liegen im Referenzbereich.",
+    "Die Größe der roten Blutkörperchen (MCV) und die Größe der Blutplättchen (MPV) liegen im Referenzbereich.",
+    "Die Verteilung der roten Blutkörperchen (RDW) und die Verteilung der Blutplättchen (Thrombozyten) haben keinen Referenzbereich.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 12.6
+  },
+  {
+   "report": "075c319c-5d10-4b7a-d2ac-0ee55cf36afd",
+   "patient": "075c319c-5d10-4b7a-df6f-ff3eec95feea",
+   "panel": "58410-2",
+   "values": 11,
+   "abnormal": 0,
+   "no_range": 2,
+   "accepted": true,
+   "attempts": 2,
+   "sentences": 10,
+   "removed": [
+    {
+     "text": "Ihre Blutplättchengröße liegt im Referenzbereich.",
+     "problems": [
+      "nennt einen Wert normal, der laut Befund nicht im Referenzbereich liegt"
+     ],
+     "categories": [
+      "flag"
+     ]
+    }
+   ],
+   "abnormal_explained": true,
+   "words_per_sentence": 11.0,
+   "flesch_amstad": 72.7,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Kleines Blutbild“ vom 21.08.2026 in einfacher Sprache.",
+    "Ihre weißen Blutkörperchen liegen mit 4,63 Tsd./µl im Referenzbereich von 4,5 bis 11 Tsd./µl.",
+    "Ihre roten Blutkörperchen liegen mit 4,36 Mio./µl im Referenzbereich von 4,3 bis 5,9 Mio./µl.",
+    "Ihr Hämoglobin liegt mit 16,1 g/dL im Referenzbereich von 13,5 bis 17,5 g/dL.",
+    "Ihr Hämatokrit liegt mit 49,4 % im Referenzbereich von 41 bis 53 %.",
+    "Ihr MCV liegt mit 93,46 fL im Referenzbereich von 80 bis 100 fL.",
+    "Ihr MCH liegt mit 27,83 pg im Referenzbereich von 27 bis 33 pg.",
+    "Ihr MCHC liegt mit 33,34 g/dL im Referenzbereich von 32 bis 36 g/dL.",
+    "Ihre roten Blutkörperchen haben eine Größe, die im Referenzbereich liegt.",
+    "Ihre Blutplättchen liegen mit 403,56 Tsd./µl im Referenzbereich von 150 bis 450 Tsd./µl.",
+    "Ihre MPV liegt mit 10,01 fL im Referenzbereich von 7,5 bis 11,5 fL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 16.7
+  },
+  {
+   "report": "080b069b-5108-46b6-e999-66469554f7f4",
+   "patient": "080b069b-5108-46b6-ecef-6aacd3b9ef3f",
+   "panel": "58410-2",
+   "values": 11,
+   "abnormal": 2,
+   "no_range": 2,
+   "accepted": true,
+   "attempts": 2,
+   "sentences": 19,
+   "removed": [
+    {
+     "text": "Ihr Wert liegt mit 43,45 fL unterhalb des Referenzbereichs.",
+     "problems": [
+      "nennt einen Wert erniedrigt, der laut Befund nicht unterhalb liegt"
+     ],
+     "categories": [
+      "flag"
+     ]
+    }
+   ],
+   "abnormal_explained": true,
+   "words_per_sentence": 9.8,
+   "flesch_amstad": 71.6,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Kleines Blutbild“ vom 08.04.2022 in einfacher Sprache.",
+    "Weiße Blutkörperchen sind Zellen, die das Immunsystem schützen.",
+    "Ihr Wert liegt mit 5,23 Tsd./µl im Referenzbereich von 4,5 bis 11 Tsd./µl.",
+    "Rote Blutkörperchen transportieren Sauerstoff im Blut.",
+    "Ihr Wert liegt mit 4,09 Mio./µl unterhalb des Referenzbereichs von 4,3 bis 5,9 Mio./µl.",
+    "Hämoglobin ist ein Protein im roten Blutkörperchen, das Sauerstoff bindet.",
+    "Ihr Wert liegt mit 17,09 g/dL im Referenzbereich von 13,5 bis 17,5 g/dL.",
+    "Hämatokrit ist der Anteil des Volumens des Blutes, das durch rote Blutkörperchen besetzt ist.",
+    "Ihr Wert liegt mit 39,4 % unterhalb des Referenzbereichs von 41 bis 53 %.",
+    "MCV ist der durchschnittliche Volumen der roten Blutkörperchen.",
+    "Ihr Wert liegt mit 83,14 fL im Referenzbereich von 80 bis 100 fL.",
+    "MCH ist die durchschnittliche Menge an Hämoglobin pro rotem Blutkörperchen.",
+    "Ihr Wert liegt mit 30,25 pg im Referenzbereich von 27 bis 33 pg.",
+    "MCHC ist die Konzentration an Hämoglobin in den roten Blutkörperchen.",
+    "Ihr Wert liegt mit 33,85 g/dL im Referenzbereich von 32 bis 36 g/dL.",
+    "RDW ist die Variation der Größe der roten Blutkörperchen.",
+    "Blutplättchen helfen bei der Blutgerinnung.",
+    "Ihr Wert liegt mit 389,04 Tsd./µl im Referenzbereich von 150 bis 450 Tsd./µl.",
+    "MPV ist die durchschnittliche Größe der Blutplättchen.",
+    "Ihr Wert liegt mit 10,57 fL im Referenzbereich von 7,5 bis 11,5 fL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 14.6
+  },
+  {
+   "report": "06fe0fa1-aba9-b4f6-5607-3144583aad45",
+   "patient": "06fe0fa1-aba9-b4f6-6231-5f41bd42492d",
+   "panel": "57698-3",
+   "values": 4,
+   "abnormal": 1,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 4,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 11.8,
+   "flesch_amstad": 61.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Blutfette (Lipidprofil)“ vom 29.01.2026 in einfacher Sprache.",
+    "Ihr Gesamtcholesterin liegt mit 196,7 mg/dL im Referenzbereich unter 200 mg/dL.",
+    "Ihre Triglyceride liegen mit 133,97 mg/dL im Referenzbereich unter 150 mg/dL.",
+    "Ihr LDL-Cholesterin liegt mit 140,62 mg/dL oberhalb des Referenzbereichs unter 130 mg/dL.",
+    "Ihr HDL-Cholesterin liegt mit 43,29 mg/dL im Referenzbereich über 40 mg/dL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 3.2
+  },
+  {
+   "report": "075c319c-5d10-4b7a-38f7-0e874e83dcab",
+   "patient": "075c319c-5d10-4b7a-df6f-ff3eec95feea",
+   "panel": "57698-3",
+   "values": 4,
+   "abnormal": 1,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 4,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 11.8,
+   "flesch_amstad": 61.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Blutfette (Lipidprofil)“ vom 03.05.2026 in einfacher Sprache.",
+    "Ihr Gesamtcholesterin liegt mit 159,59 mg/dL im Referenzbereich unter 200 mg/dL.",
+    "Ihre Triglyceride liegen mit 170,32 mg/dL oberhalb des Referenzbereichs unter 150 mg/dL.",
+    "Ihr LDL-Cholesterin liegt mit 108,34 mg/dL im Referenzbereich unter 130 mg/dL.",
+    "Ihr HDL-Cholesterin liegt mit 58,8 mg/dL im Referenzbereich über 40 mg/dL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 3.2
+  },
+  {
+   "report": "080b069b-5108-46b6-66cf-4c8774b033d2",
+   "patient": "080b069b-5108-46b6-ecef-6aacd3b9ef3f",
+   "panel": "57698-3",
+   "values": 4,
+   "abnormal": 0,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 4,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 11.5,
+   "flesch_amstad": 62.9,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Blutfette (Lipidprofil)“ vom 19.04.2024 in einfacher Sprache.",
+    "Ihr Gesamtcholesterin liegt mit 132,93 mg/dL im Referenzbereich unter 200 mg/dL.",
+    "Ihre Triglyceride liegen mit 146,01 mg/dL im Referenzbereich unter 150 mg/dL.",
+    "Ihr LDL-Cholesterin liegt mit 47,8 mg/dL im Referenzbereich unter 130 mg/dL.",
+    "Ihr HDL-Cholesterin liegt mit 55,93 mg/dL im Referenzbereich über 40 mg/dL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 3.1
+  },
+  {
+   "report": "0a7ebdbd-4c3a-07d2-e583-1a053c121795",
+   "patient": "0a7ebdbd-4c3a-07d2-20f6-232c74396637",
+   "panel": "57698-3",
+   "values": 4,
+   "abnormal": 0,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 4,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 11.5,
+   "flesch_amstad": 62.9,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Blutfette (Lipidprofil)“ vom 10.03.2024 in einfacher Sprache.",
+    "Ihr Gesamtcholesterin liegt mit 198,37 mg/dL im Referenzbereich unter 200 mg/dL.",
+    "Ihre Triglyceride liegen mit 140,13 mg/dL im Referenzbereich unter 150 mg/dL.",
+    "Ihr LDL-Cholesterin liegt mit 102,97 mg/dL im Referenzbereich unter 130 mg/dL.",
+    "Ihr HDL-Cholesterin liegt mit 67,37 mg/dL im Referenzbereich über 50 mg/dL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 3.6
+  },
+  {
+   "report": "0f00a4c3-f6b5-b50e-66a7-f99b93954483",
+   "patient": "0f00a4c3-f6b5-b50e-24d8-554138a1bc64",
+   "panel": "57698-3",
+   "values": 4,
+   "abnormal": 0,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 4,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 11.5,
+   "flesch_amstad": 62.9,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Blutfette (Lipidprofil)“ vom 02.07.2024 in einfacher Sprache.",
+    "Ihr Gesamtcholesterin liegt mit 143,85 mg/dL im Referenzbereich unter 200 mg/dL.",
+    "Ihre Triglyceride liegen mit 126,51 mg/dL im Referenzbereich unter 150 mg/dL.",
+    "Ihr LDL-Cholesterin liegt mit 68,25 mg/dL im Referenzbereich unter 130 mg/dL.",
+    "Ihr HDL-Cholesterin liegt mit 50,3 mg/dL im Referenzbereich über 50 mg/dL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 40.5
+  },
+  {
+   "report": "0f07fc79-9416-3271-aa7c-60dcddb1acda",
+   "patient": "0f07fc79-9416-3271-4532-326867da365c",
+   "panel": "57698-3",
+   "values": 4,
+   "abnormal": 1,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 4,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.8,
+   "flesch_amstad": 64.0,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Blutfette (Lipidprofil)“ vom 18.12.2025 in einfacher Sprache.",
+    "Ihr Gesamtcholesterin liegt mit 206,72 mg/dL oberhalb des Referenzbereichs von unter 200 mg/dL.",
+    "Ihre Triglyceride liegen mit 140,3 mg/dL im Referenzbereich von unter 150 mg/dL.",
+    "Ihr LDL-Cholesterin liegt mit 125,35 mg/dL im Referenzbereich von unter 130 mg/dL.",
+    "Ihr HDL-Cholesterin liegt mit 53,31 mg/dL im Referenzbereich von über 50 mg/dL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 2.7
+  },
+  {
+   "report": "18cbb615-420a-8641-8071-8debf1fdd37b",
+   "patient": "18cbb615-420a-8641-133c-af71cbb769be",
+   "panel": "57698-3",
+   "values": 4,
+   "abnormal": 2,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 4,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 13.0,
+   "flesch_amstad": 62.4,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Blutfette (Lipidprofil)“ vom 27.04.2026 in einfacher Sprache.",
+    "Ihr Gesamtcholesterin liegt mit 251,98 mg/dL oberhalb des Referenzbereichs von unter 200 mg/dL.",
+    "Ihre Triglyceride liegen mit 119,74 mg/dL im Referenzbereich von unter 150 mg/dL.",
+    "Ihr LDL-Cholesterin liegt mit 177,56 mg/dL oberhalb des Referenzbereichs von unter 130 mg/dL.",
+    "Ihr HDL-Cholesterin liegt mit 50,48 mg/dL im Referenzbereich von über 40 mg/dL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 2.9
+  },
+  {
+   "report": "1ad2f7ca-f646-68ac-2760-59561d9bf4cb",
+   "patient": "1ad2f7ca-f646-68ac-4710-c1b39fa658bc",
+   "panel": "57698-3",
+   "values": 4,
+   "abnormal": 1,
+   "no_range": 0,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 4,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 11.8,
+   "flesch_amstad": 61.2,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Blutfette (Lipidprofil)“ vom 20.07.2026 in einfacher Sprache.",
+    "Ihr Gesamtcholesterin liegt mit 186,92 mg/dL im Referenzbereich unter 200 mg/dL.",
+    "Ihre Triglyceride liegen mit 154,98 mg/dL oberhalb des Referenzbereichs unter 150 mg/dL.",
+    "Ihr LDL-Cholesterin liegt mit 97,99 mg/dL im Referenzbereich unter 130 mg/dL.",
+    "Ihr HDL-Cholesterin liegt mit 74,73 mg/dL im Referenzbereich über 40 mg/dL.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 2.7
+  },
+  {
+   "report": "0126af27-a469-d3f6-4ff6-f8e769893a30",
+   "patient": "0126af27-a469-d3f6-eed8-af0a1c46dad8",
+   "panel": "24323-8",
+   "values": 16,
+   "abnormal": 5,
+   "no_range": 2,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 14,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.5,
+   "flesch_amstad": 76.9,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Erweitertes Stoffwechselprofil (mit Leberwerten)“ vom 12.05.2026 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 86,54 mg/dL im Referenzbereich von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 11,93 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 2,89 mg/dL oberhalb des Referenzbereichs von 0,6 bis 1,1 mg/dL.",
+    "Ihr Calcium liegt mit 9,05 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 138,69 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 5,12 mmol/L oberhalb des Referenzbereichs von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 110,88 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 21,91 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L.",
+    "Ihr Gesamteiweiß liegt mit 6,2 g/dL im Referenzbereich von 6 bis 8,4 g/dL.",
+    "Ihr Albumin liegt mit 3,7 g/dL im Referenzbereich von 3,5 bis 5,5 g/dL.",
+    "Ihr Bilirubin liegt mit 0,27 mg/dL im Referenzbereich von 0,1 bis 1,2 mg/dL.",
+    "Ihre Alkalische Phosphatase liegt mit 23,89 U/L unterhalb des Referenzbereichs von 42 bis 98 U/L.",
+    "Ihre ALT liegt mit 49,18 U/L im Referenzbereich von 7 bis 56 U/L.",
+    "Ihre AST liegt mit 14,75 U/L im Referenzbereich von 6 bis 34 U/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 8.8
+  },
+  {
+   "report": "06fe0fa1-aba9-b4f6-6095-a2f306f3eb9c",
+   "patient": "06fe0fa1-aba9-b4f6-6231-5f41bd42492d",
+   "panel": "24323-8",
+   "values": 16,
+   "abnormal": 3,
+   "no_range": 2,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 15,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.3,
+   "flesch_amstad": 76.6,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Erweitertes Stoffwechselprofil (mit Leberwerten)“ vom 29.01.2026 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 70,62 mg/dL im Referenzbereich von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 7,58 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 2,75 mg/dL oberhalb des Referenzbereichs von 0,7 bis 1,3 mg/dL.",
+    "Ihr Calcium liegt mit 8,87 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 137,53 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 3,77 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 107,75 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 22,33 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L.",
+    "Ihre Nierenfiltrationsrate (eGFR) ist mit 71,06 ml/min keine Bewertung möglich.",
+    "Ihr Gesamteiweiß liegt mit 6,66 g/dL im Referenzbereich von 6 bis 8,4 g/dL.",
+    "Ihr Albumin liegt mit 4,81 g/dL im Referenzbereich von 3,5 bis 5,5 g/dL.",
+    "Ihr Bilirubin liegt mit 0,73 mg/dL im Referenzbereich von 0,1 bis 1,2 mg/dL.",
+    "Ihre Alkalische Phosphatase liegt mit 89,67 U/L im Referenzbereich von 53 bis 128 U/L.",
+    "Ihre ALT (GPT) liegt mit 55,92 U/L im Referenzbereich von 7 bis 56 U/L.",
+    "Ihre AST (GOT) liegt mit 16,93 U/L im Referenzbereich von 8 bis 40 U/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 10.1
+  },
+  {
+   "report": "075c319c-5d10-4b7a-7e14-43898259036e",
+   "patient": "075c319c-5d10-4b7a-df6f-ff3eec95feea",
+   "panel": "24323-8",
+   "values": 16,
+   "abnormal": 4,
+   "no_range": 2,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 15,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.4,
+   "flesch_amstad": 76.7,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Erweitertes Stoffwechselprofil (mit Leberwerten)“ vom 03.05.2026 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 86,61 mg/dL im Referenzbereich von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 10,49 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 3,16 mg/dL oberhalb des Referenzbereichs von 0,7 bis 1,3 mg/dL.",
+    "Ihr Calcium liegt mit 10,02 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 136,9 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 4,75 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 110,31 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 21,66 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L.",
+    "Ihre Nierenfiltrationsrate (eGFR) ist mit 69,77 ml/min keine Bewertung möglich.",
+    "Ihr Gesamteiweiß liegt mit 7,97 g/dL im Referenzbereich von 6 bis 8,4 g/dL.",
+    "Ihr Albumin liegt mit 4,1 g/dL im Referenzbereich von 3,5 bis 5,5 g/dL.",
+    "Ihr Bilirubin liegt mit 0,16 mg/dL im Referenzbereich von 0,1 bis 1,2 mg/dL.",
+    "Ihre Alkalische Phosphatase liegt mit 40,34 U/L unterhalb des Referenzbereichs von 53 bis 128 U/L.",
+    "Ihr ALT (GPT) liegt mit 37,65 U/L im Referenzbereich von 7 bis 56 U/L.",
+    "Ihr AST (GOT) liegt mit 11,32 U/L im Referenzbereich von 8 bis 40 U/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 9.8
+  },
+  {
+   "report": "0a7739d2-0a09-f748-0435-cb2c2985bbd7",
+   "patient": "0a7739d2-0a09-f748-ac4d-25db01813fc1",
+   "panel": "24323-8",
+   "values": 16,
+   "abnormal": 4,
+   "no_range": 2,
+   "accepted": true,
+   "attempts": 1,
+   "sentences": 16,
+   "removed": [],
+   "abnormal_explained": true,
+   "words_per_sentence": 12.4,
+   "flesch_amstad": 75.4,
+   "text": [
+    "Hier ist eine Erklärung Ihres Laborbefunds „Erweitertes Stoffwechselprofil (mit Leberwerten)“ vom 03.12.2026 in einfacher Sprache.",
+    "Ihr Blutzucker liegt mit 68,07 mg/dL unterhalb des Referenzbereichs von 70 bis 100 mg/dL.",
+    "Ihr Harnstoff-Stickstoff liegt mit 17 mg/dL im Referenzbereich von 7 bis 21 mg/dL.",
+    "Ihr Kreatinin liegt mit 2,95 mg/dL oberhalb des Referenzbereichs von 0,7 bis 1,3 mg/dL.",
+    "Ihr Calcium liegt mit 10 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL.",
+    "Ihr Natrium liegt mit 138,85 mmol/L im Referenzbereich von 135 bis 145 mmol/L.",
+    "Ihr Kalium liegt mit 4,47 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L.",
+    "Ihr Chlorid liegt mit 107,58 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L.",
+    "Ihr Bikarbonat liegt mit 24,18 mmol/L im Referenzbereich von 23 bis 30 mmol/L.",
+    "Ihre Nierenfiltrationsrate (eGFR) ist mit 70,26 ml/min keine Bewertung möglich.",
+    "Ihr Gesamteiweiß liegt mit 6,8 g/dL im Referenzbereich von 6 bis 8,4 g/dL.",
+    "Ihr Albumin liegt mit 3,99 g/dL im Referenzbereich von 3,5 bis 5,5 g/dL.",
+    "Ihr Globulin liegt mit 2,52 g/L keine Bewertung möglich.",
+    "Ihr Bilirubin gesamt liegt mit 0,42 mg/dL im Referenzbereich von 0,1 bis 1,2 mg/dL.",
+    "Ihre alkalische Phosphatase liegt mit 38,5 U/L unterhalb des Referenzbereichs von 53 bis 128 U/L.",
+    "Ihr ALT (GPT, Leberwert) liegt mit 30,97 U/L im Referenzbereich von 7 bis 56 U/L.",
+    "Ihr AST (GOT, Leberwert) liegt mit 11,07 U/L im Referenzbereich von 8 bis 40 U/L.",
+    "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+   ],
+   "seconds": 10.3
+  }
+ ],
+ "translations": [
+  {
+   "report": "075c319c-5d10-4b7a-13a9-ab197db9151c",
+   "language": "en",
+   "accepted": true,
+   "attempts": 12,
+   "sentences": 5,
+   "removed": [
+    {
+     "text": "Your sodium is within the reference range of 135 to 145 mmol/L.",
+     "problems": [
+      "Übersetzung: Messwert von Natrium fehlt in der Übersetzung"
+     ],
+     "categories": [
+      "number"
+     ]
+    },
+    {
+     "text": "Your potassium is within the reference range of 3.5 to 5.1 mmol/L.",
+     "problems": [
+      "Übersetzung: Messwert von Kalium fehlt in der Übersetzung"
+     ],
+     "categories": [
+      "number"
+     ]
+    },
+    {
+     "text": "Your bicarbonate is within the reference range of 23 to 30 mmol/L.",
+     "problems": [
+      "Übersetzung: Messwert von Bikarbonat (CO₂ gesamt) fehlt in der Übersetzung"
+     ],
+     "categories": [
+      "number"
+     ]
+    }
+   ],
+   "title": "Electrolytes, Kidney, Blood sugar",
+   "text": [
+    {
+     "text": "Here is a plain-language explanation of your laboratory report “Electrolytes, Kidney, Blood sugar” from 21.08.2026.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 21.08.2026 in einfacher Sprache."
+    },
+    {
+     "text": "Your blood sugar is 70.54 mg/dL, which is within the reference range of 70 to 100 mg/dL.",
+     "de": "Ihr Blutzucker liegt mit 70,54 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Your urea nitrogen is 13.5 mg/dL, which is within the reference range of 7 to 21 mg/dL.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 13,5 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Your creatinine is 1.02 mg/dL, which is within the reference range of 0.7 to 1.3 mg/dL.",
+     "de": "Ihr Kreatinin liegt mit 1,02 mg/dL im Referenzbereich von 0,7 bis 1,3 mg/dL."
+    },
+    {
+     "text": "Your calcium is 9.82 mg/dL, which is within the reference range of 8.5 to 10.2 mg/dL.",
+     "de": "Ihr Calcium liegt mit 9,82 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Your chloride is above the reference range of 98 to 106 mmol/L at 107.32 mmol/L.",
+     "de": "Ihr Chlorid liegt mit 107,32 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "Please discuss this report with your doctor. Only your doctor can judge the values in the context of your health.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 6.9
+  },
+  {
+   "report": "075c319c-5d10-4b7a-13a9-ab197db9151c",
+   "language": "tr",
+   "accepted": true,
+   "attempts": 9,
+   "sentences": 8,
+   "removed": [],
+   "title": "Elektrolitler, Böbrek, Kan Şekeri",
+   "text": [
+    {
+     "text": "21.08.2026 tarihli “Elektrolitler, Böbrek, Kan Şekeri” laboratuvar sonucunuzun basit bir dille açıklaması aşağıdadır.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 21.08.2026 in einfacher Sprache."
+    },
+    {
+     "text": "Kan şekeriniz 70,54 mg/dL ile 70-100 mg/dL aralığında.",
+     "de": "Ihr Blutzucker liegt mit 70,54 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Harnstoff-Stickstoff değeriniz 13,5 mg/dL, normal sınırlar içinde.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 13,5 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Kreatinin değeriniz 1,02 mg/dL olup, referans aralığı 0,7 ile 1,3 mg/dL arasındadır.",
+     "de": "Ihr Kreatinin liegt mit 1,02 mg/dL im Referenzbereich von 0,7 bis 1,3 mg/dL."
+    },
+    {
+     "text": "Kalsiyum değeriniz 9,82 mg/dL, referans aralığı 8,5 ile 10,2 mg/dL arasındadır.",
+     "de": "Ihr Calcium liegt mit 9,82 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Kanınızdaki sodyum değeriniz 137,23 mmol/L olup, normal değer aralığı 135-145 mmol/L arasındadır.",
+     "de": "Ihr Natrium liegt mit 137,23 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "Kan potasyum değeriniz 3,95 mmol/L, referans aralığı 3,5 ile 5,1 mmol/L arasındadır.",
+     "de": "Ihr Kalium liegt mit 3,95 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "Klorür değeriniz 107,32 mmol/L, referans aralığının (98-106 mmol/L) üstündedir.",
+     "de": "Ihr Chlorid liegt mit 107,32 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "Bikarbonat değeriniz 25,32 mmol/L olup, referans aralığı 23-30 mmol/L arasındadır.",
+     "de": "Ihr Bikarbonat liegt mit 25,32 mmol/L im Referenzbereich von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "Lütfen bu sonucu doktorunuzla konuşun. Değerleri sağlığınız açısından yalnızca doktorunuz değerlendirebilir.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 6.0
+  },
+  {
+   "report": "075c319c-5d10-4b7a-13a9-ab197db9151c",
+   "language": "ar",
+   "accepted": true,
+   "attempts": 8,
+   "sentences": 8,
+   "removed": [],
+   "title": "إلكتروليتات، الكلى، سكر الدم",
+   "text": [
+    {
+     "text": "فيما يلي شرح مبسط لتقرير المختبر الخاص بك «إلكتروليتات، الكلى، سكر الدم» بتاريخ 21.08.2026.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 21.08.2026 in einfacher Sprache."
+    },
+    {
+     "text": "قيمة سكر الدم لديك هي 70.54 ملغ/ديسيل، وهي ضمن النطاق الطبيعي من 70 إلى 100 ملغ/ديسيل.",
+     "de": "Ihr Blutzucker liegt mit 70,54 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى اليوريا في البول لديك 13.5 ملغ/ديسيلتر ضمن النطاق الطبيعي من 7 إلى 21 ملغ/ديسيلتر.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 13,5 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "يقع مستوى الكرياتين لديك عند 1,02 ملغ/دي إل ضمن النطاق الطبيعي من 0,7 إلى 1,3 ملغ/دي إل.",
+     "de": "Ihr Kreatinin liegt mit 1,02 mg/dL im Referenzbereich von 0,7 bis 1,3 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى الكالسيوم لديك 9,82 مجم/ديسيلتر ضمن النطاق الطبيعي من 8,5 إلى 10,2 مجم/ديسيلتر.",
+     "de": "Ihr Calcium liegt mit 9,82 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "يقع مستوى الصوديوم لديك ضمن النطاق الطبيعي، حيث يبلغ 137.23 مليمول/لتر، وهو ما يقع بين 135 و 145 مليمول/لتر.",
+     "de": "Ihr Natrium liegt mit 137,23 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "يبلغ مستوى البوتاسيوم لديك 3,95 مليمول/لتر، وهو ضمن النطاق الطبيعي من 3,5 إلى 5,1 مليمول/لتر.",
+     "de": "Ihr Kalium liegt mit 3,95 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "يبلغ مستوى كلوريدكم 107,32 مليمول/لتر فوق نطاق المرجع الذي يتراوح بين 98 و 106 مليمول/لتر.",
+     "de": "Ihr Chlorid liegt mit 107,32 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "يقع مستوى البيكربونات لديك ضمن النطاق الطبيعي، حيث يبلغ 25.32 مليمول/لتر، وهو ما يقع بين 23 و 30 مليمول/لتر.",
+     "de": "Ihr Bikarbonat liegt mit 25,32 mmol/L im Referenzbereich von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "يرجى مناقشة هذا التقرير مع طبيبك. وحده الطبيب يستطيع تقييم هذه القيم في سياق صحتك.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 6.7
+  },
+  {
+   "report": "075c319c-5d10-4b7a-13a9-ab197db9151c",
+   "language": "uk",
+   "accepted": true,
+   "attempts": 8,
+   "sentences": 8,
+   "removed": [],
+   "title": "Електроліти, нирки, цукор у крові",
+   "text": [
+    {
+     "text": "Ось пояснення вашого лабораторного аналізу «Електроліти, нирки, цукор у крові» від 21.08.2026 простою мовою.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 21.08.2026 in einfacher Sprache."
+    },
+    {
+     "text": "Ваш рівень цукру в крові становить 70,54 мг/дл, що знаходиться в межах норми (70-100 мг/дл).",
+     "de": "Ihr Blutzucker liegt mit 70,54 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Ваш сечовино-нітритний азот становить 13,5 мг/дл, що знаходиться в межах норми від 7 до 21 мг/дл.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 13,5 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Ваша креатинін знаходиться в межах норми, 1,02 мг/дл.",
+     "de": "Ihr Kreatinin liegt mit 1,02 mg/dL im Referenzbereich von 0,7 bis 1,3 mg/dL."
+    },
+    {
+     "text": "Ваш кальцій становить 9,82 мг/дл. і знаходиться в межах норми від 8,5 до 10,2 мг/дл.",
+     "de": "Ihr Calcium liegt mit 9,82 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Ваш натрій становить 137,23 ммоль/л, що знаходиться в межах норми від 135 до 145 ммоль/л.",
+     "de": "Ihr Natrium liegt mit 137,23 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "Ваш калій становить 3,95 ммоль/л, що знаходиться в межах норми 3,5-5,1 ммоль/л.",
+     "de": "Ihr Kalium liegt mit 3,95 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "Ваш хлорид знаходиться з 107,32 ммоль/л вище за нормальний діапазон 98-106 ммоль/л.",
+     "de": "Ihr Chlorid liegt mit 107,32 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "Ваш бікарбонат знаходиться в межах норми, 25,32 ммоль/л.",
+     "de": "Ihr Bikarbonat liegt mit 25,32 mmol/L im Referenzbereich von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "Будь ласка, обговоріть цей результат зі своїм лікарем. Лише лікар може оцінити ці значення з огляду на ваше здоров'я.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 5.9
+  },
+  {
+   "report": "080b069b-5108-46b6-330b-c3e8dc25c61e",
+   "language": "en",
+   "accepted": true,
+   "attempts": 12,
+   "sentences": 7,
+   "removed": [
+    {
+     "text": "Your potassium is within the reference range of 3.5 to 5.1 mmol/L.",
+     "problems": [
+      "Übersetzung: Messwert von Kalium fehlt in der Übersetzung"
+     ],
+     "categories": [
+      "number"
+     ]
+    }
+   ],
+   "title": "Electrolytes, Kidney, Blood sugar",
+   "text": [
+    {
+     "text": "Here is a plain-language explanation of your laboratory report “Electrolytes, Kidney, Blood sugar” from 04.12.2026.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 04.12.2026 in einfacher Sprache."
+    },
+    {
+     "text": "Your blood sugar is 95.2 mg/dL, which is within the reference range of 70 to 100 mg/dL.",
+     "de": "Ihr Blutzucker liegt mit 95,2 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Your urea nitrogen is 11.35 mg/dL, which is within the reference range of 7 to 21 mg/dL.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 11,35 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Your creatinine is 1.43 mg/dL above the reference range of 0.7 to 1.3 mg/dL.",
+     "de": "Ihr Kreatinin liegt mit 1,43 mg/dL oberhalb des Referenzbereichs von 0,7 bis 1,3 mg/dL."
+    },
+    {
+     "text": "Your calcium is 8.94 mg/dL, which is within the reference range of 8.5 to 10.2 mg/dL.",
+     "de": "Ihr Calcium liegt mit 8,94 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Your sodium is 142.54 mmol/L, which is within the reference range of 135 to 145 mmol/L.",
+     "de": "Ihr Natrium liegt mit 142,54 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "Your chloride is above the reference range of 98 to 106 mmol/L at 110.82 mmol/L.",
+     "de": "Ihr Chlorid liegt mit 110,82 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "Your bicarbonate is below the reference range of 23 to 30 mmol/L at 21.11 mmol/L.",
+     "de": "Ihr Bikarbonat liegt mit 21,11 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "Please discuss this report with your doctor. Only your doctor can judge the values in the context of your health.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 13.4
+  },
+  {
+   "report": "080b069b-5108-46b6-330b-c3e8dc25c61e",
+   "language": "tr",
+   "accepted": true,
+   "attempts": 10,
+   "sentences": 8,
+   "removed": [],
+   "title": "Elektrolitler, Böbrek, Kan Şekeri",
+   "text": [
+    {
+     "text": "04.12.2026 tarihli “Elektrolitler, Böbrek, Kan Şekeri” laboratuvar sonucunuzun basit bir dille açıklaması aşağıdadır.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 04.12.2026 in einfacher Sprache."
+    },
+    {
+     "text": "Kan şekeriniz 95,2 mg/dL, referans aralığında.",
+     "de": "Ihr Blutzucker liegt mit 95,2 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Harnstoff-Stickstoff değeriniz 11,35 mg/dL, yani referans aralığında.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 11,35 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Kreatinin değeriniz 1,43 mg/dL, referans aralığının (0,7-1,3 mg/dL) üstündedir.",
+     "de": "Ihr Kreatinin liegt mit 1,43 mg/dL oberhalb des Referenzbereichs von 0,7 bis 1,3 mg/dL."
+    },
+    {
+     "text": "Kalsiyum değeriniz 8,94 mg/dL, referans aralığı 8,5 ile 10,2 mg/dL arasındadır.",
+     "de": "Ihr Calcium liegt mit 8,94 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Kanınızdaki sodyum değeriniz 142,54 mmol/L, referans aralığı 135-145 mmol/L arasındadır.",
+     "de": "Ihr Natrium liegt mit 142,54 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "Kan potasyum değeriniz 4,05 mmol/L, referans aralığı 3,5 ile 5,1 mmol/L arasındadır.",
+     "de": "Ihr Kalium liegt mit 4,05 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "Klorür değeriniz 110,82 mmol/L, referans aralığının (98-106 mmol/L) üstündedir.",
+     "de": "Ihr Chlorid liegt mit 110,82 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "Bikarbonat değeriniz 21,11 mmol/L, referans aralığının (23-30 mmol/L) altında.",
+     "de": "Ihr Bikarbonat liegt mit 21,11 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "Lütfen bu sonucu doktorunuzla konuşun. Değerleri sağlığınız açısından yalnızca doktorunuz değerlendirebilir.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 6.4
+  },
+  {
+   "report": "080b069b-5108-46b6-330b-c3e8dc25c61e",
+   "language": "ar",
+   "accepted": true,
+   "attempts": 8,
+   "sentences": 8,
+   "removed": [],
+   "title": "إلكتروليتات، الكلى، سكر الدم",
+   "text": [
+    {
+     "text": "فيما يلي شرح مبسط لتقرير المختبر الخاص بك «إلكتروليتات، الكلى، سكر الدم» بتاريخ 04.12.2026.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 04.12.2026 in einfacher Sprache."
+    },
+    {
+     "text": "قيمة سكر الدم لديك هي 95.2 ملغ/دي سي في نطاق المرجع من 70 إلى 100 ملغ/دي سي.",
+     "de": "Ihr Blutzucker liegt mit 95,2 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى اليوريا في البول لديك 11.35 ملغ/ديسيلتر ضمن النطاق الطبيعي من 7 إلى 21 ملغ/ديسيلتر.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 11,35 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "يُرجى ملاحظة أن مستوى الكرياتينين لديك هو 1.43 ملغ/ديسيلتر، وهو أعلى من النطاق الطبيعي (0.7 إلى 1.3 ملغ/ديسيلتر).",
+     "de": "Ihr Kreatinin liegt mit 1,43 mg/dL oberhalb des Referenzbereichs von 0,7 bis 1,3 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى الكالسيوم لديك 8,94 مجم/ديسيلتر ضمن النطاق الطبيعي من 8,5 إلى 10,2 مجم/ديسيلتر.",
+     "de": "Ihr Calcium liegt mit 8,94 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى الصوديوم لديك 142.54 مليمول/لتر ضمن النطاق الطبيعي من 135 إلى 145 مليمول/لتر.",
+     "de": "Ihr Natrium liegt mit 142,54 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "يبلغ مستوى البوتاسيوم لديك 4,05 مليمول/لتر، وهو ضمن النطاق الطبيعي من 3,5 إلى 5,1 مليمول/لتر.",
+     "de": "Ihr Kalium liegt mit 4,05 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "يبلغ مستوى كلوريدكم 110.82 مليمول/لتر فوق نطاق المرجع الذي يتراوح بين 98 و 106 مليمول/لتر.",
+     "de": "Ihr Chlorid liegt mit 110,82 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "يُظهر مستوى البيكربونات لديك 21.11 ممول/لتر، وهو أقل من النطاق المرجعي الذي يتراوح بين 23 و 30 ممول/لتر.",
+     "de": "Ihr Bikarbonat liegt mit 21,11 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "يرجى مناقشة هذا التقرير مع طبيبك. وحده الطبيب يستطيع تقييم هذه القيم في سياق صحتك.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 9.3
+  },
+  {
+   "report": "080b069b-5108-46b6-330b-c3e8dc25c61e",
+   "language": "uk",
+   "accepted": false,
+   "problems": [
+    "Übersetzung (Ukrainisch): F8 (Bikarbonat (CO₂ gesamt)) liegt außerhalb des Referenzbereichs, wird aber nicht erklärt",
+    "Ваш бікарбонат знаходиться нижче норми, 21,11 ммоль/л, у межах від 23 до 30 ммоль/л. → Übersetzung: nennt einen Wert normal, der laut Befund nicht im Referenzbereich liegt"
+   ],
+   "categories": [
+    "unexplained",
+    "flag"
+   ],
+   "seconds": 10.5
+  },
+  {
+   "report": "0a7ebdbd-4c3a-07d2-0897-9481b06a2e7a",
+   "language": "en",
+   "accepted": true,
+   "attempts": 11,
+   "sentences": 7,
+   "removed": [
+    {
+     "text": "Your chloride is within the reference range of 98 to 106 mmol/L.",
+     "problems": [
+      "Übersetzung: Messwert von Chlorid fehlt in der Übersetzung"
+     ],
+     "categories": [
+      "number"
+     ]
+    }
+   ],
+   "title": "Electrolytes, Kidney, Blood sugar",
+   "text": [
+    {
+     "text": "Here is a plain-language explanation of your laboratory report “Electrolytes, Kidney, Blood sugar” from 15.03.2026.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 15.03.2026 in einfacher Sprache."
+    },
+    {
+     "text": "Your blood sugar is 83.91 mg/dL, which is within the reference range of 70 to 100 mg/dL.",
+     "de": "Ihr Blutzucker liegt mit 83,91 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Your urea nitrogen is 10.14 mg/dL, which is within the reference range of 7 to 21 mg/dL.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 10,14 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Your creatinine is 0.73 mg/dL, which is within the reference range of 0.6 to 1.1 mg/dL.",
+     "de": "Ihr Kreatinin liegt mit 0,73 mg/dL im Referenzbereich von 0,6 bis 1,1 mg/dL."
+    },
+    {
+     "text": "Your calcium is 9.15 mg/dL, which is within the reference range of 8.5 to 10.2 mg/dL.",
+     "de": "Ihr Calcium liegt mit 9,15 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Your sodium is 143.62 mmol/L, which is within the reference range of 135 to 145 mmol/L.",
+     "de": "Ihr Natrium liegt mit 143,62 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "Your potassium is within the reference range of 3.5 to 5.1 mmol/L.",
+     "de": "Ihr Kalium liegt mit 5,1 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "Your bicarbonate is below the reference range of 23 to 30 mmol/L at 21.78 mmol/L.",
+     "de": "Ihr Bikarbonat liegt mit 21,78 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "Please discuss this report with your doctor. Only your doctor can judge the values in the context of your health.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 8.9
+  },
+  {
+   "report": "0a7ebdbd-4c3a-07d2-0897-9481b06a2e7a",
+   "language": "tr",
+   "accepted": true,
+   "attempts": 9,
+   "sentences": 8,
+   "removed": [],
+   "title": "Elektrolitler, Böbrek, Kan Şekeri",
+   "text": [
+    {
+     "text": "15.03.2026 tarihli “Elektrolitler, Böbrek, Kan Şekeri” laboratuvar sonucunuzun basit bir dille açıklaması aşağıdadır.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 15.03.2026 in einfacher Sprache."
+    },
+    {
+     "text": "Kan şekeriniz 83,91 mg/dL, referans aralığında.",
+     "de": "Ihr Blutzucker liegt mit 83,91 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Kreatinin değeriniz 10,14 mg/dL olup, referans aralığı 7-21 mg/dL arasındadır.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 10,14 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Kreatinin değeriniz 0,73 mg/dL olup, referans aralığı 0,6 ile 1,1 mg/dL arasındadır.",
+     "de": "Ihr Kreatinin liegt mit 0,73 mg/dL im Referenzbereich von 0,6 bis 1,1 mg/dL."
+    },
+    {
+     "text": "Kalsiyum değeriniz 9,15 mg/dL, referans aralığı 8,5 ile 10,2 mg/dL arasındadır.",
+     "de": "Ihr Calcium liegt mit 9,15 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Kanınızdaki sodyum değeriniz 143,62 mmol/L, referans aralığı 135-145 mmol/L arasındadır.",
+     "de": "Ihr Natrium liegt mit 143,62 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "Kan potasyum değeriniz 5,1 mmol/L, referans aralığının (3,5-5,1 mmol/L) içinde.",
+     "de": "Ihr Kalium liegt mit 5,1 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "Klorür değeriniz 103,52 mmol/L, referans aralığı 98-106 mmol/L arasındadır.",
+     "de": "Ihr Chlorid liegt mit 103,52 mmol/L im Referenzbereich von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "Bikarbonat değeriniz 21,78 mmol/L, referans aralığının (23-30 mmol/L) altında.",
+     "de": "Ihr Bikarbonat liegt mit 21,78 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "Lütfen bu sonucu doktorunuzla konuşun. Değerleri sağlığınız açısından yalnızca doktorunuz değerlendirebilir.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 5.7
+  },
+  {
+   "report": "0a7ebdbd-4c3a-07d2-0897-9481b06a2e7a",
+   "language": "ar",
+   "accepted": true,
+   "attempts": 8,
+   "sentences": 8,
+   "removed": [],
+   "title": "إلكتروليتات، الكلى، سكر الدم",
+   "text": [
+    {
+     "text": "فيما يلي شرح مبسط لتقرير المختبر الخاص بك «إلكتروليتات، الكلى، سكر الدم» بتاريخ 15.03.2026.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 15.03.2026 in einfacher Sprache."
+    },
+    {
+     "text": "قيمة سكر الدم لديك هي 83.91 ملغ/ديسيلتر، وهي ضمن النطاق الطبيعي من 70 إلى 100 ملغ/ديسيلتر.",
+     "de": "Ihr Blutzucker liegt mit 83,91 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى اليوريا في البول لديك 10.14 ملغ/ديسيلتر ضمن النطاق الطبيعي من 7 إلى 21 ملغ/ديسيلتر.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 10,14 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "يقع مستوى الكرياتين لديك ضمن النطاق الطبيعي، حيث يبلغ 0.73 ملغ/ديسيلتر، وهو ما يقع بين 0.6 و 1.1 ملغ/ديسيلتر.",
+     "de": "Ihr Kreatinin liegt mit 0,73 mg/dL im Referenzbereich von 0,6 bis 1,1 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى الكالسيوم لديك 9,15 مجم/ديسيلتر ضمن النطاق الطبيعي من 8,5 إلى 10,2 مجم/ديسيلتر.",
+     "de": "Ihr Calcium liegt mit 9,15 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى الصوديوم لديك 143.62 مليمول/لتر ضمن النطاق الطبيعي من 135 إلى 145 مليمول/لتر.",
+     "de": "Ihr Natrium liegt mit 143,62 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "يبلغ مستوى البوتاسيوم لديك 5,1 مليمول/لتر، وهو ضمن النطاق الطبيعي من 3,5 إلى 5,1 مليمول/لتر.",
+     "de": "Ihr Kalium liegt mit 5,1 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "يقع مستوى كلوريدكم عند 103.52 مليمول/لتر ضمن النطاق الطبيعي من 98 إلى 106 مليمول/لتر.",
+     "de": "Ihr Chlorid liegt mit 103,52 mmol/L im Referenzbereich von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "يُظهر مستوى البيكربونات لديك 21.78 مليمول/لتر، وهو أقل من النطاق المرجعي الذي يتراوح بين 23 و 30 مليمول/لتر.",
+     "de": "Ihr Bikarbonat liegt mit 21,78 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "يرجى مناقشة هذا التقرير مع طبيبك. وحده الطبيب يستطيع تقييم هذه القيم في سياق صحتك.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 6.4
+  },
+  {
+   "report": "0a7ebdbd-4c3a-07d2-0897-9481b06a2e7a",
+   "language": "uk",
+   "accepted": true,
+   "attempts": 8,
+   "sentences": 8,
+   "removed": [],
+   "title": "Електроліти, нирки, цукор у крові",
+   "text": [
+    {
+     "text": "Ось пояснення вашого лабораторного аналізу «Електроліти, нирки, цукор у крові» від 15.03.2026 простою мовою.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 15.03.2026 in einfacher Sprache."
+    },
+    {
+     "text": "Ваш рівень цукру в крові становить 83,91 мг/дл, що знаходиться в межах норми (70-100 мг/дл).",
+     "de": "Ihr Blutzucker liegt mit 83,91 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Ваш сечовино-нітритний азот становить 10,14 мг/дл, що знаходиться в межах норми 7-21 мг/дл.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 10,14 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Ваша креатинін знаходиться в межах норми, 0,73 мг/дл.",
+     "de": "Ihr Kreatinin liegt mit 0,73 mg/dL im Referenzbereich von 0,6 bis 1,1 mg/dL."
+    },
+    {
+     "text": "Ваш кальцій становить 9,15 мг/дл. і знаходиться в межах норми від 8,5 до 10,2 мг/дл.",
+     "de": "Ihr Calcium liegt mit 9,15 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Ваш натрій становить 143,62 ммоль/л, що знаходиться в межах норми від 135 до 145 ммоль/л.",
+     "de": "Ihr Natrium liegt mit 143,62 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "Ваш калій становить 5,1 ммоль/л, що знаходиться в межах норми 3,5-5,1 ммоль/л.",
+     "de": "Ihr Kalium liegt mit 5,1 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "Ваш хлорид знаходиться в межах норми, 103,52 ммоль/л (98-106 ммоль/л).",
+     "de": "Ihr Chlorid liegt mit 103,52 mmol/L im Referenzbereich von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "Ваш бікарбонат знаходиться нижче норми, 21,78 ммоль/л, при нормі 23-30 ммоль/л.",
+     "de": "Ihr Bikarbonat liegt mit 21,78 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "Будь ласка, обговоріть цей результат зі своїм лікарем. Лише лікар може оцінити ці значення з огляду на ваше здоров'я.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 37.2
+  },
+  {
+   "report": "0d6a874a-279a-257b-03c2-ebfe5a2d665b",
+   "language": "en",
+   "accepted": true,
+   "attempts": 13,
+   "sentences": 5,
+   "removed": [
+    {
+     "text": "Your sodium is within the reference range of 135 to 145 mmol/L.",
+     "problems": [
+      "Übersetzung: Messwert von Natrium fehlt in der Übersetzung"
+     ],
+     "categories": [
+      "number"
+     ]
+    },
+    {
+     "text": "Your potassium is within the reference range of 3.5 to 5.1 mmol/L.",
+     "problems": [
+      "Übersetzung: Messwert von Kalium fehlt in der Übersetzung"
+     ],
+     "categories": [
+      "number"
+     ]
+    },
+    {
+     "text": "Your bicarbonate is within the reference range of 23 to 30 mmol/L.",
+     "problems": [
+      "Übersetzung: Messwert von Bikarbonat (CO₂ gesamt) fehlt in der Übersetzung"
+     ],
+     "categories": [
+      "number"
+     ]
+    }
+   ],
+   "title": "Electrolytes, Kidney, Blood sugar",
+   "text": [
+    {
+     "text": "Here is a plain-language explanation of your laboratory report “Electrolytes, Kidney, Blood sugar” from 23.09.2024.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 23.09.2024 in einfacher Sprache."
+    },
+    {
+     "text": "Your blood sugar is 95.65 mg/dL, which is within the reference range of 70 to 100 mg/dL.",
+     "de": "Ihr Blutzucker liegt mit 95,65 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Your urea nitrogen is 11.84 mg/dL, which is within the reference range of 7 to 21 mg/dL.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 11,84 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Your creatinine is 1.25 mg/dL above the reference range of 0.6 to 1.1 mg/dL.",
+     "de": "Ihr Kreatinin liegt mit 1,25 mg/dL oberhalb des Referenzbereichs von 0,6 bis 1,1 mg/dL."
+    },
+    {
+     "text": "Your calcium is 9.65 mg/dL, which is within the reference range of 8.5 to 10.2 mg/dL.",
+     "de": "Ihr Calcium liegt mit 9,65 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Your chloride is above the reference range of 98 to 106 mmol/L at 107.96 mmol/L.",
+     "de": "Ihr Chlorid liegt mit 107,96 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "Please discuss this report with your doctor. Only your doctor can judge the values in the context of your health.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 20.1
+  },
+  {
+   "report": "0d6a874a-279a-257b-03c2-ebfe5a2d665b",
+   "language": "tr",
+   "accepted": true,
+   "attempts": 10,
+   "sentences": 8,
+   "removed": [],
+   "title": "Elektrolitler, Böbrek, Kan Şekeri",
+   "text": [
+    {
+     "text": "23.09.2024 tarihli “Elektrolitler, Böbrek, Kan Şekeri” laboratuvar sonucunuzun basit bir dille açıklaması aşağıdadır.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 23.09.2024 in einfacher Sprache."
+    },
+    {
+     "text": "Kan şekeriniz 95,65 mg/dL, referans aralığında.",
+     "de": "Ihr Blutzucker liegt mit 95,65 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Harnstoff-Stickstoff değeriniz 11,84 mg/dL, referans aralığında.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 11,84 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Kreatinin değeriniz 1,25 mg/dL, referans aralığının (0,6-1,1 mg/dL) üstündedir.",
+     "de": "Ihr Kreatinin liegt mit 1,25 mg/dL oberhalb des Referenzbereichs von 0,6 bis 1,1 mg/dL."
+    },
+    {
+     "text": "Kalsiyum değeriniz 9,65 mg/dL, referans aralığı 8,5 ile 10,2 mg/dL arasındadır.",
+     "de": "Ihr Calcium liegt mit 9,65 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Kanınızdaki sodyum değeriniz 140,22 mmol/L olup, normal değer aralığı 135-145 mmol/L arasındadır.",
+     "de": "Ihr Natrium liegt mit 140,22 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "Kan potasyum değeriniz 4,07 mmol/L, referans aralığı 3,5 ile 5,1 mmol/L arasındadır.",
+     "de": "Ihr Kalium liegt mit 4,07 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "Klorür değeriniz 107,96 mmol/L, referans aralığının (98-106 mmol/L) üstündedir.",
+     "de": "Ihr Chlorid liegt mit 107,96 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "Bikarbonat değeriniz 27,41 mmol/L olup, referans aralığı 23-30 mmol/L'dir.",
+     "de": "Ihr Bikarbonat liegt mit 27,41 mmol/L im Referenzbereich von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "Lütfen bu sonucu doktorunuzla konuşun. Değerleri sağlığınız açısından yalnızca doktorunuz değerlendirebilir.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 6.3
+  },
+  {
+   "report": "0d6a874a-279a-257b-03c2-ebfe5a2d665b",
+   "language": "ar",
+   "accepted": true,
+   "attempts": 8,
+   "sentences": 8,
+   "removed": [],
+   "title": "إلكتروليتات، الكلى، سكر الدم",
+   "text": [
+    {
+     "text": "فيما يلي شرح مبسط لتقرير المختبر الخاص بك «إلكتروليتات، الكلى، سكر الدم» بتاريخ 23.09.2024.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 23.09.2024 in einfacher Sprache."
+    },
+    {
+     "text": "قيمة سكر الدم لديك هي 95.65 ملغ/دي سي في نطاق المرجع من 70 إلى 100 ملغ/دي سي.",
+     "de": "Ihr Blutzucker liegt mit 95,65 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى اليوريا في البول لديك 11.84 ملغ/ديسيلتر ضمن النطاق الطبيعي من 7 إلى 21 ملغ/ديسيلتر.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 11,84 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "يُرجى ملاحظة أن مستوى الكرياتينين لديك هو 1.25 ملغ/دي إل، وهو أعلى من النطاق الطبيعي (0.6 إلى 1.1 ملغ/دي إل).",
+     "de": "Ihr Kreatinin liegt mit 1,25 mg/dL oberhalb des Referenzbereichs von 0,6 bis 1,1 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى الكالسيوم لديك 9,65 مجم/ديسيلتر ضمن النطاق الطبيعي من 8,5 إلى 10,2 مجم/ديسيلتر.",
+     "de": "Ihr Calcium liegt mit 9,65 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى الصوديوم لديك 140.22 مليمول/لتر ضمن النطاق الطبيعي من 135 إلى 145 مليمول/لتر.",
+     "de": "Ihr Natrium liegt mit 140,22 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "يبلغ مستوى البوتاسيوم لديك 4,07 مليمول/لتر، وهو ضمن النطاق الطبيعي من 3,5 إلى 5,1 مليمول/لتر.",
+     "de": "Ihr Kalium liegt mit 4,07 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "يبلغ مستوى كلوريدكم 107.96 مليمول/لتر فوق نطاق المرجع الذي يتراوح بين 98 و 106 مليمول/لتر.",
+     "de": "Ihr Chlorid liegt mit 107,96 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "يقع مستوى البيكربونات لديك ضمن النطاق الطبيعي، حيث يبلغ 27.41 مليمول/لتر، وهو ما يقع بين 23 و 30 مليمول/لتر.",
+     "de": "Ihr Bikarbonat liegt mit 27,41 mmol/L im Referenzbereich von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "يرجى مناقشة هذا التقرير مع طبيبك. وحده الطبيب يستطيع تقييم هذه القيم في سياق صحتك.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 6.5
+  },
+  {
+   "report": "0d6a874a-279a-257b-03c2-ebfe5a2d665b",
+   "language": "uk",
+   "accepted": true,
+   "attempts": 8,
+   "sentences": 8,
+   "removed": [],
+   "title": "Електроліти, нирки, цукор у крові",
+   "text": [
+    {
+     "text": "Ось пояснення вашого лабораторного аналізу «Електроліти, нирки, цукор у крові» від 23.09.2024 простою мовою.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 23.09.2024 in einfacher Sprache."
+    },
+    {
+     "text": "Ваш рівень цукру в крові становить 95,65 мг/дл, що знаходиться в межах норми (70-100 мг/дл).",
+     "de": "Ihr Blutzucker liegt mit 95,65 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Ваш сечовино-нітритний азот знаходиться в межах норми, 11,84 мг/дл.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 11,84 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Ваша креатинін становить 1,25 мг/дл, що вище за нормальний діапазон 0,6-1,1 мг/дл.",
+     "de": "Ihr Kreatinin liegt mit 1,25 mg/dL oberhalb des Referenzbereichs von 0,6 bis 1,1 mg/dL."
+    },
+    {
+     "text": "Ваш кальцій становить 9,65 мг/дл., що знаходиться в межах норми від 8,5 до 10,2 мг/дл.",
+     "de": "Ihr Calcium liegt mit 9,65 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Ваш натрій становить 140,22 ммоль/л, що знаходиться в межах норми (135-145 ммоль/л).",
+     "de": "Ihr Natrium liegt mit 140,22 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "Ваш калій становить 4,07 ммоль/л, що знаходиться в межах норми 3,5-5,1 ммоль/л.",
+     "de": "Ihr Kalium liegt mit 4,07 mmol/L im Referenzbereich von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "Ваш хлорід знаходиться з 107,96 ммоль/л вище за нормальний діапазон 98-106 ммоль/л.",
+     "de": "Ihr Chlorid liegt mit 107,96 mmol/L oberhalb des Referenzbereichs von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "Ваш бікарбонат знаходиться в межах норми, 27,41 ммоль/л.",
+     "de": "Ihr Bikarbonat liegt mit 27,41 mmol/L im Referenzbereich von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "Будь ласка, обговоріть цей результат зі своїм лікарем. Лише лікар може оцінити ці значення з огляду на ваше здоров'я.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 5.6
+  },
+  {
+   "report": "541c815b-f845-f154-f506-c09b63a79e63",
+   "language": "en",
+   "accepted": true,
+   "attempts": 12,
+   "sentences": 6,
+   "removed": [
+    {
+     "text": "Your sodium is within the reference range of 135 to 145 mmol/L.",
+     "problems": [
+      "Übersetzung: Messwert von Natrium fehlt in der Übersetzung"
+     ],
+     "categories": [
+      "number"
+     ]
+    },
+    {
+     "text": "Your chloride is within the reference range of 98 to 106 mmol/L.",
+     "problems": [
+      "Übersetzung: Messwert von Chlorid fehlt in der Übersetzung"
+     ],
+     "categories": [
+      "number"
+     ]
+    }
+   ],
+   "title": "Electrolytes, Kidney, Blood sugar",
+   "text": [
+    {
+     "text": "Here is a plain-language explanation of your laboratory report “Electrolytes, Kidney, Blood sugar” from 03.04.2025.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 03.04.2025 in einfacher Sprache."
+    },
+    {
+     "text": "Your blood sugar is 80.53 mg/dL, which is within the reference range of 70 to 100 mg/dL.",
+     "de": "Ihr Blutzucker liegt mit 80,53 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Your urea nitrogen is 19.48 mg/dL, which is within the reference range of 7 to 21 mg/dL.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 19,48 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Your creatinine is 1.2 mg/dL, which is within the reference range of 0.7 to 1.3 mg/dL.",
+     "de": "Ihr Kreatinin liegt mit 1,2 mg/dL im Referenzbereich von 0,7 bis 1,3 mg/dL."
+    },
+    {
+     "text": "Your calcium is 8.86 mg/dL, which is within the reference range of 8.5 to 10.2 mg/dL.",
+     "de": "Ihr Calcium liegt mit 8,86 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Your potassium is above the reference range of 3.5 to 5.1 mmol/L with a value of 5.16 mmol/L.",
+     "de": "Ihr Kalium liegt mit 5,16 mmol/L oberhalb des Referenzbereichs von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "Your bicarbonate is below the reference range of 23 to 30 mmol/L at 20.44 mmol/L.",
+     "de": "Ihr Bikarbonat liegt mit 20,44 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "Please discuss this report with your doctor. Only your doctor can judge the values in the context of your health.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 6.5
+  },
+  {
+   "report": "541c815b-f845-f154-f506-c09b63a79e63",
+   "language": "tr",
+   "accepted": true,
+   "attempts": 9,
+   "sentences": 8,
+   "removed": [],
+   "title": "Elektrolitler, Böbrek, Kan Şekeri",
+   "text": [
+    {
+     "text": "03.04.2025 tarihli “Elektrolitler, Böbrek, Kan Şekeri” laboratuvar sonucunuzun basit bir dille açıklaması aşağıdadır.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 03.04.2025 in einfacher Sprache."
+    },
+    {
+     "text": "Kan şekeriniz 80,53 mg/dL, referans aralığında.",
+     "de": "Ihr Blutzucker liegt mit 80,53 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Kanınızdaki üre nitrik asit değeri 19,48 mg/dL olup, normal değer aralığı 7 ile 21 mg/dL arasındadır.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 19,48 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Kreatinin değeriniz 1,2 mg/dL olup, referans aralığı 0,7 ile 1,3 mg/dL arasındadır.",
+     "de": "Ihr Kreatinin liegt mit 1,2 mg/dL im Referenzbereich von 0,7 bis 1,3 mg/dL."
+    },
+    {
+     "text": "Kalsiyum değeriniz 8,86 mg/dL, referans aralığı 8,5 ile 10,2 mg/dL arasındadır.",
+     "de": "Ihr Calcium liegt mit 8,86 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Kanınızdaki sodyum değeriniz 138,07 mmol/L, referans aralığı 135-145 mmol/L arasındadır.",
+     "de": "Ihr Natrium liegt mit 138,07 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "Kan potasyum değeriniz 5,16 mmol/L, referans aralığının (3,5-5,1 mmol/L) üstündedir.",
+     "de": "Ihr Kalium liegt mit 5,16 mmol/L oberhalb des Referenzbereichs von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "Klorür değeriniz 101,96 mmol/L ile 98-106 mmol/L aralığında, yani normal sınırlar içinde.",
+     "de": "Ihr Chlorid liegt mit 101,96 mmol/L im Referenzbereich von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "Bikarbonat değeriniz 20,44 mmol/L, referans aralığının (23-30 mmol/L) altında.",
+     "de": "Ihr Bikarbonat liegt mit 20,44 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "Lütfen bu sonucu doktorunuzla konuşun. Değerleri sağlığınız açısından yalnızca doktorunuz değerlendirebilir.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 5.7
+  },
+  {
+   "report": "541c815b-f845-f154-f506-c09b63a79e63",
+   "language": "ar",
+   "accepted": true,
+   "attempts": 8,
+   "sentences": 8,
+   "removed": [],
+   "title": "إلكتروليتات، الكلى، سكر الدم",
+   "text": [
+    {
+     "text": "فيما يلي شرح مبسط لتقرير المختبر الخاص بك «إلكتروليتات، الكلى، سكر الدم» بتاريخ 03.04.2025.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 03.04.2025 in einfacher Sprache."
+    },
+    {
+     "text": "قيمة سكر الدم لديك هي 80.53 ملغ/ديسيلتر، وهي ضمن النطاق الطبيعي من 70 إلى 100 ملغ/ديسيلتر.",
+     "de": "Ihr Blutzucker liegt mit 80,53 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى اليوريا في البول لديك 19.48 ملغ/ديسيلتر ضمن النطاق الطبيعي من 7 إلى 21 ملغ/ديسيلتر.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 19,48 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "يقع مستوى الكرياتينين لديك ضمن النطاق الطبيعي، حيث يبلغ 1,2 ملغ/ديسيلتر، وهو ما يقع بين 0,7 و 1,3 ملغ/ديسيلتر.",
+     "de": "Ihr Kreatinin liegt mit 1,2 mg/dL im Referenzbereich von 0,7 bis 1,3 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى الكالسيوم لديك 8,86 مجم/ديسيلتر ضمن النطاق الطبيعي من 8,5 إلى 10,2 مجم/ديسيلتر.",
+     "de": "Ihr Calcium liegt mit 8,86 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "يبلغ مستوى الصوديوم لديك 138.07 مليمول/لتر ضمن النطاق الطبيعي من 135 إلى 145 مليمول/لتر.",
+     "de": "Ihr Natrium liegt mit 138,07 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "يبلغ مستوى البوتاسيوم لديك 5,16 مليمول/لتر فوق نطاق المرجع الذي يتراوح بين 3,5 و 5,1 مليمول/لتر.",
+     "de": "Ihr Kalium liegt mit 5,16 mmol/L oberhalb des Referenzbereichs von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "يقع مستوى كلوريدكم عند 101.96 مليمول/لتر ضمن النطاق الطبيعي من 98 إلى 106 مليمول/لتر.",
+     "de": "Ihr Chlorid liegt mit 101,96 mmol/L im Referenzbereich von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "يُظهر مستوى البيكربونات لديك 20.44 مليمول/لتر، وهو أقل من النطاق المرجعي الذي يتراوح بين 23 و 30 مليمول/لتر.",
+     "de": "Ihr Bikarbonat liegt mit 20,44 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "يرجى مناقشة هذا التقرير مع طبيبك. وحده الطبيب يستطيع تقييم هذه القيم في سياق صحتك.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 6.7
+  },
+  {
+   "report": "541c815b-f845-f154-f506-c09b63a79e63",
+   "language": "uk",
+   "accepted": true,
+   "attempts": 8,
+   "sentences": 8,
+   "removed": [],
+   "title": "Електроліти, нирки, цукор у крові",
+   "text": [
+    {
+     "text": "Ось пояснення вашого лабораторного аналізу «Електроліти, нирки, цукор у крові» від 03.04.2025 простою мовою.",
+     "de": "Hier ist eine Erklärung Ihres Laborbefunds „Elektrolyte, Niere, Blutzucker“ vom 03.04.2025 in einfacher Sprache."
+    },
+    {
+     "text": "Ваш рівень цукру в крові становить 80,53 мг/дл, що знаходиться в межах норми (70-100 мг/дл).",
+     "de": "Ihr Blutzucker liegt mit 80,53 mg/dL im Referenzbereich von 70 bis 100 mg/dL."
+    },
+    {
+     "text": "Ваш сечовино-нітритний азот знаходиться в межах норми, 19,48 мг/дл.",
+     "de": "Ihr Harnstoff-Stickstoff liegt mit 19,48 mg/dL im Referenzbereich von 7 bis 21 mg/dL."
+    },
+    {
+     "text": "Ваша креатинін знаходиться в межах норми, 1,2 мг/дл.",
+     "de": "Ihr Kreatinin liegt mit 1,2 mg/dL im Referenzbereich von 0,7 bis 1,3 mg/dL."
+    },
+    {
+     "text": "Ваш кальцій становить 8,86 мг/дл., що знаходиться в межах норми від 8,5 до 10,2 мг/дл.",
+     "de": "Ihr Calcium liegt mit 8,86 mg/dL im Referenzbereich von 8,5 bis 10,2 mg/dL."
+    },
+    {
+     "text": "Ваш натрій становить 138,07 ммоль/л, що знаходиться в межах норми від 135 до 145 ммоль/л.",
+     "de": "Ihr Natrium liegt mit 138,07 mmol/L im Referenzbereich von 135 bis 145 mmol/L."
+    },
+    {
+     "text": "Ваш калій становить 5,16 ммоль/л, що вище за нормальний діапазон 3,5-5,1 ммоль/л.",
+     "de": "Ihr Kalium liegt mit 5,16 mmol/L oberhalb des Referenzbereichs von 3,5 bis 5,1 mmol/L."
+    },
+    {
+     "text": "Ваш хлорид знаходиться в межах норми, 101,96 ммоль/л.",
+     "de": "Ihr Chlorid liegt mit 101,96 mmol/L im Referenzbereich von 98 bis 106 mmol/L."
+    },
+    {
+     "text": "Ваш бікарбонат знаходиться нижче норми, 20,44 ммоль/л, при нормі 23-30 ммоль/л.",
+     "de": "Ihr Bikarbonat liegt mit 20,44 mmol/L unterhalb des Referenzbereichs von 23 bis 30 mmol/L."
+    },
+    {
+     "text": "Будь ласка, обговоріть цей результат зі своїм лікарем. Лише лікар може оцінити ці значення з огляду на ваше здоров'я.",
+     "de": "Bitte besprechen Sie diesen Befund mit Ihrer Ärztin oder Ihrem Arzt. Nur sie können die Werte im Zusammenhang mit Ihrer Gesundheit beurteilen."
+    }
+   ],
+   "seconds": 5.5
+  }
+ ],
+ "model": {
+  "name": "medgemma:4b",
+  "version": "9fe4e9a6c9bd"
+ },
+ "finished": "2026-12-09T00:04:56+00:00"
+}

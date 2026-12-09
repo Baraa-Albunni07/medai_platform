@@ -160,7 +160,7 @@ browser ──> viewer (OHIF + nginx, :3001) ──read-only DICOMweb──> Ort
   viewer link.
 - The classic DICOM network port is disabled; images arrive over HTTP.
 
-## AI module P1: report explainer (in progress)
+## AI module P1: report explainer
 
 [modules/p1-report-explainer](modules/p1-report-explainer) turns laboratory
 reports into plain language for patients, with **MedGemma 4B running locally**
@@ -181,7 +181,16 @@ German original. In the record's *Befunde* tab a doctor clicks *Für Patienten e
 every AI sentence shows the values it relies on, and hovering it highlights
 them in the results table. Only a released explanation can be printed for the
 patient, with a plain value table and a note that it was written with AI and
-checked by a named doctor. See the [roadmap](docs/ROADMAP.md) and the
+checked by a named doctor. The sidebar entry *Befund-Erklärer* opens an
+overview page: how it works, whether the model is ready, and the latest
+explanations with links to the records.
+**Evaluation** on 30 synthetic reports ([EVALUATION.md](modules/p1-report-explainer/EVALUATION.md)):
+all 30 German explanations passed the checks and explained all 48 values
+outside their range in the right direction; 19 of 20 translations passed.
+The checks do not catch a wrong word for a substance in a translation
+(for example Arabic "urea in urine"), so translations need a reader of the
+language. See the
+[roadmap](docs/ROADMAP.md) and the
 [module README](modules/p1-report-explainer/README.md).
 
 ![P1 explanation in the record: preliminary, each sentence with its values](docs/screenshots/p1-explanation.png)
@@ -428,9 +437,9 @@ Set `BACKEND_URL` to point at a different backend.
 
 | Where | What | Command |
 | ----- | ---- | ------- |
-| Backend | ruff lint/format, 110 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
-| Module P1 | ruff lint/format, pytest against mocked FHIR and Ollama, with the fake model (no GPU in CI) | `cd modules/p1-report-explainer && uv run pytest` |
-| Frontend | ESLint, TypeScript, 60 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
+| Backend | ruff lint/format, 115 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
+| Module P1 | ruff lint/format, 83 pytest tests against mocked FHIR and Ollama, with the fake model (no GPU in CI): facts, validator rules per language, translation checks, write-back | `cd modules/p1-report-explainer && uv run pytest` |
+| Frontend | ESLint, TypeScript, 64 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
 | End-to-end | Full stack in Docker, 10 Synthea patients imported, Keycloak included; every endpoint and record view checked with a real login; then a patient is created and documented in every area, doctor vs. nurse permissions and logout are checked, and a laboratory report is explained by P1 and released ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
 
 [GitHub Actions](.github/workflows/ci.yml) runs all of them on every push and pull request.
@@ -461,7 +470,7 @@ module is in [docs/ROADMAP.md](docs/ROADMAP.md).
 - [x] **F3** Synthetic data generator (Synthea import)
 - [x] **F2** Imaging archive
 - [ ] **R1** Brain tumor segmentation
-- [ ] **P1** Report explainer for patients
+- [x] **P1** Report explainer for patients
 - [ ] **A6** Guideline assistant
 - [ ] **K1** ECG analysis
 - [ ] **K2** Sepsis early warning

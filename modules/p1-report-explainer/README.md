@@ -1,8 +1,8 @@
 # P1 Report explainer
 
 Module of the MedAI platform that explains laboratory reports to patients in
-plain language (roadmap P1, step 5 of 6; more languages and the evaluation
-follow). The module reads a report through FHIR, writes a checked explanation,
+plain language (roadmap P1, complete; evaluation in
+[EVALUATION.md](EVALUATION.md)). The module reads a report through FHIR, writes a checked explanation,
 every sentence linked to the values it is about, and stores it back in FHIR as
 a preliminary document with provenance. In the platform, doctors create,
 check, release or discard explanations in the record's *Befunde* tab and print
@@ -96,8 +96,8 @@ Example (MedGemma 4B, synthetic patient, basic metabolic panel):
 
 Known limits of the 4B model so far: a monotonous style, little explanation of
 what a value means, and occasional grammar mistakes ("Ihr Rote
-Blutkörperchen"); the checks catch wrong statements, not style. Step 6
-measures this on about 30 reports.
+Blutkörperchen"); the checks catch wrong statements, not style. The
+[evaluation](EVALUATION.md) measures this on 30 synthetic reports.
 
 - **Only FHIR:** the module reads the report and its results through the FHIR
   API; it has no database and no access to other components.

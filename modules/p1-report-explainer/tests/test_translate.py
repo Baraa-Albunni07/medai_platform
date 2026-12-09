@@ -165,6 +165,8 @@ def test_a_range_limit_may_be_left_out_but_not_the_value():
         ),
         (TURKISH, "Potasyum değeriniz 5,6 mmol/L ile normal değerin (altı 5,1 mmol/L) üzerinde."),
         (UKRAINIAN, "Ваш калій знаходиться вище норми, 5,6 ммоль/л, норма 3,5-5,1 ммоль/л."),
+        # "при нормі" = "with a norm of" (found by the evaluation)
+        (UKRAINIAN, "Ваш калій знаходиться вище норми, 5,6 ммоль/л, при нормі 3,5-5,1 ммоль/л."),
     ],
 )
 def test_range_phrases_are_not_read_as_judgements(lang, text):
@@ -190,6 +192,12 @@ def test_range_phrases_are_not_read_as_judgements(lang, text):
         (ARABIC, "البوتاسيوم لديك ٥٫٦ mmol/L وهو أعلى من النطاق المرجعي.", "Ziffern"),
         (ARABIC, "Your potassium is 5.6 mmol/L, above the reference range.", "Schrift"),
         (UKRAINIAN, "Ваш калій 5,6 ммоль/л у межах норми.", "normal"),
+        # contradicts itself: "above the norm ... within 3.5 to 5.1" (seen in the evaluation)
+        (
+            UKRAINIAN,
+            "Ваш калій знаходиться вище норми, 5,6 ммоль/л, у межах від 3,5 до 5,1 ммоль/л.",
+            "normal",
+        ),
         (
             ENGLISH,
             "Ihr Kalium liegt mit 5,6 mmol/L oberhalb des Referenzbereichs.",
