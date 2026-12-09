@@ -25,6 +25,7 @@ from app.recorder import Recorder
 from app.routers import (
     catalog,
     documentation,
+    ecgs,
     explainer,
     explanations,
     imaging,
@@ -73,6 +74,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         me,
         patients,
         reports,
+        ecgs,
         explanations,
         explainer,
         documentation,

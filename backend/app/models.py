@@ -223,6 +223,38 @@ class Report(BaseModel):
     results: list[ReportResult]
 
 
+class EcgFinding(BaseModel):
+    """A statement of the ECG report (PTB-XL: SCP-ECG code with description)."""
+
+    code: str
+    display: str
+
+
+class Ecg(BaseModel):
+    """A 12-lead ECG recording with its written report (without the samples)."""
+
+    id: str  # FHIR Observation id
+    recorded: datetime | None
+    report_id: str | None
+    conclusion: str | None  # the report text as written
+    performer: str | None
+    findings: list[EcgFinding]
+    note: str | None  # e.g. the demo-assignment notice
+    source_id: str | None  # id in the source dataset (PTB-XL ecg_id)
+
+
+class EcgLead(BaseModel):
+    name: str  # I, II, III, aVR, aVL, aVF, V1-V6
+    samples: list[int]  # raw values; value in mV = origin + sample * factor
+
+
+class EcgDetail(Ecg):
+    sampling_rate: float  # Hz
+    origin: float  # mV
+    factor: float  # mV per raw unit
+    leads: list[EcgLead]
+
+
 class ExplanationFact(BaseModel):
     """A value the explanation relies on, with the flag computed by the module."""
 

@@ -123,6 +123,12 @@ docker compose run --rm fhir-import    # load them into the FHIR server (~15 min
 docker compose run --rm imaging-import   # 10 public MRI examinations, ~256 MB from TCIA
 ```
 
+### Load ECGs
+
+```bash
+docker compose run --rm ecg-import       # 50 public 12-lead ECGs from PTB-XL, ~6 MB from PhysioNet
+```
+
 ## Imaging archive
 
 Medical images are stored in **Orthanc** (DICOM server with the DICOMweb API)
@@ -159,6 +165,35 @@ browser ──> viewer (OHIF + nginx, :3001) ──read-only DICOMweb──> Ort
   The record lists them as "keine Bilder"; only studies in the archive get a
   viewer link.
 - The classic DICOM network port is disabled; images arrive over HTTP.
+
+## ECGs (for module K1)
+
+The record's *EKG* tab shows 12-lead ECGs as on ECG paper (25 mm/s,
+10 mm/mV, 3 x 4 leads and a lead II rhythm strip), with the cardiologist's
+written report and its coded statements.
+
+- **Data:** [data/ecg/manifest.json](data/ecg/manifest.json) pins 50
+  recordings from **PTB-XL 1.0.3** (PhysioNet): de-identified 10-second ECGs
+  of real people at 500 Hz, labelled by cardiologists. [data/ecg/select_ecgs.py](data/ecg/select_ecgs.py)
+  chose them by fixed rules from the test fold (labels checked by a
+  cardiologist, no electrode problems, no noise, no pacemaker): 7 each for
+  1st-degree AV block, right and left bundle branch block, sinus bradycardia,
+  atrial fibrillation and sinus tachycardia, the six findings module K1 will
+  report, and 8 normal ECGs.
+- **Import:** [data/ecg/import_ecg.py](data/ecg/import_ecg.py) downloads each
+  recording (cached in the `medai_ecg_cache` volume), checks its SHA-256 and
+  the per-lead checksums, and writes in one FHIR transaction an `Observation`
+  (LOINC 11524-6, one component per lead with the raw samples as
+  `SampledData`, MDC lead codes) and a `DiagnosticReport` (category `EC`) with
+  the original report text and the SCP-ECG statements. Re-running it changes
+  nothing.
+- **Demo assignment:** the ECGs do not belong to the Synthea patients they
+  are linked to; the note says so and the record shows it. The importer picks
+  a living Synthea patient of the same sex and moves the recording date to
+  the day that patient had the recorded person's age. `ECG_PATIENTS`
+  overrides the choice; `ECG_LIMIT=2` loads only the first two.
+- **De-identified data only:** PTB-XL contains no names; only age, sex, height
+  and weight remain. Do not attempt to re-identify people.
 
 ## AI module P1: report explainer
 
@@ -305,6 +340,8 @@ Every endpoint except `/health` requires a Keycloak access token
 | `GET /patients/{id}/reports` | Laboratory reports (`DiagnosticReport`) with their results in the order of the report, newest first |
 | `GET /patients/{id}/reports/{report_id}` | One report with its results (404 for another patient's report) |
 | `GET /imaging/studies` | All studies with images in the archive, each with its patient |
+| `GET /patients/{id}/ecgs` | 12-lead ECGs with their written reports, newest first (without samples) |
+| `GET /patients/{id}/ecgs/{ecg_id}` | One ECG with the samples of all leads, sampling rate and scale (404 for another patient's ECG) |
 | `GET /worklist` | Start page: key figures and open visits across all patients |
 | `GET /patients/{id}/medications?status=` | Medication orders, newest first |
 | `GET /me` | Logged-in user, role and the documentation areas they may write |
@@ -382,7 +419,7 @@ licensed terminology mapping.
   One search field understands names, dates of birth (`27.06.1981`) and patient
   numbers (`MEDAI-…` or a full Synthea id), also combined (`Müller 12.03.1960`).
 - **Patient record:** a sticky banner with identity, allergies and active
-  diagnoses, and six views:
+  diagnoses, and these views:
   - *Übersicht* – latest vital signs (values older than six months shown muted),
     active diagnoses, current medication, allergies, recent visits, key labs
   - *Vitalwerte* – blood pressure chart, small multiples per vital sign, vitals table
@@ -392,6 +429,8 @@ licensed terminology mapping.
     name in German, results in the report's order), with the P1 explanations
     for patients (create, check, release, discard; doctors only) and the
     patient handout
+  - *Bildgebung* – imaging studies with links into the viewer
+  - *EKG* – 12-lead ECGs on ECG paper with the cardiologist's report
   - *Diagnosen*, *Medikation*, *Behandlungsplan*, *Notizen*, *Verlauf* – tables,
     plans and note texts with filters
 - **Documentation:** "Neuer Patient" in the patient list, "Stammdaten" to edit
@@ -451,6 +490,7 @@ Set `BACKEND_URL` to point at a different backend.
 | Synthetic patients | [Synthea](https://github.com/synthetichealth/synthea) | Apache License 2.0 |
 | Code catalogs (SNOMED CT, LOINC, RxNorm codes as used by Synthea) | [backend/app/catalogs/](backend/app/catalogs/) | Terminology licenses apply, see below |
 | Brain MRI, 10 examinations (UPENN-GBM collection, [The Cancer Imaging Archive](https://www.cancerimagingarchive.net/)) | [doi:10.7937/TCIA.709X-DN49](https://doi.org/10.7937/TCIA.709X-DN49) | Creative Commons Attribution 4.0 (CC BY 4.0) |
+| 12-lead ECGs, 50 recordings (PTB-XL 1.0.3, [PhysioNet](https://physionet.org/content/ptb-xl/1.0.3/)); Wagner P, Strodthoff N, Bousseljot R-D, et al. *PTB-XL, a large publicly available electrocardiography dataset.* Sci Data 7, 154 (2020) | [doi:10.13026/kfzx-aw45](https://doi.org/10.13026/kfzx-aw45) | Creative Commons Attribution 4.0 (CC BY 4.0) |
 | Laboratory reference ranges used by P1 (adult, conventional units; chosen within the ranges listed there; demo values, not for clinical use) | Wikipedia, [Reference ranges for blood tests](https://en.wikipedia.org/w/index.php?title=Reference_ranges_for_blood_tests&oldid=1374126566) (fixed revision), in [modules/p1-report-explainer/app/data/reference_ranges.json](modules/p1-report-explainer/app/data/reference_ranges.json) | CC BY-SA 4.0 |
 | Language model MedGemma 4B (downloaded by each user, not part of this repository) | [Google Health AI Developer Foundations](https://developers.google.com/health-ai-developer-foundations/medgemma) | [HAI-DEF Terms of Use](https://developers.google.com/health-ai-developer-foundations/terms) |
 

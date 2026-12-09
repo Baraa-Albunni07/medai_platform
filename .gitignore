@@ -8,6 +8,9 @@ data/synthea/output/
 data/synthea/*.jar
 *.ndjson
 
+# --- Downloaded public ECG data (PTB-XL, fetched by scripts, checked by SHA-256) ---
+data/ecg/cache/
+
 # --- Python ---
 __pycache__/
 *.py[cod]

@@ -314,6 +314,25 @@ services:
       - imaging_cache:/cache
     command: ["python", "/app/import_imaging.py", "/app/manifest.json"]
 
+  # Loads the public PTB-XL ECGs of data/ecg/manifest.json into FHIR and links
+  # them to patients (labelled demo assignment).
+  ecg-import:
+    image: python:3.12-slim
+    profiles: ["tools"]
+    depends_on:
+      fhir:
+        condition: service_healthy
+    environment:
+      FHIR_BASE_URL: http://fhir:8080/fhir
+      ECG_PATIENTS: ${ECG_PATIENTS:-}
+      ECG_LIMIT: ${ECG_LIMIT:-}
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./data/ecg/import_ecg.py:/app/import_ecg.py:ro
+      - ./data/ecg/manifest.json:/app/manifest.json:ro
+      - ecg_cache:/cache
+    command: ["python", "/app/import_ecg.py", "/app/manifest.json"]
+
   # Downloads the language model into the ollama service (~3.3 GB for
   # medgemma:4b): docker compose --profile ai run --rm ollama-pull
   # MedGemma is provided under the Health AI Developer Foundations terms of use.
@@ -334,3 +353,4 @@ volumes:
   synthea_output:
   orthanc_data:
   imaging_cache:
+  ecg_cache:

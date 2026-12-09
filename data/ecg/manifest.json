@@ -1,0 +1,1166 @@
+{
+  "dataset": "PTB-XL, a large publicly available electrocardiography dataset, version 1.0.3",
+  "dataset_uri": "https://doi.org/10.13026/kfzx-aw45",
+  "license": "Creative Commons Attribution 4.0 International",
+  "license_uri": "https://creativecommons.org/licenses/by/4.0/",
+  "citation": "Wagner P, Strodthoff N, Bousseljot R-D, Kreiseler D, Lunze FI, Samek W, Schaeffter T. PTB-XL, a large publicly available electrocardiography dataset. Scientific Data 7, 154 (2020).",
+  "note": "De-identified 12-lead ECGs (10 s, 500 Hz) of real people, labelled by cardiologists. Selected by data/ecg/select_ecgs.py; linked to synthetic patients as a labelled demo assignment.",
+  "recordings": [
+    {
+      "ecg_id": 218,
+      "group": "1dAVb",
+      "age": 60,
+      "sex": "M",
+      "recording_date": "1986-05-28 16:15:31",
+      "report": "sinusrhythmus lagetyp normal av-block 1.grades pathologisch",
+      "scp_codes": {
+        "NORM": 80.0,
+        "1AVB": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00218_hr.hea",
+          "sha256": "5be9785d331de111a9f83582f846509819057af0ca5f056dd0c1c20e091ddf38"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00218_hr.dat",
+          "sha256": "f788c02ef31c45946a0762a6232d1d803dc1f8b57a717c052614d948dc3da9ac"
+        }
+      }
+    },
+    {
+      "ecg_id": 347,
+      "group": "1dAVb",
+      "age": 75,
+      "sex": "M",
+      "recording_date": "1986-09-26 11:23:04",
+      "report": "sinus rhythm. prolonged pr interval. left atrial enlargement. compared with tracing of 23:9:91, rhythm was  previously atrial flutter. otherwise it is similar, with non-specific st-t wave changes.",
+      "scp_codes": {
+        "LVH": 50.0,
+        "ISC_": 100.0,
+        "LAO/LAE": 50.0,
+        "1AVB": 100.0,
+        "NST_": 0.0,
+        "LPR": 0.0,
+        "SR": 0.0,
+        "AFLT": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00347_hr.hea",
+          "sha256": "8cfea2438549e0f68396ffef537cfc970682166a029e2caf24ace269c90a010b"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00347_hr.dat",
+          "sha256": "7e978329c305dd3dcb00210e1dc1c0a4e366a77046d725c80c0111a8750a7d7a"
+        }
+      }
+    },
+    {
+      "ecg_id": 688,
+      "group": "1dAVb",
+      "age": 85,
+      "sex": "M",
+      "recording_date": "1987-04-29 09:18:58",
+      "report": "sinus rhythm. prolonged pr interval. compared with tracing of 26:4:92, ventricular complexes are slightly narrower but otherwise it is not  significantly changed.",
+      "scp_codes": {
+        "ISCIL": 100.0,
+        "IVCD": 100.0,
+        "1AVB": 100.0,
+        "LPR": 0.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00688_hr.hea",
+          "sha256": "7f7c9357c5fab081f2c54946ca7a5835fa17eac1c4a63b57b902f0cb2d6a73bc"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00688_hr.dat",
+          "sha256": "3a573a77a62649453485e6ab2cdf7cd01d81204a57f8eec04021644d7e918adf"
+        }
+      }
+    },
+    {
+      "ecg_id": 1014,
+      "group": "1dAVb",
+      "age": 78,
+      "sex": "M",
+      "recording_date": "1987-07-31 07:18:22",
+      "report": "sinus rhythm. prolonged pr interval. non-specific t wave flattening in i, avl. there is a \"pause\" of 2 cycle lengths without an  apparent p wave, it may be due to sinus node dysfunction. holter monitor may be helpful.",
+      "scp_codes": {
+        "AMI": 100.0,
+        "1AVB": 100.0,
+        "NT_": 0.0,
+        "LPR": 0.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/01000/01014_hr.hea",
+          "sha256": "df919560eaf1300b0f55a30ae46a6dab7e13b594bc7e50f9ec57c30543089b93"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/01000/01014_hr.dat",
+          "sha256": "730920e99441fcbf4a0137f7edac736958354ccf49a9971d937b1d851c43190e"
+        }
+      }
+    },
+    {
+      "ecg_id": 3486,
+      "group": "1dAVb",
+      "age": 58,
+      "sex": "M",
+      "recording_date": "1989-09-25 13:06:19",
+      "report": "sinus rhythm. prolonged pr interval. possible left atrial enlargement. non-specific intraventricular delay. non-specific st segment depression in v6. q waves in ii, iii, avf are probably normal.",
+      "scp_codes": {
+        "NORM": 50.0,
+        "IVCD": 100.0,
+        "LAO/LAE": 50.0,
+        "1AVB": 100.0,
+        "STD_": 0.0,
+        "LPR": 0.0,
+        "QWAVE": 0.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/03000/03486_hr.hea",
+          "sha256": "db10dce9b48190b3522642ed1a6f752db9f546d9b14d7588ecf73e87249ba08f"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/03000/03486_hr.dat",
+          "sha256": "e7d4ee1e6788fa033218530077d61ab82c8b10d7825d1476bd4b49c840e4aacf"
+        }
+      }
+    },
+    {
+      "ecg_id": 3855,
+      "group": "1dAVb",
+      "age": 81,
+      "sex": "M",
+      "recording_date": "1990-03-04 11:13:12",
+      "report": "sinus arytmi a-v block i vÄnster el-axel gammal anteroseptal myokardskada.",
+      "scp_codes": {
+        "ASMI": 100.0,
+        "1AVB": 100.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/03000/03855_hr.hea",
+          "sha256": "bbbdf6fb25e712adb670656dc6a5d82b6fedc477da21164f42b062ee570fb09c"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/03000/03855_hr.dat",
+          "sha256": "aee66648ed0e2eb17e0ed74dc639d524835b9880caf20070dd8d5b82fe2da024"
+        }
+      }
+    },
+    {
+      "ecg_id": 3948,
+      "group": "1dAVb",
+      "age": 72,
+      "sex": "M",
+      "recording_date": "1990-04-09 09:57:38",
+      "report": "sinusrhythmus a-v block i lagetyp normal nach 1mg atropin hf-anstieg auf 75(10 ppm).pq-zeit 0,19",
+      "scp_codes": {
+        "1AVB": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/03000/03948_hr.hea",
+          "sha256": "df906f615bf10fa73e1ae6b2b4d9a3fa798806bb12c2b5baf87354444949a497"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/03000/03948_hr.dat",
+          "sha256": "851b9a55de0804775349d26a356df121418bf005d584f98597b1313f9aed310a"
+        }
+      }
+    },
+    {
+      "ecg_id": 172,
+      "group": "RBBB",
+      "age": 62,
+      "sex": "M",
+      "recording_date": "1986-03-13 10:35:00",
+      "report": "sinusrytm svÅrbestÄmmbar el-axel lÅga qrs amplituder i extremitetsavledningarna hÖgersidigt skÄnkelblock",
+      "scp_codes": {
+        "CRBBB": 100.0,
+        "LAFB": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00172_hr.hea",
+          "sha256": "cc2db6973b320211532a7926d7238a5576b309a66f211a8a06ed26d30290dd4a"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00172_hr.dat",
+          "sha256": "67936a95107482aa640cdffe444387f6bbee03f6dd5110cb7c8ad1fa378b24df"
+        }
+      }
+    },
+    {
+      "ecg_id": 5212,
+      "group": "RBBB",
+      "age": 56,
+      "sex": "M",
+      "recording_date": "1990-10-24 09:52:25",
+      "report": "supraventrikulÄre ersatzsystole(n) interponierte supraventrikulÄre extrasystole(n) sinusrhythmus schwierig bestimmbare qrs-achse rechtsschenkelblock",
+      "scp_codes": {
+        "CRBBB": 100.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/05000/05212_hr.hea",
+          "sha256": "bd37c06df6923cf585993ae2f4fade961fb40ab80c0e1fb5a0bd2c2318c79553"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/05000/05212_hr.dat",
+          "sha256": "7e700dbf245eb32484cf11d8eb1ea79b06025a10783457ba557153313e039592"
+        }
+      }
+    },
+    {
+      "ecg_id": 5219,
+      "group": "RBBB",
+      "age": 46,
+      "sex": "M",
+      "recording_date": "1990-10-24 14:58:43",
+      "report": "sinus arrhythmie extrem ueberdrehter rechtstyp unspezifischer intraventrikulÄrer block qrs(t) abnorm    inferiorer infarkt     wahrscheinlich alt 4.46                          unbestÄtigter bericht",
+      "scp_codes": {
+        "IMI": 100.0,
+        "ASMI": 35.0,
+        "CRBBB": 100.0,
+        "ABQRS": 0.0,
+        "SARRH": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/05000/05219_hr.hea",
+          "sha256": "4c4d847f17f7d148f47db5cba03135bf2af65cc39d0f988eeabf970ca3cc932d"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/05000/05219_hr.dat",
+          "sha256": "c45ae0acd1f88821e6082dcecf2f20cbbfa7862f2b3a763764eeae660f56898c"
+        }
+      }
+    },
+    {
+      "ecg_id": 5951,
+      "group": "RBBB",
+      "age": 72,
+      "sex": "M",
+      "recording_date": "1991-03-25 13:59:43",
+      "report": "sinus rhythm. right superior axis deviation. left anterior fascicular block. right bundle branch block. bifascicular block. pr interval is normal.",
+      "scp_codes": {
+        "CRBBB": 100.0,
+        "LAFB": 100.0,
+        "LPFB": 100.0,
+        "RVH": 50.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/05000/05951_hr.hea",
+          "sha256": "fc7503f0d29cc345d7f72f351a9e5ad976463e964cec2a8c2013ac1d1255fdb9"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/05000/05951_hr.dat",
+          "sha256": "52c51aa692670891ba3a92428a050c7c9831861870bb7507f98e08ac44950e78"
+        }
+      }
+    },
+    {
+      "ecg_id": 6056,
+      "group": "RBBB",
+      "age": 88,
+      "sex": "F",
+      "recording_date": "1991-04-24 11:03:02",
+      "report": "sinus rhythm. left axis deviation. left anterior fascicular block. right bundle branch block. bifascicular block. pr interval is normal.",
+      "scp_codes": {
+        "ASMI": 100.0,
+        "ALMI": 100.0,
+        "CRBBB": 100.0,
+        "LAFB": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/06000/06056_hr.hea",
+          "sha256": "9c5ce6679d1ebe13f607d4cab021dc9dff19edcd0d5f9f12255c45218c6d4672"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/06000/06056_hr.dat",
+          "sha256": "5760577d1d9998a12f0fe03ae23d599eeca183bfa294b3cc965f7732187512c1"
+        }
+      }
+    },
+    {
+      "ecg_id": 7882,
+      "group": "RBBB",
+      "age": 69,
+      "sex": "M",
+      "recording_date": "1992-03-18 12:44:19",
+      "report": "sinusrhythmus ueberdrehter linkstyp linksanteriorer hemiblock rechtsschenkelblock vorhofsÜberlastung mÖglich (p biphasisch in v1-3)",
+      "scp_codes": {
+        "CRBBB": 100.0,
+        "LAFB": 100.0,
+        "RVH": 50.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/07000/07882_hr.hea",
+          "sha256": "134cd4e1b43ee256ef012de194b6d8ed2d165182f3e0a3934c4402477e9bd049"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/07000/07882_hr.dat",
+          "sha256": "45a0bede84ecbdf72e92b7fd148d839f9816522bd20430fbe9f368c2d2e51d0d"
+        }
+      }
+    },
+    {
+      "ecg_id": 8130,
+      "group": "RBBB",
+      "age": 85,
+      "sex": "M",
+      "recording_date": "1992-05-07 15:29:20",
+      "report": "sinus rhythm. right bundle branch block. possible old inferior infarct.",
+      "scp_codes": {
+        "IMI": 15.0,
+        "CRBBB": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/08000/08130_hr.hea",
+          "sha256": "1984461ce89c5a6949671831ce78462c4429702ecd8a9227464c48b0c800ce63"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/08000/08130_hr.dat",
+          "sha256": "cf14da3117b5236868d87a60c229c4ec996bf79d0c6d52699dbbd6c6fb096853"
+        }
+      }
+    },
+    {
+      "ecg_id": 618,
+      "group": "LBBB",
+      "age": 81,
+      "sex": "F",
+      "recording_date": "1987-04-15 14:38:46",
+      "report": "sinus rhythm. left bundle branch block, this is most commonly due to    ischaemic heart disease.",
+      "scp_codes": {
+        "CLBBB": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00618_hr.hea",
+          "sha256": "5a6290a005132b1e3a67f8c6b984ddc96370f9a53af1d22ecff1085ee6b42915"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00618_hr.dat",
+          "sha256": "394dea96e6aac1fcc30d500617b7e611fc6baf62aaa99d9a28c06d5af0fbfa2e"
+        }
+      }
+    },
+    {
+      "ecg_id": 1564,
+      "group": "LBBB",
+      "age": 76,
+      "sex": "M",
+      "recording_date": "1988-04-17 16:55:21",
+      "report": "trace only requested.",
+      "scp_codes": {
+        "CLBBB": 100.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/01000/01564_hr.hea",
+          "sha256": "db262ddc75982a73b46893c6f5213ab8ec3d86f964d2a125001778f192aa3fb2"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/01000/01564_hr.dat",
+          "sha256": "1bf8420279bc4ef27e4b859e762ad3b4626781210d922c88c1ef9e541c58a2d5"
+        }
+      }
+    },
+    {
+      "ecg_id": 4016,
+      "group": "LBBB",
+      "age": 68,
+      "sex": "F",
+      "recording_date": "1990-04-20 12:27:17",
+      "report": "sinus rhythm. left bundle branch block.",
+      "scp_codes": {
+        "CLBBB": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/04000/04016_hr.hea",
+          "sha256": "57e4deb581aa6f16a0d26963acd1b2e5c25c9a09ba864db3482998ee9e1b8a7b"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/04000/04016_hr.dat",
+          "sha256": "1aec9b48e704f9735d1158e5c5622ddbb1176429c067996f6705464066a6c349"
+        }
+      }
+    },
+    {
+      "ecg_id": 4432,
+      "group": "LBBB",
+      "age": 68,
+      "sex": "M",
+      "recording_date": "1990-07-11 14:06:41",
+      "report": "sinus rhythm. left axis deviation. left bundle branch block, this is most commonly due to    ischaemic heart disease.",
+      "scp_codes": {
+        "CLBBB": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/04000/04432_hr.hea",
+          "sha256": "b9c23bd6e92efa6bb053a51119540214402be1135ea5656aa90ce9d058290340"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/04000/04432_hr.dat",
+          "sha256": "ead29eae972d35e29957ac86428397232e8cb4ab24906c244d26611ca5276819"
+        }
+      }
+    },
+    {
+      "ecg_id": 4560,
+      "group": "LBBB",
+      "age": 68,
+      "sex": "M",
+      "recording_date": "1990-07-24 09:14:32",
+      "report": "sinus rhythm. left bundle branch block, this is most commonly due to    ischaemic heart disease.",
+      "scp_codes": {
+        "CLBBB": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/04000/04560_hr.hea",
+          "sha256": "802c68f5d68d1a535ca805fe7168d3be5d9cc7d1b4d5e3055d9b3858c3429af1"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/04000/04560_hr.dat",
+          "sha256": "4f0bad294c9bb9918db2a7411c5bdf6d0edc06d692e97ed08f253ed684d836e2"
+        }
+      }
+    },
+    {
+      "ecg_id": 5606,
+      "group": "LBBB",
+      "age": 62,
+      "sex": "F",
+      "recording_date": "1991-01-06 16:09:23",
+      "report": "vorhoftachykardie mittellagetyp vollstÄndiger linksschenkelblock st-hebung in v1,v2 path. repol. bei lsbb digitalisverÄnderung gelegentlich kontroll-ekg path. ekg",
+      "scp_codes": {
+        "CLBBB": 100.0,
+        "DIG": 100.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/05000/05606_hr.hea",
+          "sha256": "fc20c44a74c149b7635b5e97b948532c697fd0a85a0e84b24e75cd37c34f0975"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/05000/05606_hr.dat",
+          "sha256": "89e9a2275d3ba77e9f415b78ead12e99d0539c0277b393a4b05897fa2786ea66"
+        }
+      }
+    },
+    {
+      "ecg_id": 6154,
+      "group": "LBBB",
+      "age": 69,
+      "sex": "F",
+      "recording_date": "1991-05-06 13:18:59",
+      "report": "trace only requested. Edit: CLBBB, TOR,  MI, ISC, BBB",
+      "scp_codes": {
+        "CLBBB": 100.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/06000/06154_hr.hea",
+          "sha256": "b1ca37f2e50b4dd155b3471a0c47a6c8147a073f16bacd46171b60316d677fd8"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/06000/06154_hr.dat",
+          "sha256": "77c97107498f0ba34876536b8ceaedc68ed8e655e7564ef763928b937937d210"
+        }
+      }
+    },
+    {
+      "ecg_id": 611,
+      "group": "SB",
+      "age": 63,
+      "sex": "M",
+      "recording_date": "1987-04-15 09:36:36",
+      "report": "sinus bradycardia. non-specific intraventricular delay. voltages in chest leads are at upper limit. the cause of the bradycardia is not evident.",
+      "scp_codes": {
+        "NORM": 100.0,
+        "SBRAD": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00611_hr.hea",
+          "sha256": "7976fc32c4e710e46d949fd42213c32a627c479d9fe1b334cc19b61b218eada1"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00611_hr.dat",
+          "sha256": "38eb800d58d5858b650baad7c2e25a30405f35c9f240c4d18a60353260afd437"
+        }
+      }
+    },
+    {
+      "ecg_id": 658,
+      "group": "SB",
+      "age": 46,
+      "sex": "M",
+      "recording_date": "1987-04-24 14:21:57",
+      "report": "sinusbradykardie unspezifische intraventrikulÄre leitungsstÖrung",
+      "scp_codes": {
+        "IVCD": 100.0,
+        "SBRAD": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00658_hr.hea",
+          "sha256": "7f659053235f81822a9a5c2ac5e91325331cbf03687395a14f002101a1f1d96b"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00658_hr.dat",
+          "sha256": "c68ee9b11815c4531c0d622173df877cba0e34a0afe25d5420c9d1fcc7d5b93d"
+        }
+      }
+    },
+    {
+      "ecg_id": 1166,
+      "group": "SB",
+      "age": 50,
+      "sex": "F",
+      "recording_date": "1987-09-12 11:07:23",
+      "report": "sinus bradycardia. otherwise normal ecg. the cause of the bradycardia is not evident.",
+      "scp_codes": {
+        "NORM": 80.0,
+        "SBRAD": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/01000/01166_hr.hea",
+          "sha256": "cee6921152d83f2e2ee3db16f470d6fe1310e1ba5f1ad831f1f6232d05665de8"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/01000/01166_hr.dat",
+          "sha256": "960fefac8aed54c538ed2e122ef0f95e008459742981eaeabbaf7fad8b908041"
+        }
+      }
+    },
+    {
+      "ecg_id": 2158,
+      "group": "SB",
+      "age": 72,
+      "sex": "M",
+      "recording_date": "1988-08-19 14:27:58",
+      "report": "sinusbradykardie linkstyp periphere niederspannung",
+      "scp_codes": {
+        "NORM": 100.0,
+        "LVOLT": 0.0,
+        "SBRAD": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02158_hr.hea",
+          "sha256": "df52612b48a157d5415fefa2091eed50a3a9dcab433e2ff29cbbbce2acd900cb"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02158_hr.dat",
+          "sha256": "1c759369234a54694519df1f095096c42a5610d733af8a1716c3592893e3abf2"
+        }
+      }
+    },
+    {
+      "ecg_id": 2317,
+      "group": "SB",
+      "age": 75,
+      "sex": "F",
+      "recording_date": "1988-10-03 11:29:05",
+      "report": "premature atrial contraction(s). sinus bradycardia. voltages are high in chest leads suggesting lvh. st segments are depressed in ii, avf, v4,5,6. this may be due to lv strain or ischaemia and digitalis effect. the cause of the bradycardia is not evident.",
+      "scp_codes": {
+        "LVH": 50.0,
+        "ISC_": 50.0,
+        "DIG": 100.0,
+        "PAC": 0.0,
+        "VCLVH": 0.0,
+        "STD_": 0.0,
+        "SBRAD": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02317_hr.hea",
+          "sha256": "4703409e9a30aeacbf9a1c1796101b4bb6c918b518c0451e9a0879f993762ec8"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02317_hr.dat",
+          "sha256": "c46786d9976e1db6ebc0f10a83f8bdd7ae4d6f2d5ca6c556ac991c5f6b9d2623"
+        }
+      }
+    },
+    {
+      "ecg_id": 2370,
+      "group": "SB",
+      "age": 40,
+      "sex": "M",
+      "recording_date": "1988-12-01 13:34:51",
+      "report": "bradykardie sinus intraventr. leitungsstoerung ii,iii,avr,avl,avf,v1,2,6 st- hebung v2,3 t-veraenderungen ueberhoeht v2 -v4 ekg normal",
+      "scp_codes": {
+        "LAFB": 100.0,
+        "SBRAD": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02370_hr.hea",
+          "sha256": "26aa81677f078595f414d13ee7da124beeb17c0a2ca0b73d8fdf1c5f32ade76a"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02370_hr.dat",
+          "sha256": "7c34140f5ec40c979c4380ce8473f26861179dc2657761de3cf660cfb946716f"
+        }
+      }
+    },
+    {
+      "ecg_id": 2419,
+      "group": "SB",
+      "age": 37,
+      "sex": "M",
+      "recording_date": "1989-01-05 14:38:13",
+      "report": "sinusbradykardie unspezifische intraventrikulÄre leitungsstÖrung",
+      "scp_codes": {
+        "IVCD": 100.0,
+        "SBRAD": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02419_hr.hea",
+          "sha256": "e79fb3ee019499c1d97e12e4110218bea5a6be088c2404284c0e27d66c4e73fa"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02419_hr.dat",
+          "sha256": "f75accae261d48f42fee5ff53975c65313fcc1657b6ac520a45a4120473d6eb0"
+        }
+      }
+    },
+    {
+      "ecg_id": 318,
+      "group": "AF",
+      "age": 56,
+      "sex": "M",
+      "recording_date": "1986-09-14 11:41:19",
+      "report": "atrial fibrillation. st segments are depressed in ii, iii, avf, v4,5,6. non-specific but consistent with myocardial ischaemia and digitalis effect.",
+      "scp_codes": {
+        "NDT": 100.0,
+        "DIG": 80.0,
+        "STD_": 0.0,
+        "AFIB": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00318_hr.hea",
+          "sha256": "2401b9426acd09943e29bdf612f37a346fbddd2175cc22c4db42d0ad416e1883"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00318_hr.dat",
+          "sha256": "f74b3d46cfed54398b9af32b7af69968d1ede3be6fb6a8770b13a49158e3e916"
+        }
+      }
+    },
+    {
+      "ecg_id": 452,
+      "group": "AF",
+      "age": 78,
+      "sex": "M",
+      "recording_date": "1987-02-21 13:54:21",
+      "report": "ventrikulÄr(a) extrasystoli(er) fÖrmaksflimmer/-fladder vÄnster el-axel ospecifikt inkomplett skÄnkelblock vÄnster kammarhypertrofi",
+      "scp_codes": {
+        "LVH": 100.0,
+        "ISC_": 100.0,
+        "PVC": 100.0,
+        "AFIB": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00452_hr.hea",
+          "sha256": "a379f6c253f5abe4cb661925492ebae62d2e09e3bae6aa924e4c3646edc824e8"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00452_hr.dat",
+          "sha256": "d455b0b4b9e9208b2d9552688f43ee10cb7009ac04aee1d58139761ff88593de"
+        }
+      }
+    },
+    {
+      "ecg_id": 581,
+      "group": "AF",
+      "age": 73,
+      "sex": "F",
+      "recording_date": "1987-04-01 12:15:03",
+      "report": "atrial fibrillation with slow ventricular response. non-specific intraventricular block. tiny r waves in v2,3 suggesting old anteroseptal myocardial infarction. non-specific st-t wave changes.",
+      "scp_codes": {
+        "ASMI": 100.0,
+        "IVCD": 100.0,
+        "NST_": 0.0,
+        "AFIB": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00581_hr.hea",
+          "sha256": "545560271fb60e4e6b06aee187ae220159fd16903c33a4e28e81ee8a7cadb53b"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00581_hr.dat",
+          "sha256": "234b274bf04e0a9c89f36336c48de7208f037dc7505d5bc184f197b7b189f2d3"
+        }
+      }
+    },
+    {
+      "ecg_id": 963,
+      "group": "AF",
+      "age": 86,
+      "sex": "F",
+      "recording_date": "1987-07-22 14:02:25",
+      "report": "atrial fibrillation with rapid ventricular response. low limb lead voltage. non-specific t wave flattening in limb leads and    v4,5,6.",
+      "scp_codes": {
+        "NDT": 100.0,
+        "NT_": 0.0,
+        "AFIB": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00963_hr.hea",
+          "sha256": "037714de6add258b013ef69b3ecdd30fd9aaf42d1f07ca4ddf2c6c963191a20b"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00963_hr.dat",
+          "sha256": "4ff6a7bf7be38c8e5e9018342867bfa666fde99e935d28f548c1a6078d8f310e"
+        }
+      }
+    },
+    {
+      "ecg_id": 1624,
+      "group": "AF",
+      "age": 63,
+      "sex": "M",
+      "recording_date": "1988-04-28 19:37:20",
+      "report": "atrial fibrillation. st segments are depressed in i, ii, avf, v4,5,6. t waves are low or flat in limb leads and v4,5,6. findings are likely to be due to ischaemic heart  disease and digitalis effect.",
+      "scp_codes": {
+        "NDT": 100.0,
+        "DIG": 100.0,
+        "LOWT": 0.0,
+        "STD_": 0.0,
+        "AFIB": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/01000/01624_hr.hea",
+          "sha256": "cbf45212c61d4c2f13c70a94ccc7c88b6abc8a0e0ac627e51a285786ab3f540a"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/01000/01624_hr.dat",
+          "sha256": "b3c5137d6438d52fc929202fc6b59d580c4e9ab2937a4995de72d1a942613cc9"
+        }
+      }
+    },
+    {
+      "ecg_id": 2055,
+      "group": "AF",
+      "age": 70,
+      "sex": "F",
+      "recording_date": "1988-08-01 13:46:28",
+      "report": "atrial fibrillation with rapid ventricular response. tiny r waves in v2,3 suggesting old anteroseptal  infarct. st segments are depressed in ii, iii, avf, v3-6. t waves are inverted in ii, iii, avf, v5,6. findings are likely to be due to ischaemic heart",
+      "scp_codes": {
+        "ASMI": 50.0,
+        "LMI": 50.0,
+        "ISCIL": 100.0,
+        "INVT": 0.0,
+        "STD_": 0.0,
+        "AFIB": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02055_hr.hea",
+          "sha256": "5167c4fe6a347256d18e6a9448beb9122a6516ead94e4bcd56bdf4ab73eaed32"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02055_hr.dat",
+          "sha256": "8e57c46ad28f62e94c09527706fec17d8b957dd400629b0df2be905f1a04afaf"
+        }
+      }
+    },
+    {
+      "ecg_id": 2153,
+      "group": "AF",
+      "age": 88,
+      "sex": "M",
+      "recording_date": "1988-08-17 16:24:26",
+      "report": "normokardes vorhofflimmern/-flattern ueberdrehter linkstyp lahb",
+      "scp_codes": {
+        "LAFB": 100.0,
+        "AFIB": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02153_hr.hea",
+          "sha256": "07b7858da5ce90b7937a96db2754d533a2d63863f36917971206321846d9d4ce"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02153_hr.dat",
+          "sha256": "6d942be03f8d661ac0371f68b3ceb173739e82f1d6e8b3640656d895dde0961a"
+        }
+      }
+    },
+    {
+      "ecg_id": 892,
+      "group": "ST",
+      "age": 77,
+      "sex": "F",
+      "recording_date": "1987-07-08 11:05:10",
+      "report": "premature ventricular contraction(s). sinus tachycardia. otherwise normal ecg.",
+      "scp_codes": {
+        "NORM": 80.0,
+        "PVC": 0.0,
+        "STACH": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00892_hr.hea",
+          "sha256": "e2d6b475e3fde832d7d7085db5e1e03ef14bcff0d17b95060cd30b117943379a"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00892_hr.dat",
+          "sha256": "2434d8a08548dc3d0fa48b2197a64976333b0bbb8d4e29fa8ed4d0aa15393d57"
+        }
+      }
+    },
+    {
+      "ecg_id": 943,
+      "group": "ST",
+      "age": 62,
+      "sex": "F",
+      "recording_date": "1987-07-18 09:42:02",
+      "report": "sinus tachycardia. low limb lead voltage. poor progression of r waves in anterior chest leads suggesting old anteroseptal infarct.",
+      "scp_codes": {
+        "ASMI": 100.0,
+        "LAO/LAE": 100.0,
+        "RAO/RAE": 100.0,
+        "STACH": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00943_hr.hea",
+          "sha256": "a19ff5401ea0ad69fe5e371ba0762f25cba69ad074a7f852430c6a510a9d2ab6"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00943_hr.dat",
+          "sha256": "26d71ff78ebe0f0a10fcc1b75cad73ca4a2bf2b04407c3269562f9c4cb8f0388"
+        }
+      }
+    },
+    {
+      "ecg_id": 1219,
+      "group": "ST",
+      "age": 38,
+      "sex": "F",
+      "recording_date": "1987-10-01 12:49:18",
+      "report": "sinus tachycardia. voltages are high in chest leads suggesting lvh. otherwise normal ecg.",
+      "scp_codes": {
+        "LVH": 35.0,
+        "VCLVH": 0.0,
+        "STACH": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/01000/01219_hr.hea",
+          "sha256": "db5e053c386c5141311e6670b1920f7430b51a99771280da318b17166477196c"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/01000/01219_hr.dat",
+          "sha256": "e1547aecf4015d029b749f9bacf04be2b0af2516b38b4d9063e47f5a3d94762e"
+        }
+      }
+    },
+    {
+      "ecg_id": 1556,
+      "group": "ST",
+      "age": 80,
+      "sex": "F",
+      "recording_date": "1988-04-17 07:04:00",
+      "report": "sinus tachycardia. possible old inferior infarct. minor non-specific st segment depression in i, v3-6.",
+      "scp_codes": {
+        "IMI": 50.0,
+        "LAO/LAE": 50.0,
+        "STD_": 0.0,
+        "STACH": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/01000/01556_hr.hea",
+          "sha256": "55fddbcae1002b2cdf0956178e68219481268b8283f0f06cbcecdb3a35820599"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/01000/01556_hr.dat",
+          "sha256": "f87dd9f3b3ef8ddd53305016047812d318e6ecdaaad70cb1a8225cafd3b78c73"
+        }
+      }
+    },
+    {
+      "ecg_id": 2039,
+      "group": "ST",
+      "age": 59,
+      "sex": "F",
+      "recording_date": "1988-07-31 12:27:49",
+      "report": "sinus tachycardia. t waves are low throughout and slightly inverted in v2-5. myocardial ischaemia is likely. suggest exclude hypokalaemia. the age of the changes is uncertain.",
+      "scp_codes": {
+        "NDT": 100.0,
+        "LOWT": 0.0,
+        "STACH": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02039_hr.hea",
+          "sha256": "599fe0e101a4cbaee653d9e2305450ef4f3786537c99ef1e4c076405cca880ed"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02039_hr.dat",
+          "sha256": "c4464ea9e5d56f6d8e0ea08022f30136130e45ac1dd187fb32d80a21f1a29ab6"
+        }
+      }
+    },
+    {
+      "ecg_id": 2277,
+      "group": "ST",
+      "age": 59,
+      "sex": "M",
+      "recording_date": "1988-09-25 15:40:14",
+      "report": "sinus tachycardia. otherwise normal ecg.",
+      "scp_codes": {
+        "NORM": 80.0,
+        "STACH": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02277_hr.hea",
+          "sha256": "8adc99348e82d4add0f106a94eb01e07569319e11605af4a10b64a4fdfca9071"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02277_hr.dat",
+          "sha256": "cfd7d849b3853e3203de3750d8aa142c1470b8761813b3dafe0d387061987465"
+        }
+      }
+    },
+    {
+      "ecg_id": 2387,
+      "group": "ST",
+      "age": 48,
+      "sex": "M",
+      "recording_date": "1988-12-08 16:54:56",
+      "report": "sinustachykardie steiltyp muldenfÖrmige st-senkung inferior t negativ in iii,v1,avf",
+      "scp_codes": {
+        "NORM": 35.0,
+        "STACH": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02387_hr.hea",
+          "sha256": "5251159e735246ee3d78e36bb8591e172569327d4ecb9bf8ad292574ceedd5db"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/02000/02387_hr.dat",
+          "sha256": "f7d36d12e75ff5a934f441ce6be56628cb2c4dafb6053a32a479e9ae753a44eb"
+        }
+      }
+    },
+    {
+      "ecg_id": 57,
+      "group": "normal",
+      "age": 26,
+      "sex": "M",
+      "recording_date": "1985-06-06 11:32:43",
+      "report": "sinusrhythmus normales ekg",
+      "scp_codes": {
+        "NORM": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00057_hr.hea",
+          "sha256": "ffc96d075363ceeaa83aeaeb8239f0cda6d9984e1afea67f5f89005eccf0d76e"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00057_hr.dat",
+          "sha256": "1339a5f8000982272f0e49893506baeafb357994a171b665198d67c84b873870"
+        }
+      }
+    },
+    {
+      "ecg_id": 79,
+      "group": "normal",
+      "age": 47,
+      "sex": "M",
+      "recording_date": "1985-10-11 11:36:56",
+      "report": "sinusrhythmus normales ekg",
+      "scp_codes": {
+        "NORM": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00079_hr.hea",
+          "sha256": "05fa80d877ca66f7dd8070a8bc2af049398bdcabd76c1491bc98fee03e4ea7f9"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00079_hr.dat",
+          "sha256": "646d15af05228a3a9d694731d5450adc18d48159b1a2806c6d8f507bbbb746bf"
+        }
+      }
+    },
+    {
+      "ecg_id": 129,
+      "group": "normal",
+      "age": 41,
+      "sex": "M",
+      "recording_date": "1986-02-06 11:06:32",
+      "report": "sinusrhythmus normales ekg",
+      "scp_codes": {
+        "NORM": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00129_hr.hea",
+          "sha256": "2904cf529536cdd2c65f364133295e6b79a1ccfd5893854766912714c342f881"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00129_hr.dat",
+          "sha256": "206dbde8fba69b640f369b32e70ea8d0340633a82ada11267b36d15d495fe41c"
+        }
+      }
+    },
+    {
+      "ecg_id": 201,
+      "group": "normal",
+      "age": 32,
+      "sex": "F",
+      "recording_date": "1986-04-26 11:22:49",
+      "report": "sinusrhythmus normales ekg",
+      "scp_codes": {
+        "NORM": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00201_hr.hea",
+          "sha256": "90f375a0287492eefe10a0ac4ebeba6877c8c4bb89bba1dc8d7dcc13651e8ec6"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00201_hr.dat",
+          "sha256": "38c8940f19cff2de138745e3fd5c9bc1256d4c43752b0f50c898017508182a1f"
+        }
+      }
+    },
+    {
+      "ecg_id": 203,
+      "group": "normal",
+      "age": 46,
+      "sex": "M",
+      "recording_date": "1986-05-03 06:39:19",
+      "report": "sinusrhythmus normales ekg",
+      "scp_codes": {
+        "NORM": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00203_hr.hea",
+          "sha256": "caaad41861332736bd2df6b56103c2992da256377f05cf9cb502cbbeb9216c02"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00203_hr.dat",
+          "sha256": "b40e7638db13d282252b173794ffb6d8016cf3319305d104c0ca5d4976aa1682"
+        }
+      }
+    },
+    {
+      "ecg_id": 208,
+      "group": "normal",
+      "age": 25,
+      "sex": "F",
+      "recording_date": "1986-05-09 11:07:56",
+      "report": "sinusrhythmus normales ekg",
+      "scp_codes": {
+        "NORM": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00208_hr.hea",
+          "sha256": "1ec70b29ff87c0d4808730010697cfa0a08c40202941772b981ceaba4bc699b7"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00208_hr.dat",
+          "sha256": "44181f175d76358b6504da8085df9c9661bc90c4453c0f8940a3271bb424b87f"
+        }
+      }
+    },
+    {
+      "ecg_id": 241,
+      "group": "normal",
+      "age": 23,
+      "sex": "F",
+      "recording_date": "1986-07-19 09:32:15",
+      "report": "sinusrhythmus normales ekg",
+      "scp_codes": {
+        "NORM": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00241_hr.hea",
+          "sha256": "01fae3793258a79c23d7d20f6ff0ae5ec1e09003b02f83cfed6e5afffb169d69"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00241_hr.dat",
+          "sha256": "434aa69d0bef31daac545f98a68970fbe96e822c3d69bca5704364162396b06d"
+        }
+      }
+    },
+    {
+      "ecg_id": 334,
+      "group": "normal",
+      "age": 69,
+      "sex": "F",
+      "recording_date": "1986-09-17 12:27:51",
+      "report": "sinus rhythm. no definite pathology.",
+      "scp_codes": {
+        "NORM": 100.0,
+        "SR": 0.0
+      },
+      "files": {
+        "hea": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00334_hr.hea",
+          "sha256": "247bae3173e0d382710040b1404e744a55b379f1a67bd7af4adf06c619e54aa8"
+        },
+        "dat": {
+          "url": "https://physionet.org/files/ptb-xl/1.0.3/records500/00000/00334_hr.dat",
+          "sha256": "54e661c9677e73497f48aadb1e2bbb6f70f40a6d40b5be0854242b99c30a1731"
+        }
+      }
+    }
+  ]
+}

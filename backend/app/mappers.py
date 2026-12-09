@@ -20,6 +20,10 @@ from app.models import (
     CarePlanActivity,
     Coding,
     Condition,
+    Ecg,
+    EcgDetail,
+    EcgFinding,
+    EcgLead,
     Encounter,
     Explanation,
     ExplanationFact,
@@ -520,4 +524,65 @@ def to_explanation(document: FhirResource) -> Explanation:
             for s in data.get("sentences") or []
         ],
         removed_sentences=len(data.get("removed") or []),
+    )
+
+
+# --- ECG (12-lead Observation with SampledData, report as DiagnosticReport) ---
+
+ECG_SOURCE_SYSTEM = "https://doi.org/10.13026/kfzx-aw45"  # PTB-XL 1.0.3 ecg_id
+
+
+def _ecg_fields(observation: FhirResource, report: FhirResource | None) -> dict:
+    report = report or {}
+    notes = [n.get("text") for n in observation.get("note") or [] if n.get("text")]
+    source = next(
+        (
+            i.get("value")
+            for i in observation.get("identifier") or []
+            if i.get("system") == ECG_SOURCE_SYSTEM
+        ),
+        None,
+    )
+    findings = []
+    for concept in report.get("conclusionCode") or []:
+        coding = first_coding(concept)
+        if coding.code:
+            findings.append(EcgFinding(code=coding.code, display=coding.display or coding.code))
+    return {
+        "id": observation["id"],
+        "recorded": parse_datetime(observation.get("effectiveDateTime")),
+        "report_id": report.get("id"),
+        "conclusion": report.get("conclusion"),
+        "performer": (report.get("performer") or [{}])[0].get("display"),
+        "findings": findings,
+        "note": notes[0] if notes else None,
+        "source_id": source,
+    }
+
+
+def to_ecg(observation: FhirResource, report: FhirResource | None) -> Ecg:
+    return Ecg(**_ecg_fields(observation, report))
+
+
+def to_ecg_detail(observation: FhirResource, report: FhirResource | None) -> EcgDetail:
+    """The recording with its samples. All leads must share period, origin and
+    factor (one recording, one device); otherwise ValueError."""
+    leads, settings = [], set()
+    for component in observation.get("component") or []:
+        sampled = component.get("valueSampledData")
+        if not sampled:
+            continue
+        origin = float((sampled.get("origin") or {}).get("value") or 0)
+        settings.add((float(sampled["period"]), origin, float(sampled.get("factor") or 1)))
+        name = concept_text(component.get("code")) or "?"
+        leads.append(EcgLead(name=name, samples=[int(v) for v in sampled["data"].split()]))
+    if len(settings) != 1:
+        raise ValueError("ECG leads differ in period, origin or factor")
+    period, origin, factor = settings.pop()
+    return EcgDetail(
+        **_ecg_fields(observation, report),
+        sampling_rate=1000 / period,
+        origin=origin,
+        factor=factor,
+        leads=leads,
     )

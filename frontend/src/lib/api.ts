@@ -357,3 +357,34 @@ export async function send<T>(method: "POST" | "PUT" | "PATCH", path: string, bo
   if (response.ok) return { ok: true, data: payload as T };
   return { ok: false, error: { status: response.status, detail: payload.detail ?? response.statusText } };
 }
+
+// --- ECG (K1) -----------------------------------------------------------------
+
+export type EcgFinding = { code: string; display: string };
+
+/** A 12-lead ECG with its written report, without the samples. */
+export type Ecg = {
+  id: string;
+  recorded: string | null;
+  report_id: string | null;
+  conclusion: string | null;
+  performer: string | null;
+  findings: EcgFinding[];
+  note: string | null;
+  source_id: string | null;
+};
+
+export type EcgLead = { name: string; samples: number[] };
+
+/** value in mV = origin + sample * factor */
+export type EcgDetail = Ecg & {
+  sampling_rate: number;
+  origin: number;
+  factor: number;
+  leads: EcgLead[];
+};
+
+export const getEcgs = (patientId: string) => get<Ecg[]>(`/patients/${id(patientId)}/ecgs`);
+
+export const getEcg = (patientId: string, ecgId: string) =>
+  get<EcgDetail>(`/patients/${id(patientId)}/ecgs/${id(ecgId)}`);

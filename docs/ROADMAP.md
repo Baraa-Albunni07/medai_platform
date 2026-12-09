@@ -201,7 +201,9 @@ Deferred in favour of P1; the imaging archive it needs is in place.
 | 5 | UI: "explain for patient", sentence-to-value highlighting, release/discard, patient printout (language choice moves to step 6) | ✅ |
 | 6 | Languages (English, Turkish, Arabic, Ukrainian), evaluation on 30 reports ([EVALUATION.md](../modules/p1-report-explainer/EVALUATION.md)), overview page, tests and CI, README | ✅ |
 
-### A6 Guideline assistant (Clinical workflow) ⏳
+### A6 Guideline assistant (Clinical workflow) ⏸️ deferred
+
+Deferred in favour of K1.
 
 - **Input:** a clinician's question plus the patient's context from FHIR.
 - **Output:** an answer with citations to openly licensed clinical guidelines
@@ -209,12 +211,38 @@ Deferred in favour of P1; the imaging archive it needs is in place.
 - **Model:** Claude Sonnet as agent, local embeddings for retrieval.
 - **Data:** only guidelines whose license permits this use; listed in the README.
 
-### K1 ECG analysis (Cardiology) ⏳
+### K1 ECG analysis (Cardiology) 🔄
 
-- **Input:** 12-lead ECG, stored as FHIR `Observation` with `SampledData`.
-- **Output:** rhythm and pathology classification as `Observation` and
-  `DiagnosticReport`, with the leads and segments that drove the prediction.
-- **Data:** PTB-XL (PhysioNet), CC BY 4.0.
+Started before A6.
+
+- **Input:** 12-lead ECG, stored as FHIR `Observation` with `SampledData`
+  (500 Hz, 10 s); the cardiologist's original report as `DiagnosticReport`.
+- **Output:** six findings as `Observation`s in a preliminary
+  `DiagnosticReport`, with the leads and segments that drove each prediction;
+  a doctor releases or discards it.
+- **Model:** pretrained network by Ribeiro et al., *Automatic diagnosis of the
+  12-lead ECG using a deep neural network*, Nat Commun 11:1760 (2020);
+  weights CC BY 4.0 ([Zenodo 3765717](https://zenodo.org/records/3765717)).
+  Trained on the Brazilian CODE dataset, never on PTB-XL. Outputs:
+  1st-degree AV block, right and left bundle branch block, sinus bradycardia,
+  atrial fibrillation, sinus tachycardia. Converted once from Keras to ONNX;
+  the service runs ONNX Runtime on the CPU.
+- **Facts from code:** heart rate from detected R peaks, used to cross-check
+  bradycardia and tachycardia; occlusion analysis (hide one segment of one
+  lead, measure how much the probability changes) shows what drove a result.
+- **Data:** PTB-XL 1.0.3 (PhysioNet), CC BY 4.0. Recordings are linked to
+  Synthea patients of the same sex and similar age as a labelled demo
+  assignment. Because the model never saw PTB-XL, all of it serves as an
+  **external validation** set.
+
+| # | Step | Status |
+| - | ---- | ------ |
+| 1 | ECG in the record: PTB-XL selection, `Observation` with `SampledData` (12 leads), original report as `DiagnosticReport`, import, `GET /patients/{id}/ecgs`, *EKG* tab with a 12-lead view | ✅ |
+| 2 | Module skeleton `modules/k1-ecg-analysis` (FastAPI, Docker): weights download (MD5), Keras to ONNX, ONNX Runtime, resampling 500 to 400 Hz, fake model for tests | ⏳ |
+| 3 | Facts and evidence: heart rate from R peaks (cross-check of SB/ST), occlusion per lead and segment | ⏳ |
+| 4 | Write-back: `DiagnosticReport` (preliminary) + `Observation`s + `Device` + `Provenance`; release or discard by doctors only | ⏳ |
+| 5 | UI: "analyse ECG", probabilities, heatmap on the leads | ⏳ |
+| 6 | External validation on PTB-XL, tests and CI, README | ⏳ |
 
 ### K2 Sepsis early warning (Intensive care) ⏳
 
@@ -255,7 +283,8 @@ Each module counts as done only when:
 | Synthea synthetic patients | F1, all | Apache 2.0 |
 | TCIA collections | F2, R1 | Per collection (mostly CC BY) |
 | BraTS | R1 | To confirm |
-| PTB-XL | K1 | CC BY 4.0 |
+| PTB-XL 1.0.3 | K1 | CC BY 4.0 |
+| Ribeiro et al. 2020 ECG model weights (Zenodo 3765717) | K1 | CC BY 4.0 |
 | PhysioNet/CinC 2019 Sepsis | K2 | To confirm |
 
 Licenses are checked before a dataset enters the repository or a demo.

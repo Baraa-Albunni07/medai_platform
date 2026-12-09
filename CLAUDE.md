@@ -46,6 +46,29 @@ medai_platform/
   docs/           # Architektur, Screenshots
 ```
 
+## Aktuelles Projekt: K1 EKG-Analyse (A6 zurückgestellt)
+Ziel: 12-Kanal-EKGs in der Akte anzeigen und von einem vortrainierten Modell
+einordnen lassen; die Akte zeigt, welche Ableitungen und Abschnitte
+entscheidend waren. Ergebnis vorläufig, bis ein Arzt es freigibt.
+Daten: PTB-XL 1.0.3 (PhysioNet, CC BY 4.0), EKGs als gekennzeichnete
+Demo-Zuordnung zu Synthea-Patienten. Modell: Ribeiro et al. 2020
+(Nat Commun 11:1760), Gewichte CC BY 4.0 (Zenodo 3765717), trainiert auf
+CODE (Brasilien), nie auf PTB-XL: 1dAVb, RBBB, LBBB, SB, AF, ST.
+
+Schritte:
+1. [x] EKG in der Akte: PTB-XL-Auswahl, Observation mit SampledData
+       (12 Ableitungen), Originalbefund als DiagnosticReport, Import,
+       /patients/{id}/ecgs, Reiter "EKG" mit 12-Kanal-Ansicht
+2. [ ] Modul-Gerüst: modules/k1-ecg-analysis (FastAPI, Docker), Gewichte
+       laden (MD5), Keras → ONNX, ONNX Runtime (CPU), Vorverarbeitung
+       500 → 400 Hz, Fake-Modell für Tests
+3. [ ] Fakten aus Code und Begründung: Herzfrequenz aus R-Zacken
+       (Gegenprüfung SB/ST), Occlusion je Ableitung und Abschnitt
+4. [ ] Zurückschreiben: DiagnosticReport (vorläufig) + Observations +
+       Device + Provenance; Freigeben/Verwerfen nur durch Arzt
+5. [ ] Oberfläche: "EKG analysieren", Wahrscheinlichkeiten, Heatmap
+6. [ ] Externe Validierung auf PTB-XL, Tests/CI, README
+
 ## Abgeschlossen: P1 Befund-Erklärer (R1 zurückgestellt)
 Ziel: Laborbefunde für Patienten verständlich erklären, in mehreren Sprachen.
 Jeder Satz verweist auf die Werte, auf die er sich stützt; Zahlen und
