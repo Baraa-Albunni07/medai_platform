@@ -59,7 +59,7 @@ Schritte:
 1. [x] EKG in der Akte: PTB-XL-Auswahl, Observation mit SampledData
        (12 Ableitungen), Originalbefund als DiagnosticReport, Import,
        /patients/{id}/ecgs, Reiter "EKG" mit 12-Kanal-Ansicht
-2. [ ] Modul-Gerüst: modules/k1-ecg-analysis (FastAPI, Docker), Gewichte
+2. [x] Modul-Gerüst: modules/k1-ecg-analysis (FastAPI, Docker), Gewichte
        laden (MD5), Keras → ONNX, ONNX Runtime (CPU), Vorverarbeitung
        500 → 400 Hz, Fake-Modell für Tests
 3. [ ] Fakten aus Code und Begründung: Herzfrequenz aus R-Zacken

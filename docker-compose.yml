@@ -218,6 +218,30 @@ services:
       retries: 5
       start_period: 120s
 
+  # K1 ECG analysis (modules/k1-ecg-analysis). Runs the pretrained model of
+  # Ribeiro et al. on the CPU with ONNX Runtime; the model files come from the
+  # k1-model tool below (once). Reachable only inside the Docker network.
+  k1-ecg:
+    build: ./modules/k1-ecg-analysis
+    image: medai/k1-ecg:dev
+    restart: unless-stopped
+    depends_on:
+      fhir:
+        condition: service_healthy
+    environment:
+      FHIR_BASE_URL: http://fhir:8080/fhir
+      # "onnx" (needs the converted model in k1_model) or "fake" (tests, CI)
+      K1_PROVIDER: ${K1_PROVIDER:-onnx}
+      K1_MODEL_DIR: /models
+    volumes:
+      - k1_model:/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 5
+      start_period: 120s
+
   # Ollama: serves the local language model (MedGemma) on the NVIDIA GPU.
   # Only with `docker compose --profile ai up -d`, since it needs a GPU;
   # without it P1 reports the model as unavailable (or runs with P1_PROVIDER=fake).
@@ -333,6 +357,16 @@ services:
       - ecg_cache:/cache
     command: ["python", "/app/import_ecg.py", "/app/manifest.json"]
 
+  # One-off: downloads the pretrained ECG model of Ribeiro et al. (2020, CC BY
+  # 4.0) from Zenodo, converts it to ONNX and checks the result against the
+  # authors' published predictions: docker compose --profile tools run --rm k1-model
+  k1-model:
+    build: ./modules/k1-ecg-analysis/convert
+    image: medai/k1-model-convert:dev
+    profiles: ["tools"]
+    volumes:
+      - k1_model:/models
+
   # Downloads the language model into the ollama service (~3.3 GB for
   # medgemma:4b): docker compose --profile ai run --rm ollama-pull
   # MedGemma is provided under the Health AI Developer Foundations terms of use.
@@ -354,3 +388,4 @@ volumes:
   orthanc_data:
   imaging_cache:
   ecg_cache:
+  k1_model:

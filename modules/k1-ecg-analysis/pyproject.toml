@@ -1,0 +1,34 @@
+[project]
+name = "medai-k1-ecg-analysis"
+version = "0.1.0"
+description = "K1 ECG analysis: a pretrained network (Ribeiro et al. 2020) assesses 12-lead ECGs. Reads and writes only through the FHIR API."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "numpy>=2.0",
+    "onnxruntime>=1.20",
+    "scipy>=1.14",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["convert"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.6",
+]

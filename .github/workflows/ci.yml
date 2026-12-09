@@ -48,6 +48,22 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pytest
 
+  k1-ecg:
+    name: Module K1 ECG analysis (lint + tests, fake model)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: modules/k1-ecg-analysis
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+
   frontend:
     name: Frontend (lint + types + tests + build)
     runs-on: ubuntu-latest
@@ -70,12 +86,14 @@ jobs:
   e2e:
     name: End-to-end (full stack with 10 synthetic patients)
     runs-on: ubuntu-latest
-    needs: [backend, frontend, p1-explainer]
+    needs: [backend, frontend, p1-explainer, k1-ecg]
     timeout-minutes: 25
     env:
       SYNTHEA_POPULATION: "10"
       # No GPU in CI: the P1 module runs with its deterministic fake model
       P1_PROVIDER: fake
+      # The K1 model (336 MB download) is not converted in CI: fake model
+      K1_PROVIDER: fake
       # Only the first two examinations of the manifest (~41 MB) to keep CI fast
       IMAGING_VISITS: "2"
     steps:
