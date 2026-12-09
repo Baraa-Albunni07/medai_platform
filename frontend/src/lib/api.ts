@@ -291,6 +291,19 @@ export type Explanation = {
 export const getExplanations = (patientId: string) =>
   get<Explanation[]>(`/patients/${id(patientId)}/explanations`);
 
+/** The newest explanations of all patients (P1 overview page). */
+export const getRecentExplanations = () =>
+  get<(Explanation & { patient: PatientSummary | null })[]>("/explainer/explanations");
+
+export type ExplainerStatus = {
+  status: "ready" | "model-unavailable" | "unreachable";
+  model: string | null;
+  model_version: string | null;
+  detail: string | null;
+};
+
+export const getExplainerStatus = () => get<ExplainerStatus>("/explainer/status");
+
 export const getImaging = (patientId: string) =>
   get<ImagingStudy[]>(`/patients/${id(patientId)}/imaging`);
 

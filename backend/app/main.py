@@ -25,6 +25,7 @@ from app.recorder import Recorder
 from app.routers import (
     catalog,
     documentation,
+    explainer,
     explanations,
     imaging,
     me,
@@ -68,7 +69,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Every API route requires a logged-in user with a clinical role (401/403
     # otherwise); write routes check the role's permissions on top.
     login_required = [Depends(current_user)]
-    for module in (me, patients, reports, explanations, documentation, catalog, imaging, worklist):
+    for module in (
+        me,
+        patients,
+        reports,
+        explanations,
+        explainer,
+        documentation,
+        catalog,
+        imaging,
+        worklist,
+    ):
         app.include_router(module.router, dependencies=login_required)
 
     @app.exception_handler(FhirNotFoundError)

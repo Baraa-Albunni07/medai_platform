@@ -32,7 +32,7 @@ const CLINIC: NavItem[] = [
 // The AI modules from the roadmap (docs/ROADMAP.md), in build order.
 const AI_MODULES: NavItem[] = [
   { label: "Hirntumor-Segmentierung", code: "R1", icon: BrainIcon },
-  { label: "Befund-Erklärer", code: "P1", icon: DocumentIcon, inUse: "In der Patientenakte im Reiter „Befunde“" },
+  { label: "Befund-Erklärer", code: "P1", icon: DocumentIcon, href: "/explanations", inUse: "Befund-Erklärer (P1)" },
   { label: "Leitlinien-Assistent", code: "A6", icon: BookIcon },
   { label: "EKG-Analyse", code: "K1", icon: HeartPulseIcon },
   { label: "Sepsis-Frühwarnung", code: "K2", icon: ActivityIcon },
@@ -93,7 +93,7 @@ function NavSection({ title, items }: { title: string; items: NavItem[] }) {
             <>
               <Icon className="size-4 shrink-0" />
               <span className="flex-1 truncate">{item.label}</span>
-              {!item.href && (
+              {(!item.href || item.inUse) && (
                 <span
                   className={`rounded border px-1 text-[10px] ${
                     item.inUse ? "border-emerald-400/40 text-emerald-300" : "text-sidebar-ink-2 border-white/10"

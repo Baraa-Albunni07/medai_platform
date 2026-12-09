@@ -230,3 +230,38 @@ def test_notes_do_not_list_explanations(client, fhir_mock):
             "subject": {"reference": "Patient/p1"}, "description": "Visite", "content": []}  # fmt: skip
     fhir_mock.get("/DocumentReference").respond(json=bundle(note, document("d1")))
     assert [n["id"] for n in client.get("/patients/p1/notes").json()] == ["n1"]
+
+
+def test_overview_lists_recent_explanations_with_their_patient(client, fhir_mock):
+    route = fhir_mock.get("/DocumentReference").respond(
+        json=bundle(document("d1"), document("d2", status="entered-in-error"), patient("p1"))
+    )
+    response = client.get("/explainer/explanations")
+    assert response.status_code == 200
+    [item] = response.json()
+    assert item["id"] == "d1"
+    assert item["patient"]["id"] == "p1"
+    assert route.calls.last.request.url.params["_include"] == "DocumentReference:subject"
+
+
+def test_status_reports_model_readiness(client):
+    with respx.mock(base_url=P1) as p1:
+        p1.get("/health").respond(
+            json={
+                "fhir": "up",
+                "model": {"status": "ready", "name": "medgemma:4b", "version": "abc"},
+            }
+        )
+        assert client.get("/explainer/status").json()["status"] == "ready"
+        p1.get("/health").respond(
+            json={"fhir": "up", "model": {"status": "unavailable", "detail": "not installed"}}
+        )
+        assert client.get("/explainer/status").json() == {
+            "status": "model-unavailable", "model": None, "model_version": None, "detail": "not installed",
+        }  # fmt: skip
+        p1.get("/health").mock(side_effect=__import__("httpx").ConnectError("refused"))
+        assert client.get("/explainer/status").json()["status"] == "unreachable"
+
+
+def test_overview_needs_a_login(anonymous_client):
+    assert anonymous_client.get("/explainer/explanations").status_code == 401
