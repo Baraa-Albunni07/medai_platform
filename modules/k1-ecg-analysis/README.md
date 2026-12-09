@@ -1,7 +1,7 @@
 # K1 ECG analysis
 
 Module of the MedAI platform that assesses 12-lead ECGs with a pretrained
-neural network (roadmap K1, step 4 of 6). It reads an ECG through FHIR and
+neural network (roadmap K1, step 5 of 6). It reads an ECG through FHIR and
 returns the probabilities of six findings, the heart rate measured by code,
 hints where model and measurement disagree, and which leads and seconds each
 result depended on. It stores the result in FHIR as a preliminary report
@@ -148,6 +148,18 @@ recording, so the record keeps telling the two apart. Releasing (status
 `final`, `resultsInterpreter` = the doctor) and discarding
 (`entered-in-error`) change the report and all seven Observations together,
 with a Provenance of their own; the platform backend does that, doctors only.
+
+## In the record
+
+The *EKG* tab of the patient record (frontend) shows, for doctors, the button
+"EKG analysieren" and, for every analysis, the probabilities as bars with the
+authors' threshold marked, the measured heart rate and RR variation, the
+hints, and the leads whose hiding lowered the selected finding most. The
+occlusion values are laid over the 12-lead chart: each one-second segment of
+a lead is tinted where that lead is drawn (one violet hue; the strength
+follows the drop, so small effects stay pale), and the detected R peaks are
+marked above the rhythm strip. Nurses see the analyses but cannot request,
+release or discard them.
 
 ## API (internal)
 

@@ -213,8 +213,14 @@ where the model disagrees (e.g. "sinus bradycardia" at a measured 72/min, or
 atrial fibrillation with regular RR intervals). An occlusion analysis shows
 which leads and seconds each result depended on. The result is stored as a
 preliminary FHIR `DiagnosticReport` with one `Observation` per finding; only
-a doctor can release or discard it. Details in the
+a doctor can release or discard it. In the *EKG* tab, "EKG analysieren"
+shows the probabilities against the authors' thresholds, the measured rate,
+the hints, and lays the occlusion analysis over the 12-lead chart as a
+heatmap (with the detected R peaks marked), next to the cardiologist's
+original report. Details in the
 [module README](modules/k1-ecg-analysis/README.md).
+
+![K1 in the EKG tab: heatmap of what the model reacted to for left bundle branch block (V1, I, V6), the probabilities with thresholds, the measured rate, and a hint where model and measurement disagree](docs/screenshots/k1-ecg-analysis.png)
 
 ```bash
 docker compose --profile tools run --rm k1-model   # once: download and convert the model
@@ -507,7 +513,7 @@ Set `BACKEND_URL` to point at a different backend.
 | Backend | ruff lint/format, 130 pytest tests against a mocked FHIR server, including token checks and roles (tokens signed with a key generated per test run) | `cd backend && uv run python -m pytest` |
 | Module P1 | ruff lint/format, 83 pytest tests against mocked FHIR and Ollama, with the fake model (no GPU in CI): facts, validator rules per language, translation checks, write-back | `cd modules/p1-report-explainer && uv run pytest` |
 | Module K1 | ruff lint/format, 42 pytest tests against a mocked FHIR server with the fake model: reading the ECG, resampling, padding, lead order, errors, R-peak detection on synthetic ECGs (rate, timing, irregular RR), cross-check hints, occlusion, the FHIR write-back transaction | `cd modules/k1-ecg-analysis && uv run pytest` |
-| Frontend | ESLint, TypeScript, 72 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
+| Frontend | ESLint, TypeScript, 80 Vitest unit tests (including session encryption and redirect targets), production build | `cd frontend && npm test` |
 | End-to-end | Full stack in Docker, 10 Synthea patients imported, Keycloak included; every endpoint and record view checked with a real login; then a patient is created and documented in every area, doctor vs. nurse permissions and logout are checked, and a laboratory report is explained by P1 and released ([tests/e2e/write_check.sh](tests/e2e/write_check.sh)) | runs in CI |
 
 [GitHub Actions](.github/workflows/ci.yml) runs all of them on every push and pull request.

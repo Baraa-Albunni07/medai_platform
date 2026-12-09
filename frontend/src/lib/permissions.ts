@@ -14,7 +14,8 @@ export type Area =
   | "conditions"
   | "medications"
   | "careplans"
-  | "explanations";
+  | "explanations"
+  | "ecg-analyses";
 
 export type Me = {
   username: string;
@@ -37,6 +38,7 @@ export const AREA_LABELS: Record<Area, string> = {
   medications: "Verordnungen",
   careplans: "Behandlungspläne",
   explanations: "Patientenerklärungen",
+  "ecg-analyses": "EKG-Analysen",
 };
 
 export function mayWrite(me: Me, area: Area): boolean {

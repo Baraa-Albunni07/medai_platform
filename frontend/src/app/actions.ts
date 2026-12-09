@@ -95,3 +95,33 @@ export async function decideExplanation(
   refresh();
   return {};
 }
+
+// --- K1: AI analysis of ECGs ------------------------------------------------------
+
+export type EcgAnalysisResult = { error?: string };
+
+function analysisError(detail: unknown, status: number): EcgAnalysisResult {
+  if (typeof detail === "string") return { error: detail };
+  return { error: status === 503 ? "Die EKG-Analyse ist nicht verfügbar." : "Die EKG-Analyse ist fehlgeschlagen." };
+}
+
+/** Ask K1 to analyse an ECG (stored as a preliminary report). */
+export async function analyseEcg(patientId: string, ecgId: string): Promise<EcgAnalysisResult> {
+  const result = await send("POST", `/patients/${assertId(patientId)}/ecgs/${assertId(ecgId)}/analyses`, {});
+  if (!result.ok) return analysisError(result.error.detail, result.error.status);
+  refresh();
+  return {};
+}
+
+/** Release (doctor checked it) or discard an ECG analysis. */
+export async function decideEcgAnalysis(
+  patientId: string,
+  analysisId: string,
+  decision: "release" | "discard",
+): Promise<EcgAnalysisResult> {
+  const path = `/patients/${assertId(patientId)}/ecg-analyses/${assertId(analysisId)}/${decision}`;
+  const result = await send("POST", path, {});
+  if (!result.ok) return analysisError(result.error.detail, result.error.status);
+  refresh();
+  return {};
+}

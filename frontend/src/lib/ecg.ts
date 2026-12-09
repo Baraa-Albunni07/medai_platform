@@ -103,3 +103,79 @@ export function leadChangeMarks(): string {
   });
   return marks.join("");
 }
+
+// --- K1 overlays: occlusion evidence and measured R peaks ---------------------
+
+/** Occlusion values of one finding (see EcgEvidence in lib/api.ts). */
+export type EvidenceGrid = {
+  leads: { lead: string }[];
+  segment_seconds: number;
+  segments: number[][]; // per lead (order of `leads`), one value per segment
+};
+
+export type EvidenceCell = { lead: string; from: number; to: number; x: number; y: number; width: number; height: number; value: number };
+
+/**
+ * Where each segment value lands on the printout: a lead's segment can be
+ * visible in the 3 x 4 grid (only during that lead's 2.5 s) and, for lead II,
+ * in the rhythm strip. Cells outside the shown windows are left out.
+ */
+export function evidenceCells(evidence: EvidenceGrid): EvidenceCell[] {
+  const index = new Map(evidence.leads.map((l, i) => [l.lead, i]));
+  const seg = evidence.segment_seconds;
+  const cells: EvidenceCell[] = [];
+  const place = (lead: string, from: number, to: number, top: number) => {
+    const row = evidence.segments[index.get(lead) ?? -1];
+    if (!row) return;
+    row.forEach((value, s) => {
+      const start = Math.max(from, s * seg);
+      const end = Math.min(to, (s + 1) * seg);
+      if (end <= start) return;
+      cells.push({
+        lead,
+        from: s * seg,
+        to: (s + 1) * seg,
+        x: CALIBRATION_MM + start * MM_PER_SECOND,
+        y: top,
+        width: (end - start) * MM_PER_SECOND,
+        height: ROW_HEIGHT_MM,
+        value,
+      });
+    });
+  };
+  GRID_LAYOUT.forEach((row, r) =>
+    row.forEach((lead, c) => place(lead, c * SEGMENT_SECONDS, (c + 1) * SEGMENT_SECONDS, r * ROW_HEIGHT_MM)),
+  );
+  place(RHYTHM_LEAD, 0, DURATION_SECONDS, GRID_LAYOUT.length * ROW_HEIGHT_MM);
+  return cells;
+}
+
+/** Drops below this (in probability) count as noise and are not painted. */
+export const EVIDENCE_NOISE = 0.005;
+/** The colour scale reaches full strength at the strongest segment, but at
+    least at this drop, so a finding nothing matters for stays pale. */
+export const EVIDENCE_MIN_SCALE = 0.05;
+export const EVIDENCE_MAX_OPACITY = 0.5;
+
+/** Fill opacity of a cell: 0 for segments that did not support the finding. */
+export function evidenceOpacity(value: number, scale: number): number {
+  if (value < EVIDENCE_NOISE) return 0;
+  return Math.min(1, value / Math.max(scale, EVIDENCE_MIN_SCALE)) * EVIDENCE_MAX_OPACITY;
+}
+
+/** The strongest supporting segment of a finding (0 if none). */
+export function evidenceScale(evidence: EvidenceGrid): number {
+  return Math.max(0, ...evidence.segments.flat());
+}
+
+/** Small ticks above the rhythm strip at the measured R peaks (seconds). */
+export function rPeakMarks(rPeaks: number[]): string {
+  const top = GRID_LAYOUT.length * ROW_HEIGHT_MM;
+  return rPeaks
+    .filter((t) => t >= 0 && t <= DURATION_SECONDS)
+    .map((t) => {
+      const x = CALIBRATION_MM + t * MM_PER_SECOND;
+      return `M${(x - 0.9).toFixed(2)} ${top + 0.6}L${(x + 0.9).toFixed(2)} ${top + 0.6}L${x.toFixed(2)} ${top + 2.2}Z`;
+    })
+    .join("");
+}

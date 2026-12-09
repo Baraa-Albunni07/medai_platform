@@ -34,7 +34,7 @@ const AI_MODULES: NavItem[] = [
   { label: "Hirntumor-Segmentierung", code: "R1", icon: BrainIcon },
   { label: "Befund-Erklärer", code: "P1", icon: DocumentIcon, href: "/explanations", inUse: "Befund-Erklärer (P1)" },
   { label: "Leitlinien-Assistent", code: "A6", icon: BookIcon },
-  { label: "EKG-Analyse", code: "K1", icon: HeartPulseIcon },
+  { label: "EKG-Analyse", code: "K1", icon: HeartPulseIcon, inUse: "EKG-Analyse (K1): im Reiter „EKG“ der Patientenakte" },
   { label: "Sepsis-Frühwarnung", code: "K2", icon: ActivityIcon },
 ];
 

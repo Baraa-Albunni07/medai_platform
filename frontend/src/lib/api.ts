@@ -388,3 +388,53 @@ export const getEcgs = (patientId: string) => get<Ecg[]>(`/patients/${id(patient
 
 export const getEcg = (patientId: string, ecgId: string) =>
   get<EcgDetail>(`/patients/${id(patientId)}/ecgs/${id(ecgId)}`);
+
+/** One of the six findings of the K1 model (Ribeiro et al. 2020). */
+export type EcgAnalysisFinding = {
+  code: string;
+  label: string;
+  snomed: string | null;
+  probability: number;
+  threshold: number;
+  positive: boolean;
+};
+
+/** Measured by code from the R peaks, not by the model. */
+export type EcgRhythm = {
+  heart_rate: number | null;
+  rr_variation: number | null;
+  beats: number;
+  r_peaks: number[];
+  rr_ms: number[];
+};
+
+/** Occlusion analysis of one finding: probability drop per lead and per lead and second. */
+export type EcgEvidence = {
+  code: string;
+  leads: { lead: string; drop: number }[];
+  segment_seconds: number;
+  segments: number[][]; // same lead order as `leads`
+};
+
+/** An AI analysis of an ECG, preliminary until a doctor releases it. */
+export type EcgAnalysis = {
+  id: string;
+  ecg_id: string | null;
+  status: "preliminary" | "final" | string;
+  created: string | null;
+  conclusion: string | null;
+  model: string | null;
+  model_version: string | null;
+  model_citation: string | null;
+  model_weights: string | null;
+  requested_by: string | null;
+  released_by: string | null;
+  released_at: string | null;
+  findings: EcgAnalysisFinding[];
+  rhythm: EcgRhythm | null;
+  hints: string[];
+  evidence: EcgEvidence[];
+};
+
+export const getEcgAnalyses = (patientId: string, ecgId: string) =>
+  get<EcgAnalysis[]>(`/patients/${id(patientId)}/ecgs/${id(ecgId)}/analyses`);

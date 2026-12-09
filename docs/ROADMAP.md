@@ -243,7 +243,7 @@ Started before A6.
 | 2 | Module skeleton `modules/k1-ecg-analysis` (FastAPI, Docker): weights download (MD5), Keras to ONNX, ONNX Runtime, resampling 500 to 400 Hz, fake model for tests; conversion checked against the authors' published predictions | ✅ |
 | 3 | Facts and evidence: heart rate and RR variation from R peaks (cross-check of SB/ST/AF), occlusion per lead and per second | ✅ |
 | 4 | Write-back: `DiagnosticReport` (preliminary) + `Observation`s (six findings in SNOMED CT, measured heart rate) + `Device` + `Provenance` in one transaction; release or discard by doctors only (backend) | ✅ |
-| 5 | UI: "analyse ECG", probabilities, heatmap on the leads | ⏳ |
+| 5 | UI: "EKG analysieren" in the *EKG* tab, probabilities against thresholds, measured rate and hints, occlusion heatmap on the 12-lead chart with R-peak marks; release or discard for doctors | ✅ |
 | 6 | External validation on PTB-XL, tests and CI, README | ⏳ |
 
 ### K2 Sepsis early warning (Intensive care) ⏳

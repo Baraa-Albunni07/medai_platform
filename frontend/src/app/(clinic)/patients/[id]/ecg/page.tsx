@@ -1,9 +1,15 @@
 import { Suspense } from "react";
 
+import {
+  EcgAnalysisPanel,
+  EcgAnalysisProvider,
+  EcgEvidenceLegend,
+  EcgEvidenceOverlay,
+} from "@/components/patient/EcgAnalysis";
 import { EcgChart } from "@/components/patient/EcgChart";
 import { RecordSkeleton } from "@/components/patient/RecordSkeleton";
 import { Badge, Empty, Panel } from "@/components/ui";
-import { getEcg, getEcgs, type Ecg } from "@/lib/api";
+import { getEcg, getEcgAnalyses, getEcgs, type Ecg } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
 import { orNotFound } from "@/lib/load";
 
@@ -21,7 +27,11 @@ export default function EcgPage({ params }: PageProps<"/patients/[id]/ecg">) {
 async function Ecgs({ params }: Pick<PageProps<"/patients/[id]/ecg">, "params">) {
   const { id } = await params;
   const ecgs = await orNotFound(getEcgs(id));
-  const details = await Promise.all(ecgs.slice(0, CHARTS).map((ecg) => orNotFound(getEcg(id, ecg.id))));
+  const shown = ecgs.slice(0, CHARTS);
+  const [details, analyses] = await Promise.all([
+    Promise.all(shown.map((ecg) => orNotFound(getEcg(id, ecg.id)))),
+    Promise.all(shown.map((ecg) => orNotFound(getEcgAnalyses(id, ecg.id)))),
+  ]);
   const older = ecgs.slice(CHARTS);
 
   return (
@@ -36,22 +46,26 @@ async function Ecgs({ params }: Pick<PageProps<"/patients/[id]/ecg">, "params">)
         </Panel>
       )}
 
-      {details.map((ecg) => (
-        <Panel
-          key={ecg.id}
-          title={`12-Kanal-EKG · ${formatDateTime(ecg.recorded)}`}
-          meta={ecg.source_id ? `PTB-XL ecg_id ${ecg.source_id}` : undefined}
-        >
-          <div className="space-y-3">
-            <EcgChart ecg={ecg} />
-            <EcgReport ecg={ecg} />
-            {ecg.note && (
-              <p className="border-warning/30 bg-warning-soft text-warning rounded-md border px-3 py-2 text-[12px]">
-                {ecg.note}
-              </p>
-            )}
-          </div>
-        </Panel>
+      {details.map((ecg, i) => (
+        // keyed by the newest analysis: a new one resets what is highlighted
+        <EcgAnalysisProvider key={`${ecg.id}-${analyses[i][0]?.id ?? "none"}`} analyses={analyses[i]}>
+          <Panel
+            title={`12-Kanal-EKG · ${formatDateTime(ecg.recorded)}`}
+            meta={ecg.source_id ? `PTB-XL ecg_id ${ecg.source_id}` : undefined}
+          >
+            <div className="space-y-3">
+              <EcgChart ecg={ecg} overlay={<EcgEvidenceOverlay />} />
+              <EcgEvidenceLegend />
+              <EcgReport ecg={ecg} />
+              {ecg.note && (
+                <p className="border-warning/30 bg-warning-soft text-warning rounded-md border px-3 py-2 text-[12px]">
+                  {ecg.note}
+                </p>
+              )}
+            </div>
+          </Panel>
+          <EcgAnalysisPanel patientId={id} ecgId={ecg.id} />
+        </EcgAnalysisProvider>
       ))}
 
       {older.length > 0 && (

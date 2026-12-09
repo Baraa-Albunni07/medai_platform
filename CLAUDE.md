@@ -66,7 +66,7 @@ Schritte:
        (Gegenprüfung SB/ST), Occlusion je Ableitung und Abschnitt
 4. [x] Zurückschreiben: DiagnosticReport (vorläufig) + Observations +
        Device + Provenance; Freigeben/Verwerfen nur durch Arzt
-5. [ ] Oberfläche: "EKG analysieren", Wahrscheinlichkeiten, Heatmap
+5. [x] Oberfläche: "EKG analysieren", Wahrscheinlichkeiten, Heatmap
 6. [ ] Externe Validierung auf PTB-XL, Tests/CI, README
 
 ## Abgeschlossen: P1 Befund-Erklärer (R1 zurückgestellt)

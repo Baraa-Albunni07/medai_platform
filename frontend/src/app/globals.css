@@ -30,6 +30,8 @@
   --grid: #e7e7e7;
   --axis: #c2c2c2;
   --spark: #a3adb8;
+  /* K1 evidence (occlusion): one sequential hue, apart from the red ECG grid and status colors */
+  --evidence: #6d28d9;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -60,6 +62,7 @@
     --grid: #2a333d;
     --axis: #474747;
     --spark: #5d6b79;
+    --evidence: #9a7cf0;
   }
 }
 
@@ -84,6 +87,7 @@
   --color-warning-soft: var(--warning-soft);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
+  --color-evidence: var(--evidence);
   --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
